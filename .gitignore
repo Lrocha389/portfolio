@@ -10,3 +10,5 @@ fonte/*
 !fonte/recorta.py
 !fonte/og.py
 !fonte/logo-lr.png
+# Local secrets written by `elevenlabs onboard`
+/.env
