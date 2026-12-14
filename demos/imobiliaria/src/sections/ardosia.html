@@ -1,0 +1,40 @@
+<!-- Casa Ardósia por dentro: a foto do cômodo de ponta a ponta, a legenda no pé esquerdo, as abas dos cômodos no pé
+     direito (trocam a foto por dissolve; sozinhas, andam a cada 4 s enquanto a seção está na tela) e a ficha da casa
+     num vidro escuro no alto. -->
+<section class="ardosia" id="ardosia" data-cena aria-labelledby="ardosia-titulo">
+  <div class="ardosia__fotos">
+    <img class="ardosia__foto is-ativa" data-comodo="sala" src="/img/int-sala.webp" width="1536" height="1024" alt="Sala de pé-direito duplo com teto de concreto, aberta para a piscina e o mar" loading="lazy" decoding="async">
+    <img class="ardosia__foto" data-comodo="cozinha" src="/img/int-cozinha.webp" width="1536" height="1024" alt="Cozinha com bancada de pedra e mesa longa de madeira sob luminárias de cerâmica" loading="lazy" decoding="async">
+    <img class="ardosia__foto" data-comodo="suite" src="/img/int-suite.webp" width="1536" height="1024" alt="Suíte com painéis de ripas de cumaru abertos para a varanda e o mar" loading="lazy" decoding="async">
+    <img class="ardosia__foto" data-comodo="varanda" src="/img/int-varanda.webp" width="1536" height="1024" alt="Varanda sob a laje em balanço, com a piscina refletindo a luz da casa" loading="lazy" decoding="async">
+    <div class="ardosia__pe">
+      <p class="ardosia__legenda" aria-live="polite">
+        <span class="ardosia__andar">Casa Ardósia · <b data-andar>Térreo</b></span>
+        <span class="ardosia__comodo" data-nome>Sala e jantar</span>
+      </p>
+      <div class="abas abas--escuras ardosia__abas" role="tablist" aria-label="Cômodos da Casa Ardósia">
+        <button class="aba is-ativa" role="tab" aria-selected="true" data-comodo="sala" data-andar="Térreo" data-nome="Sala e jantar">Sala</button>
+        <button class="aba" role="tab" aria-selected="false" tabindex="-1" data-comodo="cozinha" data-andar="Térreo" data-nome="Cozinha">Cozinha</button>
+        <button class="aba" role="tab" aria-selected="false" tabindex="-1" data-comodo="suite" data-andar="Andar de cima" data-nome="Suíte principal">Suíte</button>
+        <button class="aba" role="tab" aria-selected="false" tabindex="-1" data-comodo="varanda" data-andar="Térreo" data-nome="Varanda e piscina">Varanda</button>
+      </div>
+    </div>
+  </div>
+
+  <article class="ardosia__ficha" data-revela aria-labelledby="ardosia-titulo">
+    <p class="ardosia__selo"><i aria-hidden="true"></i>Em destaque</p>
+    <h2 class="ardosia__nome" id="ardosia-titulo">Casa Ardósia</h2>
+    <p class="ardosia__texto">Projeto autoral de 2019 em concreto aparente e cumaru, com a sala aberta para a piscina e todas as suítes de frente para o mar.</p>
+    <dl class="ardosia__dados">
+      <div><dt>Suítes</dt><dd>5</dd></div>
+      <div><dt>Vagas</dt><dd>6</dd></div>
+      <div><dt>Área</dt><dd>812 m²</dd></div>
+      <div><dt>Terreno</dt><dd>1.450 m²</dd></div>
+    </dl>
+    <div class="ardosia__preco-linha">
+      <p class="ardosia__preco">R$ 14.800.000</p>
+      <a class="botao botao--claro" href="#visita" data-imovel="Casa Ardósia">Agendar visita</a>
+    </div>
+  </article>
+
+</section>

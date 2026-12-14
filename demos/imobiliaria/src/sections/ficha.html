@@ -1,0 +1,30 @@
+<!-- Ficha do imóvel: abre por cima do mapa depois do voo (no celular, sobe da base). A galeria troca as fotos por
+     dissolve (setas, miniaturas, arrastar e as setas do teclado). O conteúdo é preenchido por src/pagina/ficha.js. -->
+<aside class="ficha" id="ficha" role="dialog" aria-modal="false" aria-labelledby="ficha-nome" hidden>
+  <button class="ficha__fecha" type="button" aria-label="Fechar a ficha e voltar ao mapa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="ficha__rola">
+    <div class="galeria" aria-roledescription="galeria" aria-label="Fotos do imóvel">
+      <div class="galeria__palco" data-palco></div>
+      <button class="galeria__seta galeria__seta--ant" type="button" aria-label="Foto anterior" data-passo="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="galeria__seta galeria__seta--prox" type="button" aria-label="Próxima foto" data-passo="1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      <p class="galeria__conta" data-conta-foto>1 / 5</p>
+    </div>
+    <div class="galeria__miniaturas" data-miniaturas></div>
+
+    <div class="ficha__corpo">
+      <p class="ficha__selo"><i aria-hidden="true"></i><span data-selo>Casa · Orla Norte</span></p>
+      <h3 class="ficha__nome" id="ficha-nome" data-nome>Casa Ardósia</h3>
+      <p class="ficha__preco" data-preco>R$ 14.800.000</p>
+      <dl class="ficha__dados" data-dados></dl>
+      <p class="ficha__texto" data-texto></p>
+      <ul class="ficha__itens" data-itens></ul>
+    </div>
+  </div>
+  <div class="ficha__acoes">
+    <a class="botao botao--whats ficha__whats" href="#" target="_blank" rel="noopener noreferrer" data-whats>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+      <span>Agendar visita pelo WhatsApp</span>
+    </a>
+    <a class="ficha__horario" href="#visita" data-imovel="Casa Ardósia" data-horario>Escolher dia e horário</a>
+  </div>
+</aside>

@@ -1,0 +1,64 @@
+/* Rodapé: marca e frase, três colunas de links, linha legal e o nome inteiro de borda a borda, cortado pela base e
+   apagando para baixo. */
+.rodape {
+  position: relative;
+  padding: calc(96 * var(--su)) var(--s-borda) 0;
+  background: var(--pagina);
+  overflow: hidden;
+}
+.rodape__dentro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--fio);
+}
+.rodape__logo { display: inline-flex; padding: 10px 0; align-items: center; gap: 8px; font: 600 22px / 1 var(--marca); letter-spacing: -0.02em; }
+.rodape__logo svg { width: 24px; height: 24px; fill: currentColor; }
+.rodape__marca p { max-width: 320px; margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--texto-2); }
+
+.rodape__colunas { display: grid; grid-template-columns: repeat(3, auto); gap: calc(72 * var(--su)); }
+.rodape__colunas div { display: grid; align-content: start; }
+.rodape__colunas h3 { margin: 0 0 6px; font: 500 12px / 1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-3); }
+.rodape__colunas a {
+  justify-self: start;
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--texto-2);
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition: color 0.25s var(--ease), background-size 0.35s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.rolando) .rodape__colunas a:hover { color: #fff; background-size: 100% 1px; }
+}
+
+.rodape__legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: 13px;
+  color: var(--texto-3);
+}
+
+/* o nome: medido como o letreiro do hero (largura da tinta ≈ 2,15 do corpo) */
+.rodape__nome {
+  margin: 8px calc(-1 * var(--s-borda)) calc(-0.2 * min(42vw, 620px));
+  font: 600 min(42vw, 620px) / 0.86 var(--marca);
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(#fff 18%, rgba(255, 255, 255, 0.06) 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .rodape__dentro { grid-template-columns: 1fr; gap: 36px; padding-bottom: 36px; }
+  .rodape__colunas { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .rodape__colunas div:last-child { grid-column: 1 / -1; }
+  .rodape__legal { flex-direction: column; gap: 6px; }
+}

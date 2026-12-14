@@ -1,0 +1,19 @@
+<!-- Nav: marca à esquerda, abas numa pílula de vidro no meio, botão branco à direita. Cada [data-camada] é uma camada
+     que um agente monta; [data-camada="vidro"] é uma casca (o vidro aparece, o que tem dentro é montado à parte). -->
+<header class="nav">
+  <a class="nav__marca" href="#topo" aria-label="Quadra Imóveis, voltar ao início">
+    <svg class="nav__simbolo" data-camada="bloco" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 13h8v8h-8zM13 3h8v8h-8zM3 13h8v8H3z" opacity=".38"/><path d="M13 13h8v8h-8z"/></svg>
+    <span class="nav__nome" data-camada="texto">Quadra</span>
+  </a>
+  <nav class="nav__abas" data-camada="vidro" aria-label="Seções">
+    <a class="nav__aba is-ativa" href="#topo" aria-current="true"><span data-camada="texto">Início</span></a>
+    <a class="nav__aba" href="#busca"><span data-camada="texto">Mapa</span></a>
+    <a class="nav__aba" href="#ardosia"><span data-camada="texto">Ardósia</span></a>
+    <a class="nav__aba" href="#como"><span data-camada="texto">Como funciona</span></a>
+    <a class="nav__aba" href="#contato"><span data-camada="texto">Contato</span></a>
+  </nav>
+  <a class="nav__cta" href="#visita" data-camada="bloco">
+    <span>Agendar visita</span>
+    <span class="nav__cta-seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+  </a>
+</header>
