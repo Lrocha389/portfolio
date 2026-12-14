@@ -1,0 +1,1 @@
+[{"t":0.05,"js":"document.getElementById('sobre').scrollIntoView({block:'start'}); scrollBy(0,-60)"}]

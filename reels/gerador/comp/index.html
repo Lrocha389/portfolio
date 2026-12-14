@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reels LR</title>
+<style>
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Manrope; src: url(fonts/manrope-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; }
+@font-face { font-family: Caveat; src: url(fonts/caveat-latin-wght-normal.woff2) format('woff2'); font-weight: 400 700; }
+:root {
+  --pagina: #0c0b14; --vermelho: #6a5cff; --vermelho-texto: #3fe6cc; --ponto: #2ff0c8;
+  --titulo-topo: #a084ff; --titulo-meio: #5b82f5; --lilas: #9b7dff; --azul: #5b8dff;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; background: var(--pagina); overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--pagina); font-family: Manrope, sans-serif; color: #f4f2ff; }
+.cena { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
+.fundo { position: absolute; inset: 0;
+  background: radial-gradient(900px 700px at 50% 35%, rgba(106,92,255,.28), transparent 70%),
+              radial-gradient(700px 600px at 80% 90%, rgba(47,240,200,.12), transparent 70%), var(--pagina); }
+.grade { position: absolute; inset: 0; opacity: .14;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 60px 60px; mask-image: radial-gradient(closest-side, #000, transparent); }
+img.full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+/* janela de navegador */
+.janela { position: absolute; border-radius: 22px; overflow: hidden; background: #15131f;
+  box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 0 2px rgba(160,132,255,.35), 0 0 80px rgba(106,92,255,.25); }
+.janela__barra { height: 44px; background: #1b1928; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+.janela__barra i { width: 13px; height: 13px; border-radius: 50%; background: #3a3650; }
+.janela__barra i:nth-child(1) { background: #ff6b81; } .janela__barra i:nth-child(2) { background: #ffd36e; } .janela__barra i:nth-child(3) { background: #36e6c8; }
+.janela__url { margin-left: 16px; flex: 1; height: 26px; border-radius: 13px; background: #24213a; color: #a9a3c9; font: 600 15px Manrope; display: flex; align-items: center; padding: 0 14px; }
+.janela__tela { position: relative; overflow: hidden; }
+.janela__tela img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* legendas */
+#legenda { position: absolute; left: 60px; right: 60px; top: 1330px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; z-index: 50; }
+#legenda span { font: 400 84px/1.08 Anton; text-transform: uppercase; color: #fff; letter-spacing: .5px; display: inline-block;
+  -webkit-text-stroke: 0; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
+#legenda span.on { color: var(--vermelho-texto); }
+#legenda span.ja { color: #fff; }
+
+/* selos */
+.selo { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px; font: 800 34px Manrope; letter-spacing: 2px; }
+.rec { background: rgba(12,11,20,.82); border: 2px solid rgba(255,255,255,.15); }
+.rec b { width: 22px; height: 22px; border-radius: 50%; background: #ff4d6a; box-shadow: 0 0 20px #ff4d6a; }
+
+/* cartões de palavra-chave */
+.chip { position: absolute; left: 90px; width: 900px; height: 190px; border-radius: 28px; display: flex; align-items: center; gap: 34px; padding: 0 44px;
+  background: linear-gradient(135deg, rgba(36,32,64,.96), rgba(20,18,34,.96)); border: 2px solid rgba(160,132,255,.45);
+  box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.chip__ic { width: 112px; height: 112px; border-radius: 26px; background: var(--vermelho); display: grid; place-items: center; flex: none; }
+.chip__ic svg { width: 64px; height: 64px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.chip__tx { font: 400 74px/1 Anton; text-transform: uppercase; }
+.chip__tx small { display: block; font: 700 28px Manrope; text-transform: none; color: #b8b2da; margin-top: 10px; letter-spacing: 0; }
+.cursor { position: absolute; width: 64px; height: 64px; z-index: 40; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.cursor svg { width: 64px; height: 64px; }
+.cursor em { position: absolute; left: 50px; top: 48px; font: 800 22px Manrope; font-style: normal; padding: 5px 12px; border-radius: 8px; color: #0c0b14; white-space: nowrap; }
+
+/* projetos */
+.rotulo { position: absolute; left: 90px; right: 90px; }
+.rotulo .num { font: 400 120px/1 Anton; color: var(--vermelho-texto); }
+.rotulo .nome { font: 400 96px/1 Anton; text-transform: uppercase; }
+.rotulo .cat { font: 700 32px Manrope; color: #b8b2da; margin-top: 12px; }
+
+/* comparador */
+.etq { position: absolute; font: 800 30px Manrope; letter-spacing: 3px; padding: 12px 22px; border-radius: 12px; }
+
+/* final */
+.grande { position: absolute; left: 0; right: 0; text-align: center; font: 400 190px/.92 Anton; text-transform: uppercase;
+  background: linear-gradient(180deg, #fbfaff 0%, var(--titulo-topo) 55%, var(--titulo-meio) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mao { position: absolute; left: 0; right: 0; text-align: center; font: 700 150px/1 Caveat; color: var(--vermelho-texto); }
+.cta { position: absolute; left: 140px; width: 800px; height: 150px; border-radius: 26px; background: var(--vermelho); display: flex; align-items: center; justify-content: center; gap: 22px;
+  font: 400 70px Anton; text-transform: uppercase; box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 30px 90px rgba(106,92,255,.6); }
+.arroba { position: absolute; left: 0; right: 0; text-align: center; font: 800 52px Manrope; color: #f4f2ff; }
+.pq { display: inline-block; width: .16em; height: .16em; background: var(--ponto); border-radius: .02em; margin-left: .04em; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 90; pointer-events: none; }
+#vinheta { position: absolute; inset: 0; z-index: 60; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
+#escuro { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 45; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, transparent, rgba(12,11,20,.85) 45%, rgba(12,11,20,.95)); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- A/B/D: celular em tela cheia -->
+  <div class="cena" id="cMob"><img class="full" id="mobImg"></div>
+
+  <!-- C1: navegador inclinado -->
+  <div class="cena" id="cJan">
+    <div class="fundo"></div><div class="grade"></div>
+    <div class="selo" id="tag18" style="left:50%; top:300px; transform:translateX(-50%); background:rgba(106,92,255,.25); border:2px solid rgba(160,132,255,.6); white-space:nowrap">18 cursores · 1 página</div>
+    <div class="janela" id="jan" style="left:40px; top:560px; width:1000px;">
+      <div class="janela__barra"><i></i><i></i><i></i><div class="janela__url">lrocha389.github.io/portfolio</div></div>
+      <div class="janela__tela" style="height:577px"><img id="janImg"></div>
+    </div>
+  </div>
+
+  <!-- C2 e E1: recorte do desktop -->
+  <div class="cena" id="cCrop"><img id="cropImg" style="position:absolute; left:0; top:0; height:1920px; transform-origin:0 0"></div>
+
+  <!-- E2: palavras-chave -->
+  <div class="cena" id="cChips">
+    <div class="fundo"></div><div class="grade"></div>
+    <div class="grande" id="sobMedida" style="top:250px; font-size:150px">Sob medida<span class="pq"></span></div><div id="chips"></div>
+  </div>
+
+  <!-- F: projetos -->
+  <div class="cena" id="cProj">
+    <div class="fundo"></div><div class="grade"></div>
+    <div class="janela" id="p1" style="left:60px; top:300px; width:960px;">
+      <div class="janela__barra"><i></i><i></i><i></i><div class="janela__url">barbearia-vip · BarberGest</div></div>
+      <div class="janela__tela" style="height:600px"><img id="p1img" src="img/proj-barbergest.webp"></div>
+    </div>
+    <div class="rotulo" id="r1" style="top:1000px"><div class="num">01</div><div class="nome">BarberGest</div><div class="cat">Sistema + agenda · Barbearia VIP</div></div>
+    <div class="janela" id="p2" style="left:60px; top:300px; width:960px;">
+      <div class="janela__barra"><i></i><i></i><i></i><div class="janela__url">gorillaz-bjj · site + painel</div></div>
+      <div class="janela__tela" style="height:600px"><img id="p2img" src="img/proj-gorillaz.webp"></div>
+    </div>
+    <div class="rotulo" id="r2" style="top:1000px"><div class="num">02</div><div class="nome">Gorillaz BJJ</div><div class="cat">Site + sistema · academia</div></div>
+  </div>
+
+  <!-- G: comparador -->
+  <div class="cena" id="cComp">
+    <div class="fundo"></div><div class="grade"></div>
+    <div id="compBox" style="position:absolute; left:60px; top:420px; width:960px;">
+      <div class="janela" style="position:relative; width:960px;">
+        <div class="janela__barra"><i></i><i></i><i></i><div class="janela__url">BarberGest · v1 → hoje</div></div>
+        <div class="janela__tela" style="height:600px">
+          <img src="img/comp-barbergest-hoje.webp">
+          <div id="mvpClip" style="position:absolute; inset:0; overflow:hidden"><img src="img/comp-barbergest-mvp.webp" style="filter:grayscale(1) contrast(1.1)"></div>
+          <div id="fio" style="position:absolute; top:0; bottom:0; width:6px; margin-left:-3px; background:var(--ponto); box-shadow:0 0 30px var(--ponto)"></div>
+        </div>
+      </div>
+      <div class="etq" id="eMvp" style="left:0; top:680px; background:#2a2740; color:#d8d4f2">V1 · RASCUNHO</div>
+      <div class="etq" id="eHoje" style="right:0; top:680px; background:var(--ponto); color:#0c0b14">HOJE · NO AR</div>
+    </div>
+  </div>
+
+  <!-- H: chamada final -->
+  <div class="cena" id="cFim">
+    <img class="full" id="fimImg" style="filter:blur(14px) brightness(.35) saturate(1.2); transform:scale(1.15)">
+    <div class="fundo" style="opacity:.75"></div>
+    <div class="grande" id="g1" style="top:430px">Tem um<br>projeto?</div>
+    <div class="mao" id="g2" style="top:840px">me chama.</div>
+    <div id="fimCta">
+      <div class="cta" style="top:1080px"><img src="img/favicon.svg" style="width:84px;height:84px;border-radius:18px"><span>Link na bio</span></div>
+      <div class="arroba" style="top:1270px">@lprocha.dev</div>
+    </div>
+    <div id="fimCursores"></div>
+  </div>
+
+  <div id="escuro"></div>
+  <div id="legenda"></div>
+  <div class="selo rec" id="aoVivo" style="left:60px; top:240px; opacity:0"><b></b>AO VIVO</div>
+  <div id="vinheta"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const CORES = ['#8be3c9','#ffd36e','#c2a8ff','#ff9fb8','#72d4ff','#ffb07c','#a6ee8c','#f5a6ff','#9fb4ff','#ffe28f'];
+const NOMES = ['Ana','Bia','Caio','Duda','Enzo','Gabi','Leo','Malu','Nina','Theo'];
+const SETA = '<svg viewBox="0 0 20 20"><path fill="FILL" stroke="#0c0b14" stroke-width="1.2" d="M3.6 2.4 17.4 8.7c.8.36.75 1.05-.08 1.3l-5.9 1.75-1.9 6.1c-.25.82-.95.85-1.3.06z"/></svg>';
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eob = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const pad = (n) => String(n).padStart(5, '0');
+let CFG = { mob: 1, desk: 1, d_sobre: 1, d_contato: 1 };
+window.setCfg = (c) => (CFG = { ...CFG, ...c });
+const quadro = (dir, s) => `/${dir}/f${pad(cl(Math.round(s * 30), 0, CFG[dir] - 1))}.jpg`;
+
+// cena visível com entrada/saída rápidas (corte com leve zoom)
+function cena(el, t, a, b, ent = 0.18, sai = 0.18) {
+  const v = t >= a - ent && t < b + sai;
+  if (!v) { el.style.opacity = 0; el.style.display = 'none'; return false; }
+  el.style.display = 'block';
+  const i = ent ? eo(seg(t, a - ent, a)) : 1;
+  const o = sai ? 1 - seg(t, b, b + sai) : 1;
+  el.style.opacity = Math.min(i, o);
+  return true;
+}
+const imgs = [];
+function src(img, url) { if (img.getAttribute('src') !== url) { img.src = url; imgs.push(img); } }
+
+// ---------- legendas ----------
+let PAL = [];
+const SEM_LEGENDA = [[17.62, 22.7], [31.95, 99]];
+const TAM = [2,3,3,2,2,3,3,2,2,2,4,1,1,2,2,3,3,13,3,3,3,3,2,3,3,3,2,5];
+function blocos() {
+  const out = []; let i = 0;
+  for (const n of TAM) { out.push(PAL.slice(i, i + n)); i += n; }
+  return out.filter((b) => b.length);
+}
+let BL = [];
+function legenda(t) {
+  const L = $('legenda');
+  if (SEM_LEGENDA.some(([a, b]) => t >= a && t < b)) { L.innerHTML = ''; return; }
+  let b = null;
+  for (let i = 0; i < BL.length; i++) {
+    const ini = BL[i][0].s - 0.08, fim = (BL[i + 1] ? BL[i + 1][0].s - 0.08 : BL[i].at(-1).e + 0.6);
+    if (t >= ini && t < fim) { b = BL[i]; break; }
+  }
+  if (!b) { L.innerHTML = ''; return; }
+  const k = eob(seg(t, b[0].s - 0.08, b[0].s + 0.1));
+  L.style.transform = `scale(${lerp(0.85, 1, k)})`;
+  L.style.opacity = cl(k * 1.4);
+  L.innerHTML = b.map((w) => `<span class="${t >= w.s ? (t < w.e + 0.05 ? 'on' : 'ja') : ''}" style="opacity:${t >= w.s - 0.02 ? 1 : 0.35}">${w.w.replace(/[.,:]$/, '')}</span>`).join('');
+}
+
+// ---------- palavras-chave ----------
+const CHIPS = [
+  { t: 17.6, tx: 'Agenda online', sub: 'o cliente marca sozinho', ic: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>' },
+  { t: 18.8, tx: 'Pix', sub: 'cobrança com QR Code', ic: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M8.5 12h7"/>' },
+  { t: 20.2, tx: 'WhatsApp', sub: 'aviso automático', ic: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10h6M9 13.5h4"/>' },
+  { t: 21.18, tx: 'Caixa na mão', sub: 'quanto entrou no dia', ic: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9.5 8.5l2 2 3.5-4"/>' },
+];
+function montaChips() {
+  $('chips').innerHTML = CHIPS.map((c, i) => `
+    <div class="chip" id="chip${i}" style="top:${520 + i * 240}px"><div class="chip__ic"><svg viewBox="0 0 24 24">${c.ic}</svg></div>
+      <div class="chip__tx">${c.tx}<small>${c.sub}</small></div></div>
+    <div class="cursor" id="cur${i}">${SETA.replace('FILL', CORES[i])}<em style="background:${CORES[i]}">${NOMES[i]}</em></div>`).join('');
+}
+function chips(t) {
+  CHIPS.forEach((c, i) => {
+    const el = $('chip' + i), cu = $('cur' + i);
+    const p = seg(t, c.t - 0.05, c.t + 0.45);
+    const x = lerp(i % 2 ? 1100 : -1000, 0, eo(p));
+    const y0 = 520 + i * 240;
+    el.style.transform = `translateX(${x}px) rotate(${lerp(i % 2 ? 6 : -6, 0, eo(p))}deg) scale(${lerp(0.9, 1, eob(p))})`;
+    el.style.opacity = p > 0 ? 1 : 0;
+    // o cursor arrasta o cartão e depois solta e sai
+    const solta = seg(t, c.t + 0.5, c.t + 1.1);
+    const cx = (i % 2 ? 860 : 160) + x + lerp(0, i % 2 ? 260 : -300, eio(solta));
+    const cy = y0 + 120 + lerp(0, 420, eio(solta)) * (i === 3 ? 0.5 : 1);
+    cu.style.transform = `translate(${cx}px, ${cy}px)`;
+    cu.style.opacity = p > 0 ? 1 - seg(t, c.t + 0.9, c.t + 1.1) : 0;
+  });
+}
+
+// ---------- cursores do fecho ----------
+function montaFim() {
+  $('fimCursores').innerHTML = CORES.slice(0, 8).map((c, i) => `<div class="cursor" id="fc${i}">${SETA.replace('FILL', c)}<em style="background:${c}">${NOMES[i]}</em></div>`).join('');
+}
+function fimCursores(t) {
+  for (let i = 0; i < 8; i++) {
+    const el = $('fc' + i);
+    const a = (i / 8) * Math.PI * 2 + 0.4;
+    const p = eo(seg(t, 34.0 + i * 0.05, 34.8 + i * 0.05));
+    const r = lerp(1300, 1, p);
+    const ox = 540 + Math.cos(a) * (430 + 20 * Math.sin(t * 3 + i)), oy = 1155 + Math.sin(a) * (190 + 14 * Math.cos(t * 2.4 + i));
+    el.style.transform = `translate(${ox + Math.cos(a) * r - 20}px, ${oy + Math.sin(a) * r - 20}px)`;
+    el.style.opacity = t > 34 ? 1 : 0;
+  }
+}
+
+// ---------- quadro ----------
+window.render = async function (t) {
+  imgs.length = 0;
+  // A/B: abertura no celular (0 a 7 s), D: o hero pronto (11.3 a 14.3 s)
+  const mobA = t < 7.0, mobD = t >= 11.3 && t < 14.3;
+  const cm = $('cMob');
+  if (cena(cm, t, mobA ? 0 : 11.3, mobA ? 7.0 : 14.3, mobA ? 0 : 0.15, 0.15) && (mobA || mobD || t < 7.15 || t < 14.45)) {
+    let s, z = 1, oy = 52;
+    if (t < 7.15) { s = 0.6 + t * 0.81; z = lerp(1.12, 1, eo(seg(t, 0, 1.2))); oy = 30; }
+    else { s = 5.9 + (t - 11.3) * 0.13; z = lerp(1.0, 1.14, eio(seg(t, 11.3, 14.3))); }
+    src($('mobImg'), quadro('mob', s));
+    cm.style.transformOrigin = `${t < 7.15 ? 50 : 30}% ${oy}%`;
+    cm.style.transform = `scale(${z})`;
+  }
+  // C1: navegador inclinado com o desktop montando (7 a 9 s)
+  if (cena($('cJan'), t, 7.0, 9.0, 0.15, 0.15)) {
+    const p = seg(t, 6.85, 9.15);
+    src($('janImg'), quadro('desk', 2.6 + (t - 7.0) * 2));
+    $('jan').style.transform = `perspective(1600px) rotateX(${lerp(16, 4, eo(p))}deg) rotateY(${lerp(-18, 6, eio(p))}deg) scale(${lerp(0.88, 1.04, eo(p))})`;
+  }
+  // C2 e E1: recorte panorâmico do desktop
+  const crop = $('cCrop');
+  const c2 = t >= 8.85 && t < 11.45, e1 = t >= 14.15 && t < 17.8;
+  if (cena(crop, t, c2 ? 9.0 : 14.3, c2 ? 11.3 : 17.65, 0.15, 0.15)) {
+    const K = 1920 / 840; // px do quadro por px de css (altura cheia)
+    let s, cssX, dir, z = 1;
+    if (c2) { dir = 'desk'; s = 9.0 + (t - 9.0) * 3; cssX = lerp(10, 300, eio(seg(t, 9.0, 11.3))); }
+    else { dir = 'd_sobre'; s = 1.2 + (t - 14.3); cssX = lerp(40, 960, eio(seg(t, 14.3, 17.6))); }
+    src($('cropImg'), quadro(dir, s));
+    $('cropImg').style.width = 1456 * K + 'px';
+    $('cropImg').style.transform = `translateX(${-cssX * K}px) scale(${z})`;
+  }
+  // E2: palavras-chave
+  if (cena($('cChips'), t, 17.6, 22.7, 0.12, 0.15)) {
+    chips(t);
+    const sm = seg(t, 17.6, 17.95);
+    $('sobMedida').style.transform = `scale(${lerp(1.3, 1, eo(sm))})`;
+    $('sobMedida').style.opacity = sm;
+  }
+  // F: projetos
+  if (cena($('cProj'), t, 22.7, 28.05, 0.15, 0.15)) {
+    const a = eo(seg(t, 22.6, 23.1)), b = eo(seg(t, 25.9, 26.4));
+    $('p1').style.transform = `translateY(${lerp(500, 0, a) - 140 * b}px) scale(${lerp(1, 0.86, b)}) rotate(${lerp(4, 0, a) - 2 * b}deg)`;
+    $('p1').style.opacity = 1 - 0.55 * b;
+    $('p1img').style.transform = `scale(${lerp(1.0, 1.12, seg(t, 22.7, 26.4))})`;
+    $('r1').style.opacity = a * (1 - seg(t, 25.8, 26.0));
+    $('r1').style.transform = `translateY(${lerp(60, 0, a)}px)`;
+    $('p2').style.transform = `translateX(${lerp(1150, 0, b)}px) rotate(${lerp(8, 0, b)}deg)`;
+    $('p2').style.opacity = b > 0 ? 1 : 0;
+    $('p2img').style.transform = `scale(${lerp(1.0, 1.1, seg(t, 26.0, 28.1))})`;
+    $('r2').style.opacity = eo(seg(t, 26.1, 26.5));
+    $('r2').style.transform = `translateY(${lerp(60, 0, eo(seg(t, 26.1, 26.5)))}px)`;
+  }
+  // G: comparador, do rascunho ao ar, com o zoom do riser
+  if (cena($('cComp'), t, 28.05, 32.0, 0.15, 0)) {
+    const w = eio(seg(t, 28.5, 30.0));
+    $('mvpClip').style.clipPath = `inset(0 0 0 ${w * 100}%)`;
+    $('fio').style.left = w * 100 + '%';
+    $('fio').style.opacity = w > 0.01 && w < 0.99 ? 1 : 0;
+    $('eMvp').style.opacity = 1 - seg(t, 29.6, 29.9);
+    $('eHoje').style.opacity = seg(t, 29.4, 29.8);
+    const r = Math.pow(seg(t, 30.4, 32.05), 2.5);
+    $('compBox').style.transform = `scale(${lerp(1, 1.0 + 1.4, r)}) translateY(${lerp(0, 60, r)}px)`;
+    $('compBox').style.filter = `blur(${r * 10}px)`;
+  }
+  // H: chamada final
+  if (cena($('cFim'), t, 32.05, 40, 0, 0)) {
+    src($('fimImg'), quadro('d_contato', 10 + (t - 32) * 0.8));
+    const g1 = seg(t, 32.1, 32.4);
+    const tre = Math.max(0, 1 - seg(t, 32.4, 32.9)) * 14;
+    $('g1').style.transform = `translate(${Math.sin(t * 90) * tre}px, ${Math.cos(t * 77) * tre}px) scale(${lerp(1.6, 1, eo(g1))})`;
+    $('g1').style.opacity = g1 > 0 ? 1 : 0;
+    const g2 = seg(t, 33.12, 33.45);
+    $('g2').style.transform = `rotate(-5deg) scale(${lerp(0.4, 1, eob(g2))})`;
+    $('g2').style.opacity = g2 > 0 ? 1 : 0;
+    const g3 = seg(t, 33.9, 34.35);
+    $('fimCta').style.transform = `translateY(${lerp(180, 0, eo(g3))}px) scale(${1 + 0.025 * Math.sin(Math.max(0, t - 34.4) * 6)})`;
+    $('fimCta').style.opacity = g3;
+    fimCursores(t);
+  }
+  // selo AO VIVO
+  const av = seg(t, 10.3, 10.45) * (1 - seg(t, 11.2, 11.35));
+  $('aoVivo').style.opacity = av;
+  $('aoVivo').style.transform = `scale(${lerp(0.6, 1, eob(seg(t, 10.3, 10.5)))})`;
+  $('aoVivo').querySelector('b').style.opacity = Math.floor(t * 3) % 2 ? 0.35 : 1;
+  // escurecimento sob a legenda nas cenas com imagem cheia
+  $('escuro').style.opacity = (t < 17.6 || (t >= 22.7 && t < 32)) ? 0.9 : 0;
+  // flashes nos cortes
+  const flashes = [[32.05, 0.9], [7.0, 0.25], [17.6, 0.2], [22.7, 0.2], [28.05, 0.15]];
+  $('flash').style.opacity = Math.max(0, ...flashes.map(([a, k]) => k * (1 - seg(t, a, a + 0.22)) * (t >= a ? 1 : 0)));
+  legenda(t);
+  await Promise.all(imgs.map((i) => i.decode().catch(() => {})));
+};
+
+window.inicia = async function () {
+  PAL = await (await fetch('words.json')).json();
+  BL = blocos();
+  montaChips(); montaFim();
+  await document.fonts.load('400 80px Anton'); await document.fonts.load('800 30px Manrope'); await document.fonts.load('700 100px Caveat');
+  await Promise.all([...document.images].filter((i) => i.getAttribute('src')).map((i) => i.decode().catch(() => {})));
+};
+</script>
+</body>
+</html>
