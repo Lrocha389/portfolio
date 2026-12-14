@@ -1,0 +1,48 @@
+/* Bigode Pet: tokens. Nenhuma cor, fonte ou curva solta no resto do CSS. */
+:root {
+  /* loja: escuro quente com âmbar de bigode */
+  --pagina: #14110c;
+  --pagina-2: #1c1811;
+  --cartao: #221d15;
+  --cartao-2: #2a241a;
+  --fio: rgba(255, 238, 210, 0.09);
+  --fio-forte: rgba(255, 238, 210, 0.18);
+  --texto: #f7efe2;
+  --texto-2: #c7bba8;
+  --texto-3: #8f8473;
+  --ambar: #ffb02e;
+  --ambar-2: #ffcf7a;
+  --ambar-sombra: rgba(255, 176, 46, 0.42);
+  --ambar-fundo: rgba(255, 176, 46, 0.12);
+  --tinta: #1a1208;
+  --ia: #6ee7b7;
+  --ia-fundo: rgba(110, 231, 183, 0.12);
+  --origem: #8fa3ff;
+  --origem-fundo: rgba(143, 163, 255, 0.12);
+
+  /* WhatsApp em modo escuro */
+  --wa-fundo: #0b141a;
+  --wa-barra: #202c33;
+  --wa-entrada: #202c33;
+  --wa-saida: #005c4b;
+  --wa-texto: #e9edef;
+  --wa-texto-2: #8696a0;
+  --wa-verde: #00a884;
+  --wa-azul: #53bdeb;
+  --wa-aviso: #182229;
+  --wa-aviso-texto: #ffd279;
+  --wa-padrao: rgba(255, 255, 255, 0.025);
+
+  --cel-moldura: #050505;
+  --cel-borda: #2b2b2b;
+
+  /* letra */
+  --f-titulo: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-texto: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* forma */
+  --raio: 18px;
+  --raio-p: 10px;
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
