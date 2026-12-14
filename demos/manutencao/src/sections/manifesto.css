@@ -1,0 +1,12 @@
+.manifesto { position: relative; z-index: 2; background: var(--bg); padding: 0 0 clamp(120px, 16vw, 220px); }
+.manifesto__in { padding-top: clamp(72px, 10vw, 150px); align-items: start; }
+.manifesto__side { grid-column: 1 / 4; line-height: 1.7; padding-top: 0.6em; }
+.manifesto__text {
+  grid-column: 4 / 12; font-size: clamp(30px, 3.75vw, 54px); font-weight: 460; font-variation-settings: 'wdth' 96;
+  letter-spacing: -0.024em; line-height: 1.08;
+}
+.manifesto__text .w { color: var(--fg); opacity: 0.17; }
+@media (max-width: 760px) {
+  .manifesto__side { grid-column: 1 / -1; margin-bottom: 26px; }
+  .manifesto__text { grid-column: 1 / -1; font-size: 27px; }
+}

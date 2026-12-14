@@ -1,0 +1,31 @@
+.ficha { position: relative; background: var(--bg); padding-bottom: clamp(100px, 12vw, 180px); }
+.ficha__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; padding: clamp(70px, 9vw, 130px) var(--gut) 0; }
+.ficha__title { grid-column: 1 / 6; align-self: start; position: sticky; top: calc(var(--nav-h) + 30px); font-size: clamp(54px, 7vw, 112px); }
+.ficha__side { grid-column: 6 / 13; }
+.ficha__nums { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: clamp(40px, 5vw, 70px); }
+.num { position: relative; padding-top: 14px; }
+.num__rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--fg); transform-origin: 0 50%; }
+.num__v { font-size: clamp(96px, 11.5vw, 190px); line-height: 0.78; margin: 18px 0 14px; font-weight: 860; font-variation-settings: 'wdth' 62; display: flex; }
+.odo__d { display: inline-block; height: 0.78em; overflow: clip; position: relative; }
+.odo__reel { display: flex; flex-direction: column; }
+.odo__reel span { display: block; height: 0.78em; line-height: 0.78; padding-top: 0.025em; }
+.num .micro.mono { max-width: 30ch; line-height: 1.6; }
+
+.os { margin-top: clamp(70px, 8vw, 120px); }
+.os__bar { display: flex; justify-content: space-between; align-items: center; background: var(--fg); color: var(--bg); padding: 7px 12px; }
+.os__body { margin: 0; border: 1px solid var(--fg); border-top: 0; padding: 8px 0; }
+.os__body > div {
+  display: grid; grid-template-columns: minmax(120px, 0.38fr) 1fr; gap: 16px; padding: 9px 12px; align-items: baseline;
+  transition: transform 0.4s var(--out), background-color 0.3s;
+}
+.os__body > div:hover { transform: translateX(10px); background: var(--row); }
+.os__body dt { color: var(--dim); }
+.os__body dd { margin: 0; font-size: 14px; }
+.os__foot { margin-top: 14px; }
+@media (max-width: 760px) {
+  .ficha__title { grid-column: 1 / -1; position: static; font-size: 54px; margin-bottom: 44px; }
+  .ficha__side { grid-column: 1 / -1; }
+  .num__v { font-size: 17vw; }
+  .os__body > div { grid-template-columns: 1fr; gap: 4px; }
+  .os__body dd { font-size: 13px; }
+}

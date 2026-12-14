@@ -1,0 +1,31 @@
+.detalhes { position: relative; background: var(--bg); padding-bottom: clamp(60px, 8vw, 110px); }
+.detalhes__head { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(80px, 11vw, 160px) var(--gut) 0; }
+.detalhes__title { font-size: clamp(56px, 9.6vw, 138px); }
+.t-line { display: block; }
+.detalhes__wire { display: block; width: 1px; height: 64px; background: var(--fg); margin: 34px 0 26px; transform-origin: 50% 0; }
+.detalhes__cap { line-height: 1.7; margin-bottom: 28px; }
+
+.fita { position: relative; height: 100svh; overflow: clip; background: var(--bg); }
+.fita__track { position: absolute; left: 0; top: 50%; display: flex; gap: clamp(16px, 2vw, 32px); padding: 0 var(--gut) 0 40vw; transform: translateY(-50%); will-change: transform; }
+.fita__card { margin: 0; width: calc(66svh * 0.714); flex: none; }
+.fita__slit { position: relative; aspect-ratio: 5 / 7; overflow: hidden; clip-path: inset(49.5% 0 49.5% 0); background: #050505; }
+.fita__slit img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.32); filter: brightness(0.25) grayscale(1); }
+.fita__card figcaption { margin-top: 14px; display: flex; gap: 10px; }
+.fita__card figcaption .mono { color: var(--dim); }
+.fita__meta { position: absolute; left: var(--gut); right: var(--gut); bottom: 26px; display: flex; align-items: center; gap: 18px; }
+.fita__n { display: inline-block; height: 1.25em; overflow: hidden; vertical-align: bottom; }
+.fita__n span { display: block; }
+.fita__bar { flex: 1; height: 1px; background: var(--rule); }
+.fita__bar s { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; }
+@media (max-width: 760px) {
+  .fita__card { width: 74vw; }
+  .fita__slit { aspect-ratio: 4 / 5; }
+  .fita__track { padding-left: var(--gut); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fita { height: auto; overflow-x: auto; padding: 40px 0 80px; }
+  .fita__track { position: static; transform: none; padding-left: var(--gut); }
+  .fita__slit { clip-path: none; }
+  .fita__slit img { transform: none; filter: none; }
+  .fita__meta { display: none; }
+}

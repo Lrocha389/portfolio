@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MI MANUTENÇÕES · manutenção de escavadeiras e linha pesada</title>
+  <meta name="description" content="Manutenção de escavadeiras e máquinas da linha pesada, com foco em SANY: diagnóstico, hidráulica, motor, material rodante e solda, na oficina ou no campo. Conceito de demonstração." />
+  <meta name="claude:search" content="MI MANUTENÇÕES, manutenção de máquinas pesadas, escavadeira SANY, demo de portfólio" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var r = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('is-loading');
+      setTimeout(function () { if (!window.__booted) r.classList.remove('is-loading'); }, 5000);
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.type = 'image/webp'; l.fetchPriority = 'high';
+      l.href = 'frames/' + (/[?&]hd\b/.test(location.search) ? 'giro-hd' : 'giro') + '/0001.webp';
+      document.head.appendChild(l);
+    })();
+  </script>
+  <style>
+    html { background: #000; }
+    .loader { display: none; }
+    .is-loading .loader { position: fixed; inset: 0; z-index: 300; display: block; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ne" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+  </svg>
+
+  <!-- loader: conta-giros de diesel -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__strip"></div>
+    <div class="loader__gauge">
+      <div class="loader__brand"><span class="wordmark">MI MANUTENÇÕES</span><span class="loader__model micro dim">OFICINA · CAMPO</span></div>
+      <p class="loader__rpm"><span class="loader__n">0</span><span class="loader__unit micro">RPM</span></p>
+      <div class="tach">
+        <p class="tach__nums mono"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>22</span></p>
+        <div class="tach__track"><i class="tach__zone tach__zone--1"></i><i class="tach__zone tach__zone--2"></i><i class="tach__zone tach__zone--3"></i><i class="tach__fill"></i></div>
+        <p class="tach__ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></p>
+      </div>
+      <p class="loader__status micro"><span class="loader__what dim">QUADROS DO GIRO</span><span class="loader__count mono">000 / 121</span></p>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+
+  <header class="nav">
+    <a class="nav__brand wordmark" href="#topo" aria-label="MI MANUTENÇÕES, voltar ao topo">MI MANUTENÇÕES</a>
+    <div class="nav__clock micro"><span>BRASÍLIA</span> <i class="dot"></i> <span class="mono nav__time" data-tz="America/Sao_Paulo">--:--</span></div>
+    <nav class="nav__links micro" aria-label="Seções">
+      <a href="#servico"><span>SERVIÇO</span></a><a href="#processo"><span>PROCESSO</span></a>
+      <a href="#hidraulica" data-motor><span>HIDRÁULICA</span></a><a href="#agenda"><span>AGENDA</span></a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn micro nav__btn" href="#agenda"><span class="btn__roll" data-label="AGENDAR">AGENDAR</span></a>
+      <a class="sq" href="#agenda" aria-label="Agendar uma revisão"><svg><use href="#ne" /></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 giro: a escavadeira presa ao palco gira com o scroll -->
+    <section class="giro" id="topo" aria-label="A máquina">
+      <h1 class="sr-only">MI MANUTENÇÕES: manutenção de escavadeiras e da linha pesada</h1>
+      <div class="giro__stage">
+        <div class="giro__words" aria-hidden="true">
+          <p class="word word--d" data-word="0">MANUTENÇÃO</p>
+          <p class="word word--d" data-word="1">HIDRÁULICA</p>
+          <p class="word word--d word--left" data-word="2">MOTOR</p>
+          <p class="word word--m" data-word="0">MI</p>
+          <p class="word word--m" data-word="1">ÓLEO</p>
+          <p class="word word--m word--left" data-word="2">MOTOR</p>
+        </div>
+        <canvas class="giro__canvas" role="img" aria-label="Escavadeira hidráulica vermelha girando de frente para o perfil e para a traseira"></canvas>
+        <div class="giro__spots">
+          <div class="spot" data-spot="dentes"><i class="spot__ring"></i><i class="spot__line"></i>
+            <div class="spot__label micro"><p>01 CAÇAMBA</p><p class="spot__sub">DENTES E LÂMINA</p></div></div>
+          <div class="spot" data-spot="cilindro"><i class="spot__ring"></i><i class="spot__line"></i>
+            <div class="spot__label micro"><p>02 CILINDRO DA LANÇA</p><p class="spot__sub">VEDAÇÃO E HASTE</p></div></div>
+          <div class="spot" data-spot="motor"><i class="spot__ring"></i><i class="spot__line"></i>
+            <div class="spot__label micro"><p>03 MOTOR DIESEL</p><p class="spot__sub">ARREFECIMENTO E FILTROS</p></div></div>
+        </div>
+        <div class="hud micro">
+          <svg class="hud__dial" viewBox="0 0 48 48" aria-hidden="true"><circle class="hud__ring" cx="24" cy="24" r="21.5" /><path class="hud__arc" d="" />
+            <g class="hud__ticks"></g><line class="hud__needle" x1="24" y1="24" x2="24" y2="6" /><circle class="hud__hub" cx="24" cy="24" r="2" /></svg>
+          <p class="hud__deg"><span>GIRO</span> <b class="hud__n mono">000°</b></p>
+          <ol class="hud__ch">
+            <li><span>01 FRENTE</span><i><s></s></i></li>
+            <li><span>02 PERFIL</span><i><s></s></i></li>
+            <li><span>03 TRASEIRA</span><i><s></s></i></li>
+          </ol>
+        </div>
+      </div>
+      <div class="giro__flow micro">
+        <div class="flow flow--hero"><p data-ln><i class="dot"></i> MANUTENÇÃO DE ESCAVADEIRAS</p><p data-ln>LINHA PESADA · FOCO EM SANY</p><p data-ln>NA OFICINA OU NO CAMPO</p></div>
+        <div class="flow note" data-at="0.15"><p class="note__label" data-ln><i class="dot"></i> CAÇAMBA</p><p data-ln>DENTES E LÂMINA</p><p data-ln>PINOS E BUCHAS</p><p data-ln>SOLDA DE REFORÇO</p></div>
+        <div class="flow note" data-at="0.42" id="hidraulica"><p class="note__label" data-ln><i class="dot"></i> HIDRÁULICA</p><p data-ln>BOMBA E COMANDO</p><p data-ln>CILINDROS E VEDAÇÕES</p><p data-ln>MANGUEIRAS SOB MEDIDA</p></div>
+        <div class="flow window" data-at="0.47" data-side="right"><p class="window__bar" data-ln>DIAGNÓSTICO <i class="dot dot--fg"></i></p>
+          <div class="window__body"><p data-ln>LEITURA DE FALHAS</p><p data-ln>PRESSÃO E VAZÃO</p><p data-ln>ANÁLISE DE ÓLEO</p><p data-ln>LAUDO COM FOTOS</p></div></div>
+        <div class="flow note" data-at="0.74"><p class="note__label" data-ln><i class="dot"></i> TRASEIRA</p><p data-ln>MOTOR DIESEL</p><p data-ln>ARREFECIMENTO</p><p data-ln>FILTROS E CORREIAS</p></div>
+        <div class="flow window" data-at="0.79" data-side="right"><p class="window__bar" data-ln>PREVENTIVA <i class="dot dot--fg"></i></p>
+          <div class="window__body"><p data-ln>PLANO POR HORÍMETRO</p><p data-ln>ÓLEO, FILTROS E GRAXA</p><p data-ln>INSPEÇÃO DE ESTEIRA</p><p data-ln class="dim">*INTERVALOS DO MANUAL DA MÁQUINA</p></div></div>
+      </div>
+    </section>
+
+    <!-- 02 manifesto -->
+    <section class="manifesto" id="servico" aria-labelledby="manifesto-t">
+      <p class="rule micro"><span><i class="dot"></i> O SERVIÇO</span><span class="mono">02 / 06</span></p>
+      <div class="manifesto__in grid12">
+        <p class="manifesto__side mono micro dim">LINHA PESADA<br />FOCO EM SANY<br />OFICINA E CAMPO</p>
+        <p class="manifesto__text" id="manifesto-t">Máquina parada é obra parada. A MI MANUTENÇÕES cuida de escavadeiras e da linha pesada — na oficina ou onde a máquina estiver — com diagnóstico antes do orçamento e a peça certa na primeira visita.</p>
+      </div>
+    </section>
+
+    <!-- 03 detalhes: fita presa com fendas de luz -->
+    <section class="detalhes" aria-labelledby="detalhes-t">
+      <p class="rule micro"><span><i class="dot"></i> NA OFICINA</span><span class="mono">03 / 06</span></p>
+      <div class="detalhes__head">
+        <h2 class="display detalhes__title" id="detalhes-t"><span class="t-line">CADA FALHA</span><span class="t-line">TEM UMA CAUSA</span></h2>
+        <i class="detalhes__wire" aria-hidden="true"></i>
+        <p class="detalhes__cap micro mono dim">ESTEIRA, SOLDA, ARREFECIMENTO E ELÉTRICA.<br />O DIAGNÓSTICO VEM ANTES DA PEÇA.</p>
+        <a class="btn micro" href="#processo"><span class="btn__roll" data-label="VER O PROCESSO">VER O PROCESSO</span></a>
+      </div>
+    </section>
+    <section class="fita" aria-label="Serviços em fotos">
+      <div class="fita__track">
+        <figure class="fita__card"><div class="fita__slit"><img src="img/detalhe-esteira.webp" width="900" height="1260" alt="Esteira e roda motriz de uma escavadeira laranja" loading="lazy" decoding="async" /></div>
+          <figcaption class="micro"><span class="mono">01</span> MATERIAL RODANTE · ESTEIRA E ROLETES</figcaption></figure>
+        <figure class="fita__card"><div class="fita__slit"><img src="img/detalhe-solda.webp" width="900" height="1260" alt="Soldador reforçando a peça de uma máquina pesada, com faíscas" loading="lazy" decoding="async" /></div>
+          <figcaption class="micro"><span class="mono">02</span> SOLDA · CAÇAMBA, LANÇA E BRAÇO</figcaption></figure>
+        <figure class="fita__card"><div class="fita__slit"><img src="img/detalhe-radiador.webp" width="900" height="1260" alt="Mãos limpando o radiador de um motor com uma ferramenta" loading="lazy" decoding="async" /></div>
+          <figcaption class="micro"><span class="mono">03</span> ARREFECIMENTO · RADIADOR E FILTROS</figcaption></figure>
+        <figure class="fita__card"><div class="fita__slit"><img src="img/detalhe-eletrica.webp" width="900" height="1260" alt="Técnico medindo um componente com multímetro na bancada" loading="lazy" decoding="async" /></div>
+          <figcaption class="micro"><span class="mono">04</span> ELÉTRICA · DIAGNÓSTICO NO MULTÍMETRO</figcaption></figure>
+      </div>
+      <div class="fita__meta micro"><span class="fita__count mono"><span class="fita__n"><span>01</span></span> / 04</span><i class="fita__bar"><s></s></i></div>
+    </section>
+
+    <!-- 04 processo: odômetros e ordem de serviço -->
+    <section class="ficha" id="processo" aria-labelledby="ficha-t">
+      <p class="rule micro"><span><i class="dot"></i> O PROCESSO</span><span class="mono">04 / 06</span></p>
+      <div class="ficha__in">
+        <h2 class="display ficha__title" id="ficha-t"><span class="t-line">DO CHAMADO</span><span class="t-line">À ENTREGA.</span></h2>
+        <div class="ficha__side">
+          <div class="ficha__nums">
+            <div class="num"><i class="num__rule"></i><p class="micro">CHAMADO</p><p class="num__v display" data-odo="01">01</p><p class="micro mono dim">FOTO, HORÍMETRO E O QUE A MÁQUINA FAZ</p></div>
+            <div class="num"><i class="num__rule"></i><p class="micro">DIAGNÓSTICO</p><p class="num__v display" data-odo="02">02</p><p class="micro mono dim">NA OFICINA OU NO CAMPO, COM LAUDO</p></div>
+            <div class="num"><i class="num__rule"></i><p class="micro">ORÇAMENTO</p><p class="num__v display" data-odo="03">03</p><p class="micro mono dim">PEÇA E MÃO DE OBRA SEPARADAS</p></div>
+            <div class="num"><i class="num__rule"></i><p class="micro">ENTREGA</p><p class="num__v display" data-odo="04">04</p><p class="micro mono dim">TESTE DE CARGA ANTES DE LIBERAR</p></div>
+          </div>
+          <div class="os">
+            <p class="os__bar micro"><span>ORDEM DE SERVIÇO · EXEMPLO</span><i class="dot dot--fg"></i></p>
+            <dl class="os__body">
+              <div><dt class="micro">Máquina</dt><dd class="mono" data-dec>Escavadeira hidráulica · 21 t</dd></div>
+              <div><dt class="micro">Horímetro</dt><dd class="mono" data-dec>6.480 h</dd></div>
+              <div><dt class="micro">Queixa</dt><dd class="mono" data-dec>Braço perde força com o óleo quente</dd></div>
+              <div><dt class="micro">Diagnóstico</dt><dd class="mono" data-dec>Vedação do cilindro do braço gasta</dd></div>
+              <div><dt class="micro">Pressão</dt><dd class="mono" data-dec>Bomba dentro do especificado</dd></div>
+              <div><dt class="micro">Peças</dt><dd class="mono" data-dec>Kit de vedação · filtro de retorno</dd></div>
+              <div><dt class="micro">Serviço</dt><dd class="mono" data-dec>Desmontagem, troca e teste de carga</dd></div>
+              <div><dt class="micro">Prazo</dt><dd class="mono" data-dec>[preencher]</dd></div>
+              <div><dt class="micro"><i class="dot"></i> Valor</dt><dd class="mono" data-dec>R$ [preencher]*</dd></div>
+            </dl>
+            <p class="os__foot micro mono dim">*ORDEM DE SERVIÇO ILUSTRATIVA. VALORES E PRAZOS SOB CONSULTA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 agenda: o giro desfocado atrás do card de vidro -->
+    <section class="drive" id="agenda" aria-labelledby="drive-t">
+      <canvas class="drive__bg" width="384" height="216" aria-hidden="true"></canvas>
+      <div class="drive__card">
+        <div class="drive__top">
+          <h2 class="display drive__title" id="drive-t"><span class="t-line">AGENDAR</span><span class="t-line">UMA REVISÃO</span></h2>
+          <p class="micro mono dim drive__n">05 / 06</p>
+        </div>
+        <div class="drive__grid">
+          <div class="drive__mini">
+            <canvas class="drive__canvas" width="640" height="360" aria-label="Miniatura da escavadeira girando" role="img"></canvas>
+            <p class="drive__hud micro"><span>GIRO <b class="mono drive__deg">000°</b></span><span class="mono dim drive__time">0:00,0 / 0:05</span></p>
+          </div>
+          <form class="drive__form" action="#" novalidate>
+            <p class="micro"><i class="dot"></i> AGENDA</p>
+            <p class="drive__text">Mande a máquina, o horímetro e o que ela está fazendo. A gente marca o diagnóstico na oficina ou vai até a obra.</p>
+            <fieldset class="chips"><legend class="micro dim">DIA</legend><div class="chips__row" data-dias></div></fieldset>
+            <fieldset class="chips"><legend class="micro dim">HORÁRIO</legend><div class="chips__row">
+              <label class="chip"><input type="radio" name="hora" value="07:00" checked /><span class="micro mono">07:00</span></label>
+              <label class="chip"><input type="radio" name="hora" value="10:30" /><span class="micro mono">10:30</span></label>
+              <label class="chip"><input type="radio" name="hora" value="14:00" /><span class="micro mono">14:00</span></label>
+            </div></fieldset>
+            <fieldset class="chips"><legend class="micro dim">ONDE</legend><div class="chips__row">
+              <label class="chip"><input type="radio" name="onde" value="na oficina" checked /><span class="micro">OFICINA</span></label>
+              <label class="chip"><input type="radio" name="onde" value="no campo" /><span class="micro">NO CAMPO</span></label>
+            </div></fieldset>
+            <p class="drive__sum micro mono dim" aria-live="polite"></p>
+            <div class="drive__cta">
+              <a class="btn micro drive__wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><span class="btn__roll" data-label="AGENDAR NO WHATSAPP">AGENDAR NO WHATSAPP</span></a>
+              <span class="micro mono dim">TELEFONE [PREENCHER]</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 fecho: a máquina volta para a frente -->
+    <section class="fecho" aria-labelledby="fecho-t">
+      <div class="fecho__stage">
+        <p class="rule micro"><span><i class="dot"></i> DE VOLTA</span><span class="mono">06 / 06</span></p>
+        <h2 class="display fecho__title" id="fecho-t"><span class="t-line">MÁQUINA PARADA</span><span class="t-line">É OBRA</span><span class="t-line">PARADA.</span></h2>
+        <canvas class="fecho__canvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__big display">
+      <a href="#agenda" class="foot__word"><span data-t="AGENDAR">AGENDAR</span></a>
+      <a href="#topo" class="foot__word foot__word--r"><span data-t="TOPO">TOPO</span></a>
+    </div>
+    <div class="foot__cols micro">
+      <div><p class="dim">NAVEGAÇÃO</p><a href="#servico">O SERVIÇO</a><a href="#processo">O PROCESSO</a><a href="#agenda">AGENDA</a></div>
+      <div><p class="dim">REDES</p><span>INSTAGRAM [PREENCHER]</span><span>LINKEDIN [PREENCHER]</span></div>
+      <div><p class="dim">CONTATO</p><span class="mono">TELEFONE [PREENCHER]</span><span class="mono">E-MAIL [PREENCHER]</span></div>
+      <div class="foot__cta"><p class="dim">MÁQUINA PARADA?</p><span class="foot__btns"><a class="btn micro" href="#agenda"><span class="btn__roll" data-label="AGENDAR">AGENDAR</span></a><a class="sq" href="#agenda" aria-label="Agendar"><svg><use href="#ne" /></svg></a></span></div>
+    </div>
+    <div class="foot__base micro">
+      <p><span class="wordmark foot__mark">MI MANUTENÇÕES</span> <span class="dim">CONCEITO DE DEMONSTRAÇÃO · 2026</span></p>
+      <p class="dim foot__note">SITE FICTÍCIO DE DEMONSTRAÇÃO. SANY É MARCA DE SEU TITULAR, SEM VÍNCULO COM ESTE SITE. A ESCAVADEIRA É UM MODELO 3D GENÉRICO.</p>
+      <p class="dim">CIDADE · UF [PREENCHER]</p>
+    </div>
+  </footer>
+
+  <p class="scrollpct micro" aria-hidden="true">scroll (<span>0</span>%)</p>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

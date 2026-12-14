@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#333}canvas{display:block;width:800px;height:450px}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const Q = new URLSearchParams(location.search);
+const SS = +(Q.get('ss') || 2);           // supersampling
+const W = 1600 * SS, H = 901 * SS;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.34;
+
+// ---------- materiais ----------
+const M = {
+  paint: new THREE.MeshPhysicalMaterial({ color: 0xb3121a, roughness: 0.36, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.18 }),
+  paintDark: new THREE.MeshPhysicalMaterial({ color: 0x2b2d30, roughness: 0.4, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x151516, roughness: 0.62, metalness: 0.25 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0x2a2a2b, roughness: 0.42, metalness: 0.75 }),
+  worn: new THREE.MeshStandardMaterial({ color: 0x5a5a5a, roughness: 0.38, metalness: 0.85 }),
+  chrome: new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.08, metalness: 1.0 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0x07090b, roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02 }),
+  rubber: new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.75, metalness: 0.0 }),
+  light: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4e0, emissiveIntensity: 2.2, roughness: 0.2 }),
+  grille: new THREE.MeshStandardMaterial({ color: 0x0b0b0b, roughness: 0.8, metalness: 0.2 }),
+};
+
+const machine = new THREE.Group();
+function add(geo, mat, x = 0, y = 0, z = 0, parent = machine) {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+const rbox = (w, h, d, r = 0.05, mat = M.paint, x, y, z, parent) => add(new RoundedBoxGeometry(w, h, d, 3, r), mat, x, y, z, parent);
+// caixa por limites (x0..x1, y0..y1, z0..z1)
+const rlim = (x0, x1, y0, y1, z0, z1, r, mat, parent) => rbox(x1 - x0, y1 - y0, z1 - z0, r, mat, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, parent);
+
+// cilindro entre dois pontos
+function rod(a, b, r, mat, parent = machine) {
+  const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+  const m = add(new THREE.CylinderGeometry(r, r, L, 24), mat, 0, 0, 0, parent);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return m;
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function hydraulic(a, b, rb, rr, barrelMat = M.black) {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const m = a.clone().addScaledVector(d, 0.56);
+  rod(a, m, rb, barrelMat);
+  rod(a.clone().addScaledVector(d, 0.5), b, rr, M.chrome);
+  rod(a.clone().addScaledVector(d, 0.53), a.clone().addScaledVector(d, 0.58), rb * 1.12, M.steel);
+  pin(a, rb * 0.9, rb * 2.4); pin(b, rb * 0.8, rb * 2.2);
+}
+function pin(p, r, len) {
+  const m = add(new THREE.CylinderGeometry(r, r, len, 20), M.steel, p.x, p.y, p.z);
+  m.rotation.x = Math.PI / 2; return m;
+}
+
+// perfil lateral (pontos x,y) extrudado no eixo z, centrado em zc
+function extrudeSide(pts, depth, zc, mat, bevel = 0.03, holes = []) {
+  const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+  holes.forEach((h) => s.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y)))));
+  const g = new THREE.ExtrudeGeometry(s, { depth: depth - bevel * 2, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 24 });
+  g.translate(0, 0, zc - depth / 2 + bevel);
+  return add(g, mat);
+}
+// viga (lança, braço) a partir de uma polilinha com meia-altura por vértice
+function beam(path, half, depth, zc, mat) {
+  const n = path.length, top = [], bot = [];
+  for (let i = 0; i < n; i++) {
+    const p = new THREE.Vector2(...path[i]);
+    const a = new THREE.Vector2(...path[Math.max(0, i - 1)]), b = new THREE.Vector2(...path[Math.min(n - 1, i + 1)]);
+    const t = b.clone().sub(a).normalize();
+    const nrm = new THREE.Vector2(-t.y, t.x);
+    top.push(p.clone().addScaledVector(nrm, half[i]));
+    bot.push(p.clone().addScaledVector(nrm, -half[i]));
+  }
+  // pontas arredondadas
+  const cap = (c, from, to, k) => { const out = []; const a0 = Math.atan2(from.y - c.y, from.x - c.x), r = from.distanceTo(c); let a1 = Math.atan2(to.y - c.y, to.x - c.x); while (a1 > a0) a1 -= Math.PI * 2; for (let j = 1; j < k; j++) { const a = a0 + ((a1 - a0) * j) / k; out.push(new THREE.Vector2(c.x + r * Math.cos(a), c.y + r * Math.sin(a))); } return out; };
+  const P0 = new THREE.Vector2(...path[0]), Pn = new THREE.Vector2(...path[n - 1]);
+  const pts = [...top, ...cap(Pn, top[n - 1], bot[n - 1], 10), ...bot.reverse(), ...cap(P0, bot[bot.length - 1], top[0], 10)];
+  return extrudeSide(pts.map((v) => [v.x, v.y]), depth, zc, mat, 0.04);
+}
+
+// ---------- material rodante ----------
+const xr = -1.75, xf = 1.85, rc = 0.46, yc = 0.47;
+const L1 = xf - xr, perim = 2 * L1 + 2 * Math.PI * rc;
+function trackAt(d) {
+  d = ((d % perim) + perim) % perim;
+  if (d < L1) return { p: [xr + d, yc + rc], n: [0, 1] };
+  d -= L1;
+  if (d < Math.PI * rc) { const f = Math.PI / 2 - d / rc; return { p: [xf + rc * Math.cos(f), yc + rc * Math.sin(f)], n: [Math.cos(f), Math.sin(f)] }; }
+  d -= Math.PI * rc;
+  if (d < L1) return { p: [xf - d, yc - rc], n: [0, -1] };
+  d -= L1;
+  const f = -Math.PI / 2 - d / rc; return { p: [xr + rc * Math.cos(f), yc + rc * Math.sin(f)], n: [Math.cos(f), Math.sin(f)] };
+}
+const NSH = 64;
+const shoeG = new THREE.BoxGeometry(perim / NSH - 0.012, 0.05, 0.6);
+const grousG = new THREE.BoxGeometry(0.035, 0.05, 0.6);
+const linkG = new THREE.BoxGeometry(perim / NSH, 0.09, 0.07);
+for (const zs of [-1.2, 1.2]) {
+  const shoes = new THREE.InstancedMesh(shoeG, M.steel, NSH), grous = new THREE.InstancedMesh(grousG, M.steel, NSH), links = new THREE.InstancedMesh(linkG, M.worn, NSH * 2);
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), s1 = V(1, 1, 1);
+  for (let i = 0; i < NSH; i++) {
+    const { p, n } = trackAt((i / NSH) * perim);
+    q.setFromAxisAngle(V(0, 0, 1), Math.atan2(n[1], n[0]) - Math.PI / 2);
+    mtx.compose(V(p[0], p[1], zs), q, s1); shoes.setMatrixAt(i, mtx);
+    mtx.compose(V(p[0] + n[0] * 0.045, p[1] + n[1] * 0.045, zs), q, s1); grous.setMatrixAt(i, mtx);
+    for (const [k, dz] of [[0, -0.17], [1, 0.17]]) { mtx.compose(V(p[0] - n[0] * 0.06, p[1] - n[1] * 0.06, zs + dz), q, s1); links.setMatrixAt(i * 2 + k, mtx); }
+  }
+  [shoes, grous, links].forEach((m) => { m.castShadow = m.receiveShadow = true; machine.add(m); });
+  // chassi da esteira
+  extrudeSide([[xr + 0.1, 0.28], [xf - 0.1, 0.28], [xf - 0.25, 0.72], [xr + 0.25, 0.72]], 0.42, zs, M.black, 0.03);
+  // roda guia (frente) e motriz (trás)
+  for (const [x, mat, r] of [[xf, M.black, 0.36], [xr, M.black, 0.38]]) {
+    const w = add(new THREE.CylinderGeometry(r, r, 0.36, 36), mat, x, yc, zs); w.rotation.x = Math.PI / 2;
+    const hub = add(new THREE.CylinderGeometry(0.14, 0.14, 0.46, 24), M.worn, x, yc, zs); hub.rotation.x = Math.PI / 2;
+  }
+  // dentes da roda motriz
+  for (let k = 0; k < 11; k++) { const a = (k / 11) * Math.PI * 2; const t = add(new THREE.BoxGeometry(0.1, 0.08, 0.12), M.worn, xr + 0.41 * Math.cos(a), yc + 0.41 * Math.sin(a), zs); t.rotation.z = a; }
+  // roletes de baixo e de cima
+  for (let k = 0; k < 6; k++) { const r = add(new THREE.CylinderGeometry(0.11, 0.11, 0.46, 20), M.steel, xr + 0.6 + k * 0.48, 0.16, zs); r.rotation.x = Math.PI / 2; }
+  for (const x of [-0.6, 0.7]) { const r = add(new THREE.CylinderGeometry(0.08, 0.08, 0.3, 18), M.steel, x, 0.86, zs); r.rotation.x = Math.PI / 2; }
+}
+// carro central
+rlim(-0.9, 0.9, 0.5, 0.88, -1.0, 1.0, 0.06, M.black);
+
+// ---------- estrutura superior ----------
+const upper = machine; // a máquina inteira gira junto no estúdio
+rbox(2.0, 0.14, 2.0, 0.05, M.black, 0, 0.96, 0).geometry = new THREE.CylinderGeometry(1.0, 1.0, 0.16, 48); // giro
+rlim(-1.55, 1.45, 1.03, 1.28, -1.45, 1.45, 0.05, M.paintDark);
+// contrapeso: planta com traseira em arco
+{
+  const pts = [];
+  for (let k = 0; k <= 24; k++) { const a = Math.PI / 2 + (k / 24) * Math.PI; pts.push([-1.25 + 0.5 * Math.cos(a), 1.45 * Math.sin(a)]); }
+  pts.push([-1.05, -1.45], [-1.05, 1.45]);
+  const s = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1.0, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 4, curveSegments: 32 });
+  g.rotateX(-Math.PI / 2); g.translate(0, 1.18, 0);
+  add(g, M.paint);
+  // faixa escura na base do contrapeso
+  const g2 = g.clone(); g2.scale(1.01, 0.16, 1.01); g2.translate(0, 1.0, 0);
+}
+// capô do motor (lado direito, atrás) e tampa atrás da cabine
+rlim(-1.15, 0.0, 1.28, 2.2, 0.05, 1.45, 0.07, M.paint);
+rlim(-1.15, -0.38, 1.28, 2.05, -1.45, 0.0, 0.07, M.paint);
+// venezianas do motor (lado da cabine e lado direito)
+for (const zf of [-1.465, 1.465]) {
+  const x0 = zf < 0 ? -1.05 : -1.0, x1 = zf < 0 ? -0.5 : -0.15;
+  for (let k = 0; k < 7; k++) add(new THREE.BoxGeometry(x1 - x0, 0.045, 0.03), M.grille, (x0 + x1) / 2, 1.5 + k * 0.075, zf);
+}
+// escape e tomada de ar
+rod(V(-0.55, 2.15, 0.95), V(-0.55, 2.62, 0.95), 0.07, M.black);
+rod(V(-0.55, 2.6, 0.95), V(-0.48, 2.66, 0.95), 0.07, M.black);
+rlim(-0.95, -0.7, 2.18, 2.42, 0.45, 0.75, 0.03, M.black);
+// tanques e caixa de ferramentas (frente direita)
+rlim(0.02, 1.4, 1.28, 2.0, 0.62, 1.45, 0.07, M.paint);
+for (let k = 0; k < 3; k++) rlim(0.95 + k * 0.05, 1.42, 1.32 + k * 0.22, 1.36 + k * 0.22, 1.2, 1.47, 0.01, M.black);
+// corrimão
+for (const [a, b] of [[V(-1.0, 2.2, 1.4), V(-1.0, 2.55, 1.4)], [V(0.0, 2.2, 1.4), V(0.0, 2.55, 1.4)], [V(1.2, 2.0, 1.4), V(1.2, 2.45, 1.4)], [V(-1.0, 2.55, 1.4), V(1.2, 2.45, 1.4)]]) rod(a, b, 0.022, M.black);
+
+// cabine (frente esquerda): vidro escuro, colunas, teto vermelho
+const cab = { x0: -0.38, x1: 1.3, z0: -1.45, z1: -0.48, y0: 1.28, y1: 3.02 };
+rlim(cab.x0, cab.x1, cab.y0, cab.y0 + 0.32, cab.z0, cab.z1, 0.05, M.paintDark);
+{
+  // corpo de vidro com frente levemente inclinada
+  const side = [[cab.x0, cab.y0 + 0.3], [cab.x1, cab.y0 + 0.3], [cab.x1 + 0.04, 2.15], [cab.x1 - 0.1, cab.y1 - 0.06], [cab.x0 + 0.05, cab.y1 - 0.06], [cab.x0, 2.4]];
+  extrudeSide(side, cab.z1 - cab.z0 - 0.02, (cab.z0 + cab.z1) / 2, M.glass, 0.03);
+  // colunas e travessas
+  const col = (x0, x1, y0, y1, z) => rlim(x0, x1, y0, y1, z - 0.04, z + 0.04, 0.015, M.paintDark);
+  for (const z of [cab.z0 + 0.02, cab.z1 - 0.02]) {
+    rod(V(cab.x1 + 0.02, cab.y0 + 0.3, z), V(cab.x1 + 0.04, 2.15, z), 0.045, M.paintDark);
+    rod(V(cab.x1 + 0.04, 2.15, z), V(cab.x1 - 0.1, cab.y1 - 0.06, z), 0.045, M.paintDark);
+    rod(V(cab.x0 + 0.02, cab.y0 + 0.3, z), V(cab.x0 + 0.05, cab.y1 - 0.06, z), 0.05, M.paintDark);
+    col(cab.x0, cab.x1 + 0.04, 2.08, 2.14, z); // travessa do meio
+  }
+  col(0.45, 0.53, cab.y0 + 0.3, cab.y1 - 0.06, cab.z0 + 0.0); // coluna da porta
+  // teto
+  rlim(cab.x0 - 0.04, cab.x1 - 0.04, cab.y1 - 0.08, cab.y1 + 0.04, cab.z0 - 0.03, cab.z1 + 0.03, 0.04, M.paint);
+  // farol de trabalho no teto e retrovisor
+  rlim(0.95, 1.12, cab.y1 + 0.04, cab.y1 + 0.14, cab.z0 + 0.12, cab.z0 + 0.32, 0.02, M.black);
+  rlim(1.12, 1.135, cab.y1 + 0.055, cab.y1 + 0.125, cab.z0 + 0.14, cab.z0 + 0.3, 0.004, M.light);
+  rod(V(1.25, 1.95, -1.5), V(1.35, 2.35, -1.62), 0.015, M.black);
+  rlim(1.3, 1.38, 2.3, 2.55, -1.72, -1.6, 0.02, M.black);
+  // limpador
+  rod(V(cab.x1 + 0.07, 1.75, -0.98), V(cab.x1 + 0.03, 2.35, -1.08), 0.012, M.black);
+}
+
+// ---------- lança, braço e caçamba (vista lateral: x para a frente, y para cima) ----------
+const ZB = 0.2;
+const A = [1.25, 1.5], K = [3.3, 3.32], B = [4.55, 3.12], T = [4.32, 3.78], C = [4.95, 1.12];
+// pé da lança (suporte)
+extrudeSide([[0.75, 1.26], [1.55, 1.26], [1.55, 1.75], [1.05, 1.9], [0.75, 1.6]], 0.8, ZB, M.paintDark, 0.03);
+beam([A, [2.2, 2.55], K, B], [0.24, 0.33, 0.34, 0.2], 0.5, ZB, M.paint);
+// placa de reforço sobre a lança (realce)
+beam([[1.6, 2.0], [2.3, 2.7], [3.2, 3.38]], [0.025, 0.025, 0.025], 0.52, ZB, M.paintDark).position.y = 0.31;
+// braço: da cauda T, passa por B, desce até C
+beam([T, B, [4.85, 2.0], C], [0.2, 0.24, 0.2, 0.16], 0.4, ZB, M.paint);
+pin(V(...A, ZB), 0.09, 0.62); pin(V(...B, ZB), 0.09, 0.52); pin(V(...C, ZB), 0.08, 1.0);
+// cilindros da lança (dois, um de cada lado)
+for (const dz of [-0.4, 0.4]) hydraulic(V(1.6, 1.36, ZB + dz), V(2.62, 2.38, ZB + dz * 0.75), 0.095, 0.055);
+// suportes dos cilindros na lança
+for (const dz of [-0.3, 0.3]) extrudeSide([[2.45, 2.18], [2.8, 2.5], [2.62, 2.66], [2.32, 2.4]], 0.06, ZB + dz, M.paint, 0.01);
+// cilindro do braço (em cima da lança)
+hydraulic(V(2.75, 3.25, ZB), V(4.32, 3.78, ZB), 0.09, 0.05);
+extrudeSide([[2.55, 3.0], [2.95, 3.22], [2.82, 3.42], [2.5, 3.2]], 0.3, ZB, M.paint, 0.02);
+// cilindro da caçamba (frente do braço) e articulação
+const L = V(5.28, 1.5, ZB);
+hydraulic(V(4.85, 2.85, ZB), L, 0.08, 0.045);
+for (const dz of [-0.18, 0.18]) { rod(L.clone().setZ(ZB + dz), V(5.0, 1.55, ZB + dz), 0.035, M.paintDark); rod(L.clone().setZ(ZB + dz), V(5.22, 1.18, ZB + dz), 0.035, M.paintDark); }
+pin(L, 0.06, 0.5);
+// mangueiras ao longo da lança (por cima, dos dois lados)
+for (const dz of [-0.17, 0.17]) {
+  const c = new THREE.CatmullRomCurve3([V(1.0, 1.55, ZB + dz * 1.4), V(1.35, 1.95, ZB + dz), V(2.3, 2.95, ZB + dz), V(3.3, 3.72, ZB + dz), V(4.25, 3.55, ZB + dz), V(4.6, 3.2, ZB + dz * 1.6), V(4.75, 2.5, ZB + dz * 1.6)]);
+  const h = add(new THREE.TubeGeometry(c, 120, 0.028, 10), M.rubber);
+}
+// farol na lança
+rlim(1.72, 1.86, 2.22, 2.34, ZB - 0.36, ZB - 0.28, 0.015, M.black);
+rlim(1.86, 1.87, 2.235, 2.325, ZB - 0.355, ZB - 0.285, 0.003, M.light);
+
+// caçamba: boca para a frente, dentes apontando para a frente e para baixo
+{
+  const c = (x, y) => [C[0] + x, C[1] + y];
+  const outer = [c(0.05, 0.05), c(-0.28, -0.12), c(-0.48, -0.45), c(-0.46, -0.8), c(-0.25, -1.02), c(0.1, -1.08), c(0.55, -1.02)];
+  // casca: curva de fora + curva de dentro (espessura 0,06)
+  const inner = outer.map(([x, y], i) => { const dx = C[0] - 0.05 - x, dy = C[1] - 0.45 - y, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.07, y + (dy / l) * 0.07]; });
+  extrudeSide([...outer, ...inner.reverse()], 0.92, ZB, M.paintDark, 0.015);
+  // laterais
+  const sidePts = [...outer, c(0.42, -0.55), c(0.28, -0.1)];
+  for (const dz of [-0.47, 0.47]) extrudeSide(sidePts, 0.05, ZB + dz, M.paintDark, 0.012);
+  // orelhas de articulação
+  for (const dz of [-0.2, 0.2]) extrudeSide([c(-0.1, 0.15), c(0.35, 0.15), c(0.35, -0.2), c(-0.1, -0.15)], 0.06, ZB + dz, M.paintDark, 0.01);
+  // lâmina e dentes
+  extrudeSide([c(0.5, -0.98), c(0.62, -1.0), c(0.6, -1.06), c(0.5, -1.06)], 0.96, ZB, M.worn, 0.01);
+  for (let k = 0; k < 5; k++) {
+    const z = ZB - 0.38 + k * 0.19;
+    extrudeSide([c(0.52, -0.97), c(0.66, -0.95), c(0.86, -1.06), c(0.84, -1.09), c(0.55, -1.08)], 0.09, z, M.worn, 0.012);
+  }
+  // reforços de desgaste embaixo
+  for (const dz of [-0.25, 0, 0.25]) extrudeSide([c(-0.2, -1.04), c(0.3, -1.09), c(0.3, -1.12), c(-0.2, -1.07)], 0.05, ZB + dz, M.worn, 0.005);
+}
+
+// ---------- estúdio ----------
+const CX = 1.85; // centro do giro (meio do comprimento)
+machine.position.x = -CX;
+const turn = new THREE.Group(); turn.add(machine); scene.add(turn);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.55 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.9); key.position.set(4, 14, 9); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 40 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
+scene.add(key);
+const rimL = new THREE.DirectionalLight(0xdfe8ff, 1.6); rimL.position.set(-12, 5, -6); scene.add(rimL);
+const rimR = new THREE.DirectionalLight(0xfff0e0, 1.2); rimR.position.set(12, 4, -8); scene.add(rimR);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(0, 2, 12); scene.add(fill);
+const top = new THREE.DirectionalLight(0xffffff, 0.8); top.position.set(0, 20, 0); scene.add(top);
+
+const FOV = +(Q.get('fov') || 24);
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.5, 100);
+const DIST0 = +(Q.get('dist') || 16), ELEV = +(Q.get('elev') || 9), TY = +(Q.get('ty') || 1.75);
+function setCam(th = 90) {
+  const e = (ELEV * Math.PI) / 180;
+  const DIST = DIST0 * (0.86 + 0.14 * Math.sin((th * Math.PI) / 180));
+  camera.position.set(0, TY + DIST * Math.sin(e), DIST * Math.cos(e));
+  camera.lookAt(0, TY, 0);
+  camera.setViewOffset(W, H, 0, +(Q.get('oy') || 0) * H, W, H);
+}
+setCam();
+
+// ângulo de giro por quadro (0 = de frente, 90 = perfil): perto do perfil gira devagar (leitura)
+const KEYS = [[1, 30], [50, 80], [64, 86], [82, 96], [90, 102], [117, 144], [121, 148]];
+function monotone(xs, ys) {
+  const n = xs.length, d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  return (x) => { let i = 0; while (i < n - 2 && x > xs[i + 1]) i++; const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1]; };
+}
+const theta = monotone(KEYS.map((k) => k[0]), KEYS.map((k) => k[1]));
+
+// pontos das peças para os marcadores (coordenadas da máquina)
+const ANCHORS = {
+  dentes: V(C[0] + 0.72, C[1] - 1.02, ZB),
+  cilindro: V(2.2, 1.98, ZB - 0.4),
+  motor: V(-0.78, 1.72, -1.47),
+};
+
+window.renderFrame = (q) => {
+  const th = typeof q === 'number' ? theta(q) : +q;
+  turn.rotation.y = ((-90 - th) * Math.PI) / 180;
+  setCam(th);
+  turn.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  const spots = {};
+  for (const [k, v] of Object.entries(ANCHORS)) {
+    const w = v.clone().applyMatrix4(machine.matrixWorld).project(camera);
+    spots[k] = [+((w.x + 1) / 2).toFixed(4), +((1 - w.y) / 2).toFixed(4)];
+  }
+  return { theta: th, spots, url: renderer.domElement.toDataURL('image/png') };
+};
+window.__ready = true;
+if (Q.has('q')) window.renderFrame(+Q.get('q'));
+</script></body></html>

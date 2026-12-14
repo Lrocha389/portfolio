@@ -1,0 +1,38 @@
+.loader { background: transparent; }
+.loader__panel { position: absolute; left: 0; right: 0; height: 50%; background: var(--bg); }
+.loader__panel--top { top: 0; }
+.loader__panel--bottom { bottom: 0; }
+.loader__strip {
+  position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--fg);
+  transform: scaleX(0); transform-origin: 50% 50%; box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.35);
+}
+.loader__gauge {
+  position: absolute; left: 50%; top: 50%; width: min(640px, calc(100vw - var(--gut) * 2));
+  transform: translate(-50%, -50%);
+}
+.loader__brand { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.loader__brand .wordmark { font-size: 26px; }
+.loader__rpm { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 18px; }
+.loader__n {
+  font-weight: 860; font-variation-settings: 'wdth' 62; font-size: clamp(96px, 16vw, 168px); line-height: 0.74;
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.loader__unit { color: var(--dim); }
+.tach__nums { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-bottom: 8px; }
+.tach__nums span:last-child { color: var(--m3); }
+.tach__track { position: relative; height: 3px; background: var(--faint); }
+/* zona de corte: 1.900–2.200 rpm (os últimos 13,6% da escala) */
+.tach__zone { position: absolute; top: 0; bottom: 0; }
+.tach__zone--1 { left: 86.4%; width: 4.6%; background: var(--m1); }
+.tach__zone--2 { left: 91%; width: 4.5%; background: var(--m2); }
+.tach__zone--3 { left: 95.5%; width: 4.5%; background: var(--m3); }
+.tach__fill { position: absolute; inset: 0; background: var(--fg); transform: scaleX(0); transform-origin: 0 50%; }
+.is-cut .tach__fill { background: var(--red); }
+.tach__ticks { display: flex; justify-content: space-between; margin-top: 6px; }
+.tach__ticks span { width: 1px; height: 6px; background: var(--faint); }
+.tach__ticks span:nth-child(7n + 1) { height: 10px; background: var(--dim); }
+.loader__status { display: flex; justify-content: space-between; margin-top: 28px; }
+@media (max-width: 760px) {
+  .loader__brand .wordmark { font-size: 21px; }
+  .loader__brand { flex-direction: column; gap: 6px; }
+}

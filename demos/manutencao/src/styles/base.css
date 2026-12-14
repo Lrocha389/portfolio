@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body {
+  margin: 0; font-family: var(--display); font-variation-settings: 'wdth' 100; font-weight: 500;
+  font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.is-loading body { overflow: hidden; }
+img, canvas, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+p, h1, h2, h3, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--fg); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* micro-texto e mono */
+.micro { font-size: var(--micro); font-weight: 700; letter-spacing: 0.015em; text-transform: uppercase; line-height: 1.25; }
+.mono { font-family: var(--mono); font-weight: 500; }
+.dim { color: var(--dim); }
+.dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--red); vertical-align: 0.02em; }
+.dot--fg { background: currentColor; }
+
+/* display */
+.display {
+  font-family: var(--display); font-weight: 850; font-variation-settings: 'wdth' 62; text-transform: uppercase;
+  line-height: 0.86; letter-spacing: -0.008em;
+}
+.wordmark { font-weight: 850; font-variation-settings: 'wdth' 62; text-transform: uppercase; letter-spacing: -0.004em; line-height: 1; white-space: nowrap; }
+
+/* máscara de linha com folga (acento em cima, Ç e vírgula embaixo) */
+.ln-mask { padding: 0.14em 0.05em 0.22em; margin: -0.14em -0.05em -0.22em; }
+
+/* fio de seção */
+.rule {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px var(--gut) 0; border-top: 1px solid var(--rule); margin: 0;
+}
+
+/* botão branco (o rótulo rola no hover) e quadrado ↗ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px;
+  background: var(--fg); color: var(--bg); overflow: hidden; position: relative;
+}
+.btn__roll { display: block; position: relative; transition: transform 0.55s var(--out); }
+.btn__roll::after { content: attr(data-label); position: absolute; left: 0; top: 0; transform: translateY(44px); }
+.btn:hover .btn__roll { transform: translateY(-44px); }
+.sq {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; background: var(--fg); color: var(--bg);
+  transition: background-color 0.3s var(--out), color 0.3s var(--out);
+}
+.sq svg { width: 16px; height: 16px; transition: transform 0.5s var(--out); }
+.sq:hover { background: var(--red); color: var(--fg); }
+.sq:hover svg { transform: rotate(45deg); }
+
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; padding: 0 var(--gut); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
