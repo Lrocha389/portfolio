@@ -35,6 +35,8 @@ Vite sem framework, GSAP, Anton, Caveat e Manrope pelo Fontsource. **O site se m
 
 Receitas de imagem (prompts) e prints de referência da demo estão em `referencia/`.
 
+Demos que precisam de servidor ficam em `demos/<nome>/` (fora do build do Vite, cada uma com o próprio `package.json` e deploy no Railway). Hoje: `demos/lupa/` (Painel que responde).
+
 ## Como checar
 1. `npm run dev` (porta 5300). Olhar a 1456 × 840 e a 390 × 844.
 2. Com `?pronto`: página já montada. Sem: abertura com a logo e os cursores, hero em ~7 s.
