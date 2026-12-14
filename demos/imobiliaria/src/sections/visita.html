@@ -1,0 +1,67 @@
+<!-- Visita: o fecho. Foto da varanda ao fundo sob um véu liso, o título à esquerda e, à direita, o agendamento num vidro
+     escuro: imóvel, dia, horário e contato. Os dias saem da data de hoje (visita.js); o envio abre o WhatsApp com a mensagem pronta. -->
+<section class="visita" id="visita" data-fecho aria-labelledby="visita-titulo">
+  <div class="visita__fundo" aria-hidden="true">
+    <img src="/img/int-varanda.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  </div>
+
+  <div class="secao__dentro visita__dentro">
+    <div class="visita__chamada" data-revela>
+      <h2 class="titulo titulo--fecho" id="visita-titulo">Marque a visita</h2>
+      <p class="visita__texto">Escolha o imóvel, o dia e o horário. O pedido sai pronto no WhatsApp da Quadra, e um corretor confirma por lá.</p>
+    </div>
+
+    <form class="agenda" data-revela novalidate>
+      <div class="agenda__passos">
+        <label class="agenda__campo">
+          <span class="agenda__rotulo">Imóvel</span>
+          <span class="agenda__select">
+            <select name="imovel" required>
+              <option>Casa Ardósia</option>
+              <option>Casa Jatobá</option>
+              <option>Casa Seixo</option>
+              <option>Cobertura Restinga</option>
+              <option>Duplex Farol</option>
+              <option>Terreno Mirante</option>
+              <option>Apartamento Maré</option>
+              <option>Casa Cais</option>
+            </select>
+          </span>
+        </label>
+
+        <fieldset class="agenda__campo">
+          <legend class="agenda__rotulo">Dia</legend>
+          <div class="agenda__dias" data-dias></div>
+        </fieldset>
+
+        <fieldset class="agenda__campo">
+          <legend class="agenda__rotulo">Horário</legend>
+          <div class="agenda__horas" data-horas></div>
+        </fieldset>
+
+        <div class="agenda__dupla">
+          <label class="agenda__campo">
+            <span class="agenda__rotulo">Nome</span>
+            <input class="agenda__entrada" name="nome" autocomplete="name" placeholder="Seu nome" required>
+          </label>
+          <label class="agenda__campo">
+            <span class="agenda__rotulo">WhatsApp</span>
+            <input class="agenda__entrada" name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+          </label>
+        </div>
+      </div>
+
+      <div class="agenda__pe">
+        <p class="agenda__resumo" data-resumo>Casa Ardósia</p>
+        <button class="botao botao--claro agenda__enviar" type="submit">Pedir pelo WhatsApp</button>
+      </div>
+
+      <div class="agenda__feito" role="status" aria-live="polite" hidden>
+        <p class="agenda__ok"><i aria-hidden="true"></i>Visita pedida</p>
+        <p class="agenda__feito-titulo" data-feito></p>
+        <p class="agenda__feito-texto">A mensagem abriu no WhatsApp com o imóvel, o dia e o horário. É só enviar: um corretor confirma por lá.</p>
+        <button class="agenda__outra" type="button">Marcar outra visita</button>
+      </div>
+    </form>
+  </div>
+</section>

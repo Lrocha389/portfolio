@@ -1,0 +1,71 @@
+/* Quadra (base Vistal): tokens. Nenhuma cor, fonte ou curva solta nas seções: tudo sai daqui. */
+:root {
+  /* palco de montagem (antes da foto) e página */
+  --palco: #0b1018;
+  --palco-coluna: rgba(120, 160, 220, 0.045);
+  --palco-fio: rgba(140, 180, 235, 0.09);
+  --texto: #fff;
+  --texto-2: rgba(255, 255, 255, 0.72);
+  --texto-3: rgba(255, 255, 255, 0.52);
+  --escuro: #0d1016;             /* aba ativa, seta do botão */
+
+  /* vidro: claro na nav e nas pílulas, escuro no card */
+  --vidro: rgba(255, 255, 255, 0.14);
+  --vidro-borda: rgba(255, 255, 255, 0.24);
+  --vidro-escuro: rgba(12, 15, 22, 0.52);
+  --vidro-escuro-borda: rgba(255, 255, 255, 0.12);
+  --desfoque: blur(18px) saturate(1.5);
+  --sombra-texto: 0 1px 18px rgba(0, 0, 0, 0.35);
+  --quente: #ffb35c;
+  --whats: #25d366;              /* botão do WhatsApp */
+  --whats-hover: #3be27b;
+  --whats-texto: #062b14;             /* ponto do "em destaque": a luz das janelas */
+
+  /* ferramenta dos agentes */
+  --varredura: #5ee0e6;          /* linha da foto e do kerning */
+  --guia: #ff4fa3;               /* linha-guia de alinhamento */
+
+  /* tipos (OFL, pelo Fontsource) */
+  --marca: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, sans-serif;
+  --sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* escala de cena (hero): 1 = 1 px num quadro de 1440×900, pela largura ou pela altura, o que vier primeiro */
+  --u: max(100vw / 1440 * 0.8, min(100vw / 1440, 100svh / 900));
+  --margem: calc(28 * var(--u));
+
+  /* escala de site (docs/escala.md): 1 px de design a partir de 1280 de largura, só encolhe abaixo disso */
+  --su: min(1px, 100vw / 1280);
+  --s-h2: calc(64 * var(--su));
+  --s-h2-fecho: calc(80 * var(--su));
+  --s-h3: calc(22 * var(--su));
+  --s-corpo: calc(18 * var(--su));
+  --s-pequeno: calc(14 * var(--su));
+  --s-folga: calc(140 * var(--su));
+  --s-titulo-conteudo: calc(48 * var(--su));
+  --s-borda: calc(32 * var(--su));
+  --s-largura: 1200px;
+  --s-raio: 14px;
+  --s-botao: 52px;
+  --fio: rgba(255, 255, 255, 0.12);
+  --pagina: #0b1018;             /* o azul quase preto da hora azul: o hero termina nele */
+  --pagina-2: #111723;           /* bloco um tom acima (cards, campos) */
+
+  /* movimento */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --s-h2: calc(38 * var(--su));
+    --s-h2-fecho: calc(44 * var(--su));
+    --s-h3: calc(19 * var(--su));
+    --s-corpo: calc(16 * var(--su));
+    --s-folga: calc(88 * var(--su));
+    --s-titulo-conteudo: calc(30 * var(--su));
+    --s-borda: calc(20 * var(--su));
+    --s-botao: 50px;
+  }
+}

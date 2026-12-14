@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quadra Imóveis · busque no mapa</title>
+  <meta name="description" content="Casas, apartamentos e terrenos no mapa da cidade: filtre pelo bairro, veja cada imóvel por dentro e marque a visita pelo WhatsApp. Marca fictícia, demonstração de portfólio.">
+  <meta name="theme-color" content="#0b1018">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O modo (monta ou pronto) liga aqui, antes de qualquer arquivo; a folha do
+       site vem em <link> e segura a pintura até chegar. O palco escuro já é a cor da primeira tela. -->
+  <script>
+    // "monta": os agentes montam o hero na frente de quem vê. "pronto": abre montado (?pronto ou movimento reduzido).
+    // Se o motion não subir em 4 s, a página aparece pronta.
+    (function () {
+      var r = document.documentElement;
+      var pronto = /[?&]pronto\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      r.classList.add('js', pronto ? 'pronto' : 'monta');
+      if (!pronto) setTimeout(function () { if (!window.__enxame) { r.classList.remove('monta'); r.classList.add('pronto'); } }, 4000);
+    })();
+  </script>
+  <!-- nada transiciona até a página assentar: sem isso as peças com transição (pílulas, vidro do card) nascem visíveis
+       e somem no primeiro quadro -->
+  <style>html { background: #0b1018; } body { margin: 0; } html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }</style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="/img/casa-crua.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/casa.webp">
+</head>
+<body>
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao busca -->
+    <!-- @secao ardosia -->
+    <!-- @secao como -->
+    <!-- @secao visita -->
+  </main>
+  <!-- @secao ficha -->
+  <!-- @secao rodape -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

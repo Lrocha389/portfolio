@@ -1,0 +1,48 @@
+<!-- Hero. A cena tem a proporção da foto (3:2) e cobre a tela; o letreiro fica entre a foto e o recorte da casa, então
+     o telhado e as árvores passam na frente das letras. Foto crua e foto em cor ficam empilhadas: o passe de cor
+     revela a segunda por cima da primeira. -->
+<section class="hero" id="topo">
+  <div class="hero__grade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero__foto" aria-hidden="true">
+    <div class="hero__cena">
+      <img class="hero__crua" src="/img/casa-crua.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+      <img class="hero__cor" src="/img/casa.webp" width="1536" height="1024" alt="" decoding="async">
+    </div>
+  </div>
+
+  <p class="hero__letreiro" data-camada="texto" aria-hidden="true">quadra</p>
+
+  <div class="hero__frente" aria-hidden="true">
+    <div class="hero__cena hero__cena--recorte">
+      <img class="hero__crua" src="/img/casa-crua.webp" width="1536" height="1024" alt="" decoding="async">
+      <img class="hero__cor" src="/img/casa.webp" width="1536" height="1024" alt="" decoding="async">
+    </div>
+  </div>
+
+  <ul class="hero__tipos" aria-label="Tipos de imóvel">
+    <li><a class="hero__tipo" href="#busca" data-tipo="casa" data-camada="bloco"><span class="hero__tipo-n">01</span>Casas<small>4 no mapa</small></a></li>
+    <li><a class="hero__tipo" href="#busca" data-tipo="apartamento" data-camada="bloco"><span class="hero__tipo-n">02</span>Apartamentos<small>3 no mapa</small></a></li>
+    <li><a class="hero__tipo" href="#busca" data-tipo="terreno" data-camada="bloco"><span class="hero__tipo-n">03</span>Terrenos<small>1 no mapa</small></a></li>
+  </ul>
+
+  <article class="hero__destaque" data-camada="vidro" aria-label="Imóvel em destaque">
+    <p class="hero__selo" data-camada="texto"><i aria-hidden="true"></i>Em destaque</p>
+    <h2 class="hero__casa" data-camada="texto">Casa Ardósia</h2>
+    <p class="hero__onde" data-camada="texto">Frente para o mar · condomínio fechado</p>
+    <ul class="hero__specs">
+      <li data-camada="bloco">5 suítes</li>
+      <li data-camada="bloco">6 vagas</li>
+      <li data-camada="bloco">812 m²</li>
+    </ul>
+    <div class="hero__preco-linha">
+      <p class="hero__preco" data-camada="texto">R$ 14.800.000</p>
+      <a class="hero__ver" href="#imovel-ardosia" data-abre="ardosia" data-camada="texto">Ver imóvel <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <div class="hero__chamada">
+    <h1 class="hero__texto" data-camada="texto">Procure casa pelo mapa: escolha o bairro, veja o imóvel por dentro e marque a visita pelo WhatsApp.</h1>
+    <a class="hero__link" href="#busca" data-camada="texto">Abrir o mapa <span aria-hidden="true">→</span></a>
+  </div>
+</section>

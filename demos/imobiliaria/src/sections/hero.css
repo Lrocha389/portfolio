@@ -1,0 +1,231 @@
+/* Hero: uma tela. A cena (foto 3:2) cobre a tela e fica presa pelo telhado: ele cai a ~50% da altura sempre que a
+   foto deixar, e o letreiro se mede por ele (o telhado corta as letras na mesma altura em qualquer tela).
+   Métricas de "vistal" (a template; "quadra" tem ~3,0 de largura) na Urbanist 600 com line-height 1 (medidas no navegador): linha de base a 0,854 do corpo
+   abaixo do topo da caixa, tinta 0,75 acima dela (pingo do i e o l), altura do x 0,5, largura 2,15 do corpo.
+   A linha de base fica 0,16 do corpo abaixo do telhado (dois terços do x aparecem), então o topo da tinta fica
+   0,59 do corpo acima do telhado e não passa do --teto (logo abaixo das pílulas). */
+.hero {
+  --hh: max(100svh, 620px);
+  --cobre: 1;                                        /* no celular a cena sobra na altura, para o telhado subir */
+  --W: max(100cqw, var(--hh) * 1.5 * var(--cobre));  /* largura da cena */
+  --H: calc(var(--W) / 1.5);                         /* altura da cena */
+  --alvo: 0.5;                                       /* onde o telhado cai, em fração da altura */
+  --topo: clamp(calc(var(--hh) - var(--H)), calc(var(--hh) * var(--alvo) - var(--H) * 0.474), 0px);
+  --telhado: calc(var(--topo) + var(--H) * 0.474);   /* topo da laje na foto: 47,4% da altura */
+  --largura: 26.5cqw;                                /* "quadra" tem 3 corpos de largura: ~80% da tela */
+  --teto: calc(90 * var(--u) + 40px);                /* pé das pílulas */
+  --F: min(var(--largura), (var(--telhado) - var(--teto)) / 0.59);
+  --revela: 1;                                       /* foto: 0 a 1, da esquerda para a direita */
+  --grade: 1;                                        /* passe de cor: 0 a 1 */
+  position: relative;
+  height: var(--hh);
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* grade de 12 colunas do palco: só aparece enquanto a foto não cobre */
+.hero__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(20 * var(--u));
+  padding: 0 var(--margem);
+}
+.hero__grade i {
+  background: var(--palco-coluna);
+  border-inline: 1px solid var(--palco-fio);
+}
+
+.hero__foto,
+.hero__frente {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero__foto { z-index: 1; clip-path: inset(0 calc((1 - var(--revela)) * 100%) 0 0); }
+.hero__frente { z-index: 3; }
+/* véu liso no pé: o card e a chamada leem sobre as janelas acesas */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  height: 42%;
+  /* no pé a foto termina na cor da página: a seção seguinte nasce dela, sem degrau */
+  background: linear-gradient(to top, var(--pagina), rgba(11, 16, 24, 0.5) 12%, rgba(6, 8, 12, 0.16) 55%, transparent);
+  pointer-events: none;
+}
+.hero__cena {
+  position: absolute;
+  left: calc((100cqw - var(--W)) / 2);
+  top: var(--topo);
+  width: var(--W);
+  height: var(--H);
+}
+.hero__cena img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* a cor por cima da crua, cortada na linha do passe (em px da cena) */
+.hero__cor { clip-path: inset(0 calc(var(--W) - var(--grade) * 100cqw + (100cqw - var(--W)) / 2) 0 0); }
+.hero__cena--recorte {
+  -webkit-mask: url(/img/casa-recorte.webp) 0 0 / 100% 100% no-repeat;
+  mask: url(/img/casa-recorte.webp) 0 0 / 100% 100% no-repeat;
+}
+
+/* letreiro: o telhado corta as letras a ~60% da altura do "a" */
+.hero__letreiro {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--telhado) - var(--F) * 0.694);
+  translate: -50% 0;
+  font: 600 var(--F) / 1 var(--marca);
+  letter-spacing: var(--tracking, -0.035em);
+  white-space: nowrap;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* tipos de imóvel: pílulas de vidro sob o botão */
+.hero__tipos {
+  position: absolute;
+  z-index: 5;
+  top: calc(90 * var(--u));
+  right: var(--margem);
+  display: flex;
+  gap: 8px;
+}
+.hero__tipo {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 999px;
+  background: var(--vidro);
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease), scale 0.14s var(--ease), border-color 0.3s var(--ease), opacity 0.35s var(--ease);
+}
+.hero__tipo-n { font: 500 12px / 1 var(--mono); color: var(--texto-2); }
+.hero__tipo small { font-size: 12px; color: var(--texto-2); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.rolando) .hero__tipo:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.4); }
+}
+.hero__tipo:active { scale: 0.97; }
+
+/* card do imóvel em destaque: vidro escuro no canto de baixo */
+.hero__destaque {
+  position: absolute;
+  z-index: 5;
+  left: var(--margem);
+  bottom: calc(30 * var(--u));
+  width: max(286px, calc(316 * var(--u)));
+  padding: 18px 18px 16px;
+  border: 1px solid var(--vidro-escuro-borda);
+  border-radius: 18px;
+  background: var(--vidro-escuro);
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+}
+.hero__selo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px / 1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.hero__selo i { width: 6px; height: 6px; border-radius: 50%; background: var(--quente); box-shadow: 0 0 10px var(--quente); }
+.hero__casa { margin-top: 10px; font: 600 26px / 1.1 var(--marca); letter-spacing: -0.02em; }
+.hero__onde { margin-top: 4px; font-size: 13px; color: var(--texto-2); }
+.hero__specs { display: flex; gap: 6px; margin-top: 14px; }
+.hero__specs li {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--texto-2);
+}
+.hero__preco-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hero__preco { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.hero__ver { font-size: 13px; font-weight: 500; }
+.hero__ver span,
+.hero__link span { display: inline-block; transition: translate 0.3s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.rolando) .hero__ver:hover span,
+  html:not(.rolando) .hero__link:hover span { translate: 4px 0; }
+}
+
+/* chamada: o h1 da página, no canto de baixo à direita */
+.hero__chamada {
+  position: absolute;
+  z-index: 5;
+  right: var(--margem);
+  bottom: calc(34 * var(--u));
+  width: calc(440 * var(--u));
+  min-width: 330px;
+}
+.hero__texto {
+  font: 600 max(18px, calc(23 * var(--u))) / 1.28 var(--sans);
+  letter-spacing: -0.015em;
+  text-shadow: var(--sombra-texto);
+  text-wrap: pretty;
+}
+.hero__link {
+  display: inline-block;
+  margin-top: 14px;
+  padding-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  text-shadow: var(--sombra-texto);
+  transition: background-size 0.35s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.rolando) .hero__link:hover { background-size: 40% 1px; }
+}
+
+@media (max-width: 760px) {
+  /* celular: a chamada sobe para o céu, o letreiro ocupa a largura e o card fica no pé */
+  .hero { --cobre: 1.12; --alvo: 0.43; --largura: 30cqw; --teto: 230px; }
+  .hero__tipos { display: none; }
+  .hero__destaque { left: 16px; right: 16px; width: auto; bottom: 16px; padding: 14px 14px 12px; }
+  .hero__casa { font-size: 22px; }
+  .hero__chamada { left: 16px; right: 16px; top: 82px; bottom: auto; width: auto; min-width: 0; }
+  .hero__texto { font-size: 19px; }
+  .hero__link { margin-top: 10px; }
+}
+/* iPhone com as barras do Safari (~660 de altura): chamada menor, telhado um pouco mais baixo */
+@media (max-width: 760px) and (max-height: 720px) {
+  .hero { --alvo: 0.47; --teto: 205px; }
+  .hero__texto { font-size: 16px; }
+}
+
+/* área de toque de 44 px nos links de texto do hero, sem mudar o desenho */
+.hero__ver, .hero__link { position: relative; }
+.hero__ver::before, .hero__link::before { content: ''; position: absolute; inset: -12px -8px; }

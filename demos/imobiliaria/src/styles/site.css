@@ -1,0 +1,16 @@
+/* Folha única do site, ligada no <head> do index.html (segura a primeira pintura até chegar). */
+@import '@fontsource-variable/urbanist/index.css';
+@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/geist-mono/index.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/nav.css';
+@import '../sections/hero.css';
+@import './secoes.css';
+@import '../sections/busca.css';
+@import '../sections/ficha.css';
+@import '../sections/ardosia.css';
+@import '../sections/como.css';
+@import '../sections/visita.css';
+@import '../sections/rodape.css';
+@import './enxame.css';

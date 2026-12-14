@@ -1,0 +1,41 @@
+/* Como funciona: título centrado; três colunas (texto e botão · foto em pé · duas promessas com fio). */
+.como__titulo { max-width: 860px; margin: 0 auto; text-align: center; }
+.como__grade {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 360px) 1fr;
+  gap: calc(64 * var(--su));
+  align-items: end;
+  margin-top: var(--s-titulo-conteudo);
+}
+.como__sobre { --atraso: 0.08; align-self: center; }
+.como__texto {
+  max-width: 360px;
+  font-size: var(--s-corpo);
+  line-height: 1.6;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.como__sobre .botao { margin-top: 32px; }
+
+.como__foto { --atraso: 0.16; margin: 0; }
+.como__foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4.2;
+  object-fit: cover;
+  border-radius: var(--s-raio);
+  background: var(--pagina-2);
+}
+
+.como__promessas { --atraso: 0.24; display: grid; align-self: center; }
+.como__promessas li { padding: 24px 0; border-top: 1px solid var(--fio); }
+.como__promessas li:last-child { border-bottom: 1px solid var(--fio); }
+.como__promessa { margin: 0; font: 600 var(--s-h3) / 1.2 var(--marca); letter-spacing: -0.02em; }
+.como__promessas p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--texto-2); text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .como__grade { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .como__sobre, .como__promessas { align-self: auto; }
+  .como__foto img { aspect-ratio: 4 / 4.4; }
+  .como__sobre .botao { width: 100%; }
+}

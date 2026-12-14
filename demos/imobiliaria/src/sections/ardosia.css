@@ -1,0 +1,110 @@
+/* Casa Ardósia por dentro: cena de tela cheia. Foto do cômodo de ponta a ponta (dissolve entre cômodos), legenda no
+   pé esquerdo, abas no pé direito, ficha da casa num vidro escuro no alto à direita. */
+.ardosia {
+  position: relative;
+  height: max(100svh, 680px);
+  overflow: hidden;
+  background: var(--pagina);
+}
+.ardosia__fotos { position: absolute; inset: 0; }
+.ardosia__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.05;
+  transition: opacity 0.9s var(--ease-io), scale 2.4s var(--ease);
+}
+.ardosia__foto.is-ativa { opacity: 1; scale: 1; }
+/* véu liso: em cima a cor da seção de antes (a foto nasce dela), no pé o apoio da legenda */
+.ardosia__fotos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--pagina), rgba(11, 16, 24, 0) 22%),
+    linear-gradient(to top, rgba(6, 8, 12, 0.62), rgba(6, 8, 12, 0.2) 34%, rgba(6, 8, 12, 0) 52%);
+}
+
+.ardosia__pe {
+  position: absolute;
+  z-index: 2;
+  left: var(--s-borda);
+  right: var(--s-borda);
+  bottom: calc(40 * var(--su));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.ardosia__legenda { display: grid; gap: 10px; text-shadow: var(--sombra-texto); }
+.ardosia__andar {
+  font: 500 12px / 1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.ardosia__andar b { font-weight: 500; }
+.ardosia__comodo {
+  font: 600 calc(64 * var(--su)) / 1 var(--marca);
+  letter-spacing: -0.03em;
+  transition: opacity 0.35s var(--ease), translate 0.5s var(--ease);
+}
+.ardosia__comodo.troca { opacity: 0; translate: 0 10px; transition-duration: 0.2s; }
+
+.ardosia__ficha {
+  position: absolute;
+  z-index: 2;
+  top: calc(104 * var(--su) + 20px);
+  right: var(--s-borda);
+  width: 340px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--vidro-escuro-borda);
+  border-radius: 20px;
+  background: var(--vidro-escuro);
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
+}
+.ardosia__selo { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--texto-2); }
+.ardosia__selo i { width: 6px; height: 6px; border-radius: 50%; background: var(--quente); box-shadow: 0 0 10px var(--quente); }
+.ardosia__nome { margin-top: 10px; font: 600 28px / 1.1 var(--marca); letter-spacing: -0.02em; }
+.ardosia__texto { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--texto-2); }
+.ardosia__dados {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ardosia__dados dt { font-size: 12px; color: var(--texto-3); }
+.ardosia__dados dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ardosia__preco-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.ardosia__preco { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ardosia__ficha .botao { height: 44px; padding: 0 18px; font-size: 14px; }
+
+@media (max-width: 760px) {
+  /* celular: a foto ocupa a tela com a legenda e as abas no pé; a ficha vem logo abaixo, fora da foto */
+  .ardosia { height: auto; overflow: visible; }
+  .ardosia__fotos { position: relative; height: max(88svh, 560px); overflow: hidden; }
+  .ardosia__pe { flex-direction: column; align-items: stretch; gap: 16px; bottom: 20px; }
+  .ardosia__comodo { font-size: 40px; }
+  .ardosia__abas { justify-content: space-between; }
+  .ardosia__abas .aba { flex: 1; justify-content: center; padding: 13px 6px; }
+  .ardosia__ficha {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    margin: 16px var(--s-borda) 0;
+  }
+}
