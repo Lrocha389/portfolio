@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reels LR · parte 2</title>
+<style>
+@font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Manrope; src: url(fonts/manrope-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; }
+@font-face { font-family: Caveat; src: url(fonts/caveat-latin-wght-normal.woff2) format('woff2'); font-weight: 400 700; }
+:root { --pagina: #0c0b14; --vermelho: #6a5cff; --vermelho-texto: #3fe6cc; --ponto: #2ff0c8; --titulo-topo: #a084ff; --titulo-meio: #5b82f5; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; background: var(--pagina); overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--pagina); font-family: Manrope, sans-serif; color: #f4f2ff; }
+.cena { position: absolute; inset: 0; opacity: 0; display: none; }
+.fundo { position: absolute; inset: 0;
+  background: radial-gradient(900px 700px at 50% 35%, rgba(106,92,255,.28), transparent 70%),
+              radial-gradient(700px 600px at 80% 90%, rgba(47,240,200,.12), transparent 70%), var(--pagina); }
+.grade { position: absolute; inset: 0; opacity: .14;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 60px 60px; mask-image: radial-gradient(closest-side, #000, transparent); }
+img.full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.janela { position: absolute; border-radius: 22px; overflow: hidden; background: #15131f;
+  box-shadow: 0 40px 120px rgba(0,0,0,.6), 0 0 0 2px rgba(160,132,255,.35), 0 0 80px rgba(106,92,255,.25); }
+.janela__barra { height: 44px; background: #1b1928; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+.janela__barra i { width: 13px; height: 13px; border-radius: 50%; }
+.janela__barra i:nth-child(1) { background: #ff6b81; } .janela__barra i:nth-child(2) { background: #ffd36e; } .janela__barra i:nth-child(3) { background: #36e6c8; }
+.janela__url { margin-left: 16px; flex: 1; height: 26px; border-radius: 13px; background: #24213a; color: #a9a3c9; font: 600 15px Manrope; display: flex; align-items: center; padding: 0 14px; }
+.janela__tela { position: relative; overflow: hidden; height: 600px; }
+.janela__tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* cabeçalho do projeto */
+#topo { position: absolute; left: 0; right: 0; top: 0; height: 520px; z-index: 40; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12,11,20,.92) 0%, rgba(12,11,20,.75) 55%, transparent); }
+#barras { position: absolute; left: 60px; right: 60px; top: 120px; display: flex; gap: 8px; z-index: 41; }
+#barras i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; position: relative; }
+#barras i b { position: absolute; inset: 0; background: var(--ponto); transform-origin: 0 0; }
+#cab { position: absolute; left: 60px; right: 60px; top: 170px; z-index: 42; display: flex; align-items: flex-end; gap: 26px; }
+#cab .n { font: 400 170px/.82 Anton; color: var(--vermelho-texto); }
+#cab .nome { font: 400 92px/.95 Anton; text-transform: uppercase; }
+#cab .tag { display: inline-block; margin-top: 16px; font: 800 26px Manrope; letter-spacing: 2px; text-transform: uppercase; padding: 9px 18px; border-radius: 10px; background: rgba(106,92,255,.3); border: 2px solid rgba(160,132,255,.6); }
+#cab .tag.cli { background: var(--ponto); color: #0c0b14; border-color: var(--ponto); }
+
+/* legendas */
+#legenda { position: absolute; left: 60px; right: 60px; top: 1400px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; z-index: 50; }
+#legenda span { font: 400 84px/1.08 Anton; text-transform: uppercase; color: #fff; display: inline-block; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
+#legenda span.on { color: var(--vermelho-texto); }
+#escuro { position: absolute; left: 0; right: 0; bottom: 0; height: 800px; z-index: 45; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(12,11,20,.85) 45%, rgba(12,11,20,.95)); }
+
+.pilula { position: absolute; font: 800 36px Manrope; padding: 16px 28px; border-radius: 999px; background: rgba(36,32,64,.96); border: 2px solid rgba(160,132,255,.55); white-space: nowrap; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.pilula b { color: var(--ponto); margin-right: 10px; }
+.grande { position: absolute; left: 0; right: 0; text-align: center; font: 400 170px/.92 Anton; text-transform: uppercase;
+  background: linear-gradient(180deg, #fbfaff 0%, var(--titulo-topo) 55%, var(--titulo-meio) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mao { position: absolute; left: 0; right: 0; text-align: center; font: 700 130px/1 Caveat; color: var(--vermelho-texto); }
+.pq { display: inline-block; width: .16em; height: .16em; background: var(--ponto); border-radius: .02em; margin-left: .04em; }
+.cel { position: absolute; width: 230px; height: 409px; border-radius: 26px; overflow: hidden; border: 5px solid #24213a; box-shadow: 0 30px 70px rgba(0,0,0,.6); background: #000; }
+.cel img { width: 100%; height: 100%; object-fit: cover; }
+.mini { position: absolute; width: 300px; height: 188px; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.6), 0 0 0 2px rgba(160,132,255,.4); }
+.mini img { width: 100%; height: 100%; object-fit: cover; }
+.mini span { position: absolute; left: 10px; top: 8px; font: 400 40px Anton; color: var(--ponto); text-shadow: 0 2px 8px #000; }
+.cta { position: absolute; left: 140px; width: 800px; height: 150px; border-radius: 26px; background: var(--vermelho); display: flex; align-items: center; justify-content: center; gap: 22px;
+  font: 400 70px Anton; text-transform: uppercase; box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 30px 90px rgba(106,92,255,.6); }
+.arroba { position: absolute; left: 0; right: 0; text-align: center; font: 800 52px Manrope; }
+.cursor { position: absolute; width: 64px; height: 64px; z-index: 60; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.cursor svg { width: 64px; height: 64px; }
+.cursor em { position: absolute; left: 50px; top: 48px; font: 800 22px Manrope; font-style: normal; padding: 5px 12px; border-radius: 8px; color: #0c0b14; white-space: nowrap; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 90; }
+#vinheta { position: absolute; inset: 0; z-index: 60; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- abertura -->
+  <div class="cena" id="cIntro">
+    <img class="full" id="introImg" style="filter:brightness(.4) blur(2px); transform:scale(1.1)">
+    <div class="fundo" style="opacity:.55"></div>
+    <div class="mao" id="i1" style="top:520px; font-size:150px">parte 2</div>
+    <div class="grande" id="i2" style="top:690px">Os<br>projetos<span class="pq"></span></div>
+    <div id="i3" style="position:absolute; left:0; right:0; top:1080px; text-align:center; font:400 300px/1 Anton; color:var(--vermelho-texto)"></div>
+  </div>
+
+  <!-- 01 e 02: projetos de cliente (imagens) -->
+  <div class="cena" id="cCli">
+    <div class="fundo"></div><div class="grade"></div>
+    <div class="janela" id="cliJan" style="left:60px; top:440px; width:960px;">
+      <div class="janela__barra"><i></i><i></i><i></i><div class="janela__url" id="cliUrl"></div></div>
+      <div class="janela__tela"><img id="cliImg"></div>
+    </div>
+    <div id="pilulas"></div>
+  </div>
+
+  <!-- 03 a 10: demos gravadas -->
+  <div class="cena" id="cDemo"><img class="full" id="demoImg"></div>
+
+  <!-- conceitos -->
+  <div class="cena" id="cConc">
+    <div class="fundo"></div><div class="grade"></div>
+    <div class="grande" id="k1" style="top:300px; font-size:150px">Agora,<br>os conceitos<span class="pq"></span></div>
+    <div class="mao" id="k2" style="top:640px; font-size:100px">abra e teste ↗</div>
+    <div id="leque"></div>
+  </div>
+
+  <!-- final -->
+  <div class="cena" id="cFim">
+    <div class="fundo"></div><div class="grade"></div>
+    <div id="mosaico"></div>
+    <div class="grande" id="f1" style="top:960px; font-size:118px">Qual desses o seu<br>negócio precisa?</div>
+    <div class="mao" id="f2" style="top:1200px">me chama.</div>
+    <div id="fimCta">
+      <div class="cta" style="top:1345px"><img src="img/favicon.svg" style="width:84px;height:84px;border-radius:18px"><span>Link na bio</span></div>
+      <div class="arroba" style="top:1520px">@lprocha.dev</div>
+    </div>
+    <div id="fimCursores"></div>
+  </div>
+
+  <div id="escuro"></div>
+  <div id="topo"></div>
+  <div id="barras"></div>
+  <div id="cab"><div class="n" id="cabN"></div><div><div class="nome" id="cabNome"></div><div class="tag" id="cabTag"></div></div></div>
+  <div id="legenda"></div>
+  <div id="vinheta"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const CORES = ['#8be3c9','#ffd36e','#c2a8ff','#ff9fb8','#72d4ff','#ffb07c','#a6ee8c','#f5a6ff','#9fb4ff','#ffe28f'];
+const NOMES = ['Ana','Bia','Caio','Duda','Enzo','Gabi','Leo','Malu','Nina','Theo'];
+const SETA = '<svg viewBox="0 0 20 20"><path fill="FILL" stroke="#0c0b14" stroke-width="1.2" d="M3.6 2.4 17.4 8.7c.8.36.75 1.05-.08 1.3l-5.9 1.75-1.9 6.1c-.25.82-.95.85-1.3.06z"/></svg>';
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eob = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+let CFG = {};
+window.setCfg = (c) => (CFG = c);
+const quadro = (dir, s) => `/${dir}/f${String(cl(Math.round(s * 30), 0, (CFG[dir] || 1) - 1)).padStart(5, '0')}.jpg`;
+const imgs = [];
+function src(img, url) { if (img.getAttribute('src') !== url) { img.src = url; imgs.push(img); } }
+function cena(el, t, a, b, ent = 0.15, sai = 0.15) {
+  if (!(t >= a - ent && t < b + sai)) { el.style.display = 'none'; return false; }
+  el.style.display = 'block';
+  el.style.opacity = Math.min(ent ? eo(seg(t, a - ent, a)) : 1, sai ? 1 - seg(t, b, b + sai) : 1);
+  return true;
+}
+
+// ---------- os projetos ----------
+// ini/fim no vídeo; dir/s0/vel: de onde sai a gravação (segundos da gravação = s0 + (t - ini) * vel)
+const P = [
+  { n: '01', nome: 'BarberGest', tag: 'Sistema + agenda · Barbearia VIP', cli: true, ini: 4.35, fim: 10.8, img: 'img/proj-barbergest.webp', url: 'barbearia-vip · BarberGest',
+    pil: [['agenda', 'Agenda online'], ['Pix', 'Pix'], ['WhatsApp.', 'WhatsApp']] },
+  { n: '02', nome: 'Gorillaz BJJ', tag: 'Site + painel · academia', cli: true, ini: 10.8, fim: 17.6, img: 'img/proj-gorillaz.webp', url: 'gorillaz-bjj · site + painel',
+    pil: [['alunos,', 'Alunos'], ['professores', 'Professores'], ['mensalidades.', 'Mensalidades']] },
+  { n: '03', nome: 'Cardápio AR', tag: 'Conceito · Cardápio em AR', ini: 20.85, fim: 26.45, dir: 'cardapio', s0: 0.6, vel: 1.2 },
+  { n: '04', nome: 'Estoque & Compras', tag: 'Conceito · Supermercado', ini: 26.45, fim: 30.85, dir: 'estoque', s0: 0.4, vel: 1.4 },
+  { n: '05', nome: 'Delivery Próprio', tag: 'Conceito · Delivery sem taxa', ini: 30.85, fim: 34.75, dir: 'delivery', s0: 1.0, vel: 1.4 },
+  { n: '06', nome: 'Painel que responde', tag: 'Conceito · Painel com IA', ini: 34.75, fim: 39.65, dir: 'lupa', s0: 0.3, vel: 1.0 },
+  { n: '07', nome: 'Atendente IA', tag: 'Conceito · Atendente com IA', ini: 39.65, fim: 44.25, dir: 'atendente', s0: 3.0, vel: 1.8 },
+  { n: '08', nome: 'Alvio', tag: 'Conceito · Clínica odontológica', ini: 44.25, fim: 48.65, dir: 'alvio', s0: 0.3, vel: 1.3 },
+  { n: '09', nome: 'argila', tag: 'Conceito · Loja de roupas', ini: 48.65, fim: 51.0, dir: 'argila', s0: 0.9, vel: 1.4 },
+  { n: '10', nome: 'Quadra Imóveis', tag: 'Conceito · Imobiliária com mapa', ini: 51.0, fim: 53.95, dir: 'quadra', s0: 0.5, vel: 1.5 },
+];
+window.ajusta = (m) => { for (const [n, v] of Object.entries(m)) Object.assign(P.find((p) => p.n === n), v); };
+const CONC = [17.6, 20.85], INTRO_FIM = 4.35, FIM = 53.95;
+
+// ---------- legendas ----------
+let PAL = [], BL = [];
+const NUM = /^(um|dois|três|quatro|cinco|seis|sete|oito|nove|dez)[:,]$/i;
+function blocos() {
+  const out = []; let cur = [];
+  for (const w of PAL) {
+    if (NUM.test(w.w)) { if (cur.length) out.push(cur); cur = []; continue; } // o número já está no cabeçalho
+    cur.push(w);
+    if (/[.,:?!]$/.test(w.w) || cur.length >= 3) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+function legenda(t) {
+  const L = $('legenda');
+  if (t < 3.2 || (t >= CONC[0] && t < CONC[1]) || t >= FIM - 0.1) { L.innerHTML = ''; return; }
+  let b = null;
+  for (let i = 0; i < BL.length; i++) {
+    const ini = BL[i][0].s - 0.08, fim = BL[i + 1] ? Math.min(BL[i + 1][0].s - 0.08, BL[i].at(-1).e + 0.7) : BL[i].at(-1).e + 0.6;
+    if (t >= ini && t < fim) { b = BL[i]; break; }
+  }
+  if (!b) { L.innerHTML = ''; return; }
+  const k = eob(seg(t, b[0].s - 0.08, b[0].s + 0.1));
+  L.style.transform = `scale(${lerp(0.85, 1, k)})`;
+  L.style.opacity = cl(k * 1.4);
+  L.innerHTML = b.map((w) => `<span class="${t >= w.s && t < w.e + 0.05 ? 'on' : ''}" style="opacity:${t >= w.s - 0.02 ? 1 : 0.35}">${w.w.replace(/[.,:]$/, '')}</span>`).join('');
+}
+const tempo = (palavra, depois = 0) => (PAL.find((w) => w.w === palavra && w.s >= depois) || { s: 999 }).s;
+
+// ---------- cabeçalho e barra ----------
+function cabecalho(t) {
+  const p = P.find((x) => t >= x.ini - 0.12 && t < x.fim);
+  const vis = !!p;
+  $('topo').style.display = vis ? 'block' : 'none';
+  $('cab').style.display = vis ? 'flex' : 'none';
+  $('barras').style.display = id_barras_vis(t) ? 'flex' : 'none';
+  [...$('barras').children].forEach((el, i) => {
+    const q = P[i];
+    el.firstChild.style.transform = `scaleX(${t >= q.fim ? 1 : t >= q.ini ? seg(t, q.ini, q.fim) : 0})`;
+  });
+  if (!p) return;
+  $('cabN').textContent = p.n; $('cabNome').textContent = p.nome; $('cabTag').textContent = p.tag;
+  $('cabTag').className = 'tag' + (p.cli ? ' cli' : '');
+  const k = eo(seg(t, p.ini - 0.12, p.ini + 0.3));
+  $('cab').style.transform = `translateX(${lerp(-120, 0, k)}px)`;
+  $('cab').style.opacity = k;
+  $('cabNome').style.fontSize = p.nome.length > 14 ? '74px' : '92px';
+}
+const id_barras_vis = (t) => t >= INTRO_FIM - 0.12 && t < FIM;
+
+// ---------- quadro ----------
+window.render = async function (t) {
+  imgs.length = 0;
+  // abertura: a grade de projetos do portfólio ao fundo, PARTE 2, OS PROJETOS e o contador até 10
+  if (cena($('cIntro'), t, 0, INTRO_FIM, 0, 0.15)) {
+    src($('introImg'), quadro('fundo_intro', 0.0 + t * 0.9));
+    const a = eob(seg(t, 0.3, 0.7)), b = eo(seg(t, 1.1, 1.5));
+    $('i1').style.transform = `rotate(-4deg) scale(${lerp(0.3, 1, a)})`; $('i1').style.opacity = a > 0 ? 1 : 0;
+    $('i2').style.transform = `translateY(${lerp(80, 0, b)}px)`; $('i2').style.opacity = b;
+    const c = seg(t, 2.3, 3.0);
+    $('i3').textContent = t < 2.3 ? '' : String(Math.max(1, Math.round(lerp(1, 10, eo(c)))));
+    $('i3').style.transform = `scale(${1 + 0.25 * (1 - seg(t, 3.0, 3.3)) * (c >= 1 ? 1 : 0)})`;
+  }
+  // 01 e 02
+  const pc = P.slice(0, 2).find((p) => t >= p.ini - 0.15 && t < p.fim + 0.15);
+  if (cena($('cCli'), t, P[0].ini, P[1].fim) && pc) {
+    src($('cliImg'), pc.img);
+    $('cliUrl').textContent = pc.url;
+    const e = eo(seg(t, pc.ini - 0.1, pc.ini + 0.45));
+    $('cliJan').style.transform = `translateX(${lerp(1100, 0, e)}px) rotate(${lerp(6, 0, e)}deg)`;
+    $('cliImg').style.transform = `scale(${lerp(1, 1.12, seg(t, pc.ini, pc.fim))})`;
+    $('pilulas').innerHTML = pc.pil.map(([w, tx], i) => {
+      const ts = tempo(w, pc.ini);
+      const k = eob(seg(t, ts - 0.05, ts + 0.3));
+      const x = [60, 400, 640][i], y = 1130;
+      return `<div class="pilula" style="left:${x}px; top:${y}px; opacity:${t >= ts - 0.05 ? 1 : 0}; transform:scale(${k})"><b>✓</b>${tx}</div>`;
+    }).join('');
+  }
+  // conceitos: leque com as oito demos
+  if (cena($('cConc'), t, CONC[0], CONC[1])) {
+    const a = eo(seg(t, CONC[0], CONC[0] + 0.4));
+    $('k1').style.transform = `scale(${lerp(1.25, 1, a)})`; $('k1').style.opacity = a;
+    $('k2').style.opacity = seg(t, 18.9, 19.2);
+    $('k2').style.transform = `rotate(-4deg)`;
+    P.slice(2).forEach((p, i) => {
+      const el = $('lq' + i); src(el.firstChild, quadro(p.dir, 1.5));
+      const k = eo(seg(t, 18.0 + i * 0.12, 18.6 + i * 0.12));
+      const ang = (i - 3.5) * 9, x = 540 - 115 + (i - 3.5) * 95, y = 1000 + Math.abs(i - 3.5) * 22;
+      el.style.transform = `translate(${lerp(540 - 115, x, k)}px, ${lerp(1700, y, k)}px) rotate(${ang * k}deg)`;
+      el.style.opacity = k > 0 ? 1 : 0;
+    });
+  }
+  // demos
+  const pd = P.slice(2).find((p) => t >= p.ini - 0.15 && t < p.fim + 0.15);
+  if (cena($('cDemo'), t, P[2].ini, P[9].fim, 0.15, 0.15) && pd) {
+    src($('demoImg'), quadro(pd.dir, pd.s0 + (t - pd.ini) * pd.vel));
+    const e = eo(seg(t, pd.ini - 0.15, pd.ini + 0.25));
+    $('demoImg').style.transform = `scale(${lerp(1.12, 1, e)})`;
+  }
+  // final
+  if (cena($('cFim'), t, FIM, 99, 0, 0)) {
+    $('mosaico').innerHTML = ['barbergest', 'gorillaz', 'cardapio-ar', 'estoque', 'delivery', 'lupa', 'atendente', 'alvio', 'argila', 'imobiliaria'].map((f, i) => {
+      const k = eob(seg(t, FIM + 0.1 + i * 0.06, FIM + 0.5 + i * 0.06));
+      const col = i % 3, lin = Math.floor(i / 3);
+      const x = i === 9 ? 390 : 60 + col * 330, y = 110 + lin * 205 + (i === 9 ? 0 : 0);
+      return `<div class="mini" style="left:${x}px; top:${y}px; transform:scale(${k}) rotate(${(i % 2 ? 1 : -1) * 2 * (1 - k)}deg); opacity:${k > 0 ? 1 : 0}"><img src="img/proj-${f}.webp"><span>${String(i + 1).padStart(2, '0')}</span></div>`;
+    }).join('');
+    const a = seg(t, FIM + 0.1, FIM + 0.4);
+    $('f1').style.transform = `scale(${lerp(1.5, 1, eo(a))})`; $('f1').style.opacity = a > 0 ? 1 : 0;
+    const b = seg(t, tempo('Me') - 0.05, tempo('Me') + 0.3);
+    $('f2').style.transform = `rotate(-5deg) scale(${lerp(0.4, 1, eob(b))})`; $('f2').style.opacity = b > 0 ? 1 : 0;
+    const c = seg(t, tempo('Link') - 0.1, tempo('Link') + 0.35);
+    $('fimCta').style.transform = `translateY(${lerp(160, 0, eo(c))}px) scale(${1 + 0.025 * Math.sin(Math.max(0, t - tempo('Link')) * 6)})`;
+    $('fimCta').style.opacity = c;
+    for (let i = 0; i < 8; i++) {
+      const el = $('fc' + i), ang = (i / 8) * Math.PI * 2 + 0.4;
+      const p = eo(seg(t, tempo('Link') + i * 0.05, tempo('Link') + 0.8 + i * 0.05));
+      const r = lerp(1300, 1, p);
+      const ox = 540 + Math.cos(ang) * (430 + 20 * Math.sin(t * 3 + i)), oy = 1420 + Math.sin(ang) * (190 + 14 * Math.cos(t * 2.4 + i));
+      el.style.transform = `translate(${ox + Math.cos(ang) * r - 20}px, ${oy + Math.sin(ang) * r - 20}px)`;
+      el.style.opacity = t > tempo('Link') ? 1 : 0;
+    }
+  }
+  cabecalho(t);
+  $('escuro').style.opacity = (t >= INTRO_FIM && t < FIM && !(t >= CONC[0] && t < CONC[1])) ? 1 : 0;
+  const flashes = [[FIM, 0.9], ...P.map((p) => [p.ini, 0.18]), [CONC[0], 0.25]];
+  $('flash').style.opacity = Math.max(0, ...flashes.map(([a, k]) => (t >= a ? k * (1 - seg(t, a, a + 0.2)) : 0)));
+  legenda(t);
+  await Promise.all(imgs.map((i) => i.decode().catch(() => {})));
+};
+
+window.inicia = async function () {
+  PAL = await (await fetch('words.json')).json();
+  BL = blocos();
+  $('barras').innerHTML = P.map(() => '<i><b></b></i>').join('');
+  $('leque').innerHTML = P.slice(2).map((p, i) => `<div class="cel" id="lq${i}" style="left:0;top:0"><img></div>`).join('');
+  $('fimCursores').innerHTML = CORES.slice(0, 8).map((c, i) => `<div class="cursor" id="fc${i}">${SETA.replace('FILL', c)}<em style="background:${c}">${NOMES[i]}</em></div>`).join('');
+  await document.fonts.load('400 80px Anton'); await document.fonts.load('800 30px Manrope'); await document.fonts.load('700 100px Caveat');
+};
+</script>
+</body>
+</html>
