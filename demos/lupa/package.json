@@ -1,0 +1,17 @@
+{
+  "name": "lupa-painel",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lupa: painel que responde perguntas sobre as vendas (demo do portfólio, dados fictícios do Empório Sereno).",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "zod": "4.6.7"
+  }
+}
