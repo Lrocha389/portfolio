@@ -29,8 +29,8 @@ export const IMOVEIS = [
     itens: ['Vista para a mata', 'Condomínio fechado', 'Escritório', 'Adega'],
     fotos: [
       ['res-jatoba.webp', 'Casa de concreto em balanço sobre a encosta da mata, com fachada de ripas de madeira'],
-      ['int-cozinha.webp', 'Cozinha com bancada de pedra e mesa longa de madeira'],
-      ['int-suite.webp', 'Suíte com ripas de madeira e janela inteira'],
+      ['cl-estar.webp', 'Estar com lareira solta de pedra escura e forro de madeira'],
+      ['cl-trilha.webp', 'Passarela de madeira na mata ao pôr do sol, a poucos passos da casa'],
     ],
   },
   {
@@ -40,7 +40,8 @@ export const IMOVEIS = [
     itens: ['Pátio interno', 'Espelho d\'água', 'Térrea', 'Quintal de 900 m²'],
     fotos: [
       ['res-seixo.webp', 'Casa térrea de muros de pedra de rio e laje fina, com pátio interno e espelho d\'água'],
-      ['int-sala.webp', 'Sala de pé-direito alto aberta para o pátio'],
+      ['cl-jardim.webp', 'Jardim interno sob a laje, entre a sala e a cozinha'],
+      ['cl-piscina.webp', 'Espelho d\'água com pisantes de pedra até a porta, e uma árvore no meio'],
     ],
   },
   {
@@ -50,8 +51,7 @@ export const IMOVEIS = [
     itens: ['Terraço com piscina', 'Vista para o mar', 'Duas vagas cobertas extras', 'Portaria 24 h'],
     fotos: [
       ['res-cobertura.webp', 'Terraço de cobertura com piscina estreita, pérgola de ripas e vista para o mar'],
-      ['int-varanda.webp', 'Varanda com a piscina refletindo a luz da casa'],
-      ['int-suite.webp', 'Suíte aberta para a varanda'],
+      ['cl-galeria.webp', 'Sala com vidro do piso ao forro e piano, de frente para o pôr do sol'],
     ],
   },
   {
@@ -61,7 +61,7 @@ export const IMOVEIS = [
     itens: ['Pé-direito duplo', 'Vista para o porto', 'Lavabo', 'Depósito'],
     fotos: [
       ['res-duplex.webp', 'Sala de pé-direito duplo com escada helicoidal de concreto e janela inteira para o mar'],
-      ['int-cozinha.webp', 'Cozinha integrada com bancada de pedra'],
+      ['cl-cozinha.webp', 'Cozinha com ilha de mármore e banquetas de couro, aberta para a vista'],
     ],
   },
   {
@@ -79,9 +79,9 @@ export const IMOVEIS = [
     texto: 'Apartamento mobiliado a duas quadras da praia, com sala integrada e varanda de canto.',
     itens: ['Mobiliado', 'Varanda de canto', 'Aceita pet', 'Academia no prédio'],
     fotos: [
-      ['int-sala.webp', 'Sala integrada com pé-direito alto e janela inteira'],
-      ['int-cozinha.webp', 'Cozinha com bancada de pedra'],
-      ['int-suite.webp', 'Suíte com ripas de madeira'],
+      ['cl-jantar.webp', 'Sala de jantar e cozinha integradas, com a vista da varanda'],
+      ['cl-living.webp', 'Living com vaso de oliveira junto ao vidro, ao pôr do sol'],
+      ['cl-quarto.webp', 'Quarto com forro de madeira e piso claro'],
     ],
   },
   {
@@ -90,8 +90,9 @@ export const IMOVEIS = [
     texto: 'Casa de esquina no bairro do porto, com varanda coberta e piscina pequena no quintal.',
     itens: ['Piscina', 'Varanda coberta', 'Casa de esquina', 'Contrato de 30 meses'],
     fotos: [
-      ['int-varanda.webp', 'Varanda coberta com a piscina iluminada à noite'],
-      ['int-sala.webp', 'Sala aberta para o quintal'],
+      ['cl-casa-vale.webp', 'Casa térrea branca com a piscina na frente da sala envidraçada'],
+      ['cl-casa-patio.webp', 'Pátio com árvore e espreguiçadeiras ao lado da piscina, ao pôr do sol'],
+      ['cl-fundos.webp', 'Fundos da casa acesos, com o deck e a piscina'],
     ],
   },
 ];
@@ -103,7 +104,7 @@ export const precoCurto = (im) => (im.negocio === 'aluguel'
 export const precoLongo = (im) => `R$ ${im.preco.toLocaleString('pt-BR')}${im.negocio === 'aluguel' ? ' /mês' : ''}`;
 export const resumo = (im) => (im.tipo === 'terreno'
   ? `${im.area.toLocaleString('pt-BR')} m² · terreno`
-  : `${im.quartos} ${im.quartos === 1 ? 'quarto' : 'quartos'} · ${im.vagas} vagas · ${im.area} m²`);
+  : `${im.quartos} ${im.quartos === 1 ? 'quarto' : 'quartos'} · ${im.vagas} ${im.vagas === 1 ? 'vaga' : 'vagas'} · ${im.area} m²`);
 export const TIPO = { casa: 'Casa', apartamento: 'Apartamento', terreno: 'Terreno' };
 export const porId = (id) => IMOVEIS.find((i) => i.id === id);
 export const foto = (arq) => `${import.meta.env.BASE_URL}img/${arq}`;
