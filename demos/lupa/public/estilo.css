@@ -100,16 +100,56 @@ button { cursor: pointer; border: 0; background: none; }
 
 .app__corpo { padding: 18px 20px 22px; display: grid; gap: 14px; }
 
-/* cartões */
-.cartoes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.cartao { position: relative; display: grid; gap: 3px; padding: 13px 14px 12px; border-radius: 14px; background: var(--cartao); box-shadow: inset 0 0 0 1px var(--fio); transition: box-shadow 0.4s var(--ease); }
-@media (hover: hover) { .cartao:hover { box-shadow: inset 0 0 0 1px var(--fio-forte), 0 10px 30px -14px rgba(106, 92, 255, 0.5); } }
-.cartao__ico { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(106, 92, 255, 0.14); color: var(--roxo-claro); }
-.cartao--alerta .cartao__ico { background: rgba(255, 184, 107, 0.12); color: var(--alerta); }
-.cartao__rot { color: var(--texto-2); font-size: 12.5px; }
-.cartao__num { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.cartao__nota { color: var(--texto-3); font-size: 11.5px; }
-.cartao__nota .sobe { color: var(--agua); }
+/* cartões: o Progress Metric Card (ProfitizeBuild) em JS puro, ver metric.js */
+.cartoes { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pmc { --pmc-fundo: var(--cartao); --pmc-cor: var(--agua); --pmc-cor-texto: var(--agua);
+  position: relative; display: flex; flex-direction: column; min-height: 196px; border-radius: 16px;
+  background: var(--pmc-fundo); box-shadow: inset 0 0 0 1px var(--fio); transition: box-shadow 0.4s var(--ease); }
+@media (hover: hover) { .pmc:hover { box-shadow: inset 0 0 0 1px var(--fio-forte), 0 12px 34px -16px rgba(106, 92, 255, 0.55); } }
+.pmc button { border-radius: 8px; color: inherit; -webkit-tap-highlight-color: transparent; }
+.pmc__regiao { position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; border-radius: 0 16px 16px 0; }
+.pmc:has(.pmc__menu:not([hidden])) { z-index: 5; }
+.pmc__brilho { position: absolute; inset: 0; background: linear-gradient(to left, color-mix(in oklab, var(--pmc-cor) 13%, transparent), transparent 75%); transition: background 0.5s var(--ease); }
+.pmc__pontos { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(255, 255, 255, 0.1); -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
+.pmc__grafico { position: absolute; inset: 0; }
+.pmc__svg { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.pmc__svg:focus-visible { outline: 2px solid var(--agua); outline-offset: -2px; border-radius: 16px; }
+.pmc__balao { position: absolute; top: 0; left: 0; z-index: 20; pointer-events: none; display: grid; gap: 2px; white-space: nowrap; padding: 7px 10px; border-radius: 10px;
+  background: #23213a; box-shadow: inset 0 0 0 1px var(--fio-forte), 0 6px 18px rgba(0, 0, 0, 0.35); --dx: calc(-100% - 14px); translate: var(--dx) -50%; }
+.pmc__balao.is-direita { --dx: 14px; }
+.pmc__balao[hidden] { display: none; }
+.pmc__balao b { font: 600 12.5px/1.2 var(--sans); color: var(--texto); }
+.pmc__balao span { font: 400 11px/1.2 var(--sans); color: var(--texto-3); }
+.pmc__conteudo { pointer-events: none; position: relative; z-index: 11; flex: 1; display: flex; flex-direction: column; padding: 13px 14px 0; }
+.pmc__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.pmc__inicio, .pmc__fim { display: flex; align-items: center; gap: 8px; }
+.pmc__titulo { margin: 0; font-size: 13px; font-weight: 500; color: var(--texto); letter-spacing: -0.01em; }
+.pmc__troca { pointer-events: auto; display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(12, 11, 20, 0.6); box-shadow: inset 0 0 0 1px var(--fio); }
+.pmc__troca button { display: grid; place-items: center; width: 24px; height: 24px; color: var(--texto-3); transition: color 0.2s var(--ease), background-color 0.2s var(--ease); }
+.pmc__troca button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.08); color: var(--texto); }
+.pmc__troca svg { width: 13px; height: 13px; }
+.pmc__tendencia { display: inline-flex; align-items: center; gap: 3px; font: 500 12px/1 var(--mono); color: var(--pmc-cor-texto); }
+.pmc__periodo { pointer-events: auto; position: relative; }
+.pmc__periodo-btn { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 2px 0 4px; color: var(--texto-3); font-size: 11.5px; transition: color 0.2s var(--ease); }
+.pmc__periodo-btn svg { opacity: 0.7; transition: rotate 0.25s var(--ease); }
+.pmc__periodo-btn[aria-expanded='true'] svg { rotate: 180deg; }
+.pmc__menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: grid; gap: 2px; min-width: 156px; padding: 5px; border-radius: 12px; background: #1f1d31; box-shadow: inset 0 0 0 1px var(--fio-forte), 0 14px 34px rgba(0, 0, 0, 0.45); }
+.pmc__menu[hidden] { display: none; }
+.pmc__menu button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; font-size: 12.5px; text-align: left; color: var(--texto-2); }
+.pmc__menu button svg { color: var(--pmc-cor-texto); visibility: hidden; }
+.pmc__menu button[aria-selected='true'] { background: rgba(255, 255, 255, 0.07); color: var(--texto); font-weight: 500; }
+.pmc__menu button[aria-selected='true'] svg { visibility: visible; }
+@media (hover: hover) {
+  .pmc__troca button:hover, .pmc__periodo-btn:hover { color: var(--texto); }
+  .pmc__menu button:not([aria-selected='true']):hover { background: rgba(255, 255, 255, 0.04); color: var(--texto); }
+}
+.pmc__total { margin-top: 12px; font-size: 32px; font-weight: 500; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.pmc__pe { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--fio); background: var(--pmc-fundo); border-radius: 0 0 16px 16px; font-size: 12px; }
+.pmc__delta { font-weight: 500; color: var(--pmc-cor-texto); }
+.pmc__mudo { color: var(--texto-3); }
+.pmc__stats { display: flex; align-items: center; gap: 7px; color: var(--texto-3); font-size: 11px; white-space: nowrap; }
+.pmc__stats b { font-weight: 500; color: var(--texto-2); }
+.pmc__stats i { font-style: normal; opacity: 0.4; }
 
 /* pergunta */
 .pergunta { position: relative; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 7px 0 16px; border-radius: 15px; background: var(--cartao);
@@ -235,12 +275,11 @@ button { cursor: pointer; border: 0; background: none; }
   .app__data { display: none; }
   .app__motor { margin-left: auto; white-space: nowrap; }
   .app__corpo { padding: 12px 12px 14px; gap: 12px; }
-  .cartoes { gap: 6px; }
-  .cartao { padding: 10px 10px 9px; border-radius: 12px; }
-  .cartao__ico { display: none; }
-  .cartao__rot { font-size: 11px; }
-  .cartao__num { font-size: 17px; }
-  .cartao__nota { font-size: 10.5px; }
+  .cartoes { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -12px; padding: 0 12px; scroll-padding-inline: 12px; scrollbar-width: none; }
+  .cartoes::-webkit-scrollbar { display: none; }
+  .cartao { flex: 0 0 86%; scroll-snap-align: start; }
+  .pmc { min-height: 176px; }
+  .pmc__total { font-size: 30px; }
   .pergunta { height: 54px; padding-left: 12px; }
   .pergunta input { font-size: 16px; }
   .pergunta__btn { width: 44px; padding: 0; justify-content: center; }

@@ -60,26 +60,11 @@
         </div>
 
         <div class="app__corpo">
-          <ul class="cartoes" aria-label="Resumo da semana">
-            <li class="cartao">
-              <span class="cartao__ico"><svg class="ico" aria-hidden="true"><use href="#i-vendas"/></svg></span>
-              <span class="cartao__rot">Vendas em 7 dias</span>
-              <strong class="cartao__num" data-resumo="semana">R$ 0</strong>
-              <span class="cartao__nota" data-resumo="variacao">&nbsp;</span>
-            </li>
-            <li class="cartao">
-              <span class="cartao__ico"><svg class="ico" aria-hidden="true"><use href="#i-sacola"/></svg></span>
-              <span class="cartao__rot">Ticket médio</span>
-              <strong class="cartao__num" data-resumo="ticket">R$ 0</strong>
-              <span class="cartao__nota" data-resumo="pedidos">&nbsp;</span>
-            </li>
-            <li class="cartao cartao--alerta">
-              <span class="cartao__ico"><svg class="ico" aria-hidden="true"><use href="#i-parado"/></svg></span>
-              <span class="cartao__rot">Produtos parados</span>
-              <strong class="cartao__num" data-resumo="parados">0</strong>
-              <span class="cartao__nota">sem venda há 3 semanas</span>
-            </li>
-          </ul>
+          <div class="cartoes" aria-label="Indicadores dos últimos dias">
+            <section class="cartao" data-cartao="vendas"></section>
+            <section class="cartao" data-cartao="ticket"></section>
+            <section class="cartao" data-cartao="parados"></section>
+          </div>
 
           <form class="pergunta" id="pergunta" data-form autocomplete="off">
             <label class="sr" for="campo">Pergunte sobre as vendas</label>

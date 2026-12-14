@@ -4,7 +4,7 @@ Conceito de portfólio. O dono do Empório Sereno (mercearia fictícia) pergunta
 
 - `server.js`: servidor Node sem framework. `GET /api/resumo` (cartões do topo e sugestões) e `POST /api/perguntar` (`{ pergunta }` vai para a Claude API; `{ id }` usa uma pergunta pronta).
 - `prontas.js`: oito perguntas com SQL escrito à mão. Respondem sem chave e alimentam o modo roteiro.
-- `public/`: a tela (HTML, CSS e JS puros). A estrutura do painel segue a seção "painel" da template Prado (ProfitizeBuild), no escuro da marca LR.
+- `public/`: a tela (HTML, CSS e JS puros). A estrutura do painel segue a seção "painel" da template Prado (ProfitizeBuild), no escuro da marca LR. Os cartões do topo (`metric.js`) são o componente Progress Metric Card (ProfitizeBuild) levado de React para JS puro.
 
 ## Rodar
 

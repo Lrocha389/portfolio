@@ -128,14 +128,26 @@ async function responde({ pergunta, id }) {
 
 function resumo() {
   const h = agora().iso;
-  const um = sql => db().prepare(sql).get();
-  const semana = um(`SELECT round(sum(valor_total)) AS v, count(*) AS n FROM pedidos WHERE data BETWEEN date('${h}', '-7 days') AND date('${h}', '-1 day')`);
-  const antes = um(`SELECT round(sum(valor_total)) AS v FROM pedidos WHERE data BETWEEN date('${h}', '-14 days') AND date('${h}', '-8 days')`);
-  const parados = um(`SELECT count(*) AS n FROM (SELECT max(pe.data) AS u FROM itens i JOIN pedidos pe ON pe.id = i.pedido_id GROUP BY i.produto_id HAVING u < date('${h}', '-21 days'))`);
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const rot = iso => `${iso.slice(8, 10)} ${MESES[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+  // 30 dias fechados (até ontem), um ponto por dia, para os cartões do topo
+  const dias = db().prepare(`SELECT data, round(sum(valor_total), 2) AS v, count(*) AS n FROM pedidos
+    WHERE data BETWEEN date('${h}', '-30 days') AND date('${h}', '-1 day') GROUP BY data ORDER BY data`).all();
+  const ultimas = db().prepare('SELECT i.produto_id AS p, pe.data AS d FROM itens i JOIN pedidos pe ON pe.id = i.pedido_id GROUP BY i.produto_id, pe.data').all();
+  const porProduto = new Map();
+  for (const { p, d } of ultimas) (porProduto.get(p) || porProduto.set(p, []).get(p)).push(d);
+  // produtos parados num dia: sem venda nos 21 dias até ele
+  const parados = iso => {
+    const corte = new Date(Date.parse(iso + 'T12:00:00Z') - 21 * 86400000).toISOString().slice(0, 10);
+    let n = 0;
+    for (const ds of porProduto.values()) if (!ds.some(d => d > corte && d <= iso)) n++;
+    return n;
+  };
   return {
-    semana: semana.v, variacao: Math.round((semana.v / antes.v - 1) * 1000) / 10,
-    ticket: Math.round((semana.v / semana.n) * 100) / 100, pedidos: semana.n,
-    parados: parados.n, hoje: h, temChave,
+    hoje: h, temChave,
+    vendas: dias.map(d => ({ value: d.v, date: rot(d.data) })),
+    ticket: dias.map(d => ({ value: Math.round((d.v / d.n) * 100) / 100, date: rot(d.data) })),
+    parados: dias.map(d => ({ value: parados(d.data), date: rot(d.data) })),
     sugestoes: PRONTAS.map(p => ({ id: p.id, pergunta: p.pergunta })),
   };
 }

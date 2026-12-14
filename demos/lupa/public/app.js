@@ -1,3 +1,5 @@
+import { cartaoMetrica } from './metric.js';
+
 // Lupa: a tela. Pergunta → a consulta se escreve → o número conta → o gráfico cresce com o destaque.
 // ?roteiro faz três perguntas sozinho (para gravar o vídeo); com movimento reduzido, tudo nasce pronto.
 const $ = (s, el = document) => el.querySelector(s);
@@ -246,12 +248,14 @@ async function resumo() {
   $('[data-hoje]').textContent = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
   const motor = $('[data-motor]');
   if (!r.temChave) { motor.classList.add('is-pronto'); motor.lastElementChild.textContent = 'Perguntas sugeridas'; }
-  await espera(900);
-  conta($('[data-resumo="semana"]'), r.semana, 'reais');
-  conta($('[data-resumo="ticket"]'), r.ticket, 'reais');
-  conta($('[data-resumo="parados"]'), r.parados, 'unidades').then(() => { $('[data-resumo="parados"]').textContent = r.parados; });
-  $('[data-resumo="variacao"]').innerHTML = `<span class="${r.variacao >= 0 ? 'sobe' : ''}">${fmt(r.variacao, 'percentual')}</span> contra a semana anterior`;
-  $('[data-resumo="pedidos"]').textContent = `${nf(r.pedidos)} pedidos na semana`;
+  const reais = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const cartoes = [
+    cartaoMetrica($('[data-cartao="vendas"]'), { titulo: 'Vendas', dados: r.vendas, formato: reais, vista: 'barras', agrega: 'soma', formatoTotal: n => 'R$ ' + nf(Math.round(n)) }),
+    cartaoMetrica($('[data-cartao="ticket"]'), { titulo: 'Ticket médio', dados: r.ticket, formato: reais, vista: 'curva', agrega: 'media', formatoTotal: n => 'R$ ' + nf(n, 2) }),
+    cartaoMetrica($('[data-cartao="parados"]'), { titulo: 'Produtos parados', dados: r.parados, formato: n => n + (n === 1 ? ' produto' : ' produtos'), vista: 'curva', agrega: 'ultimo', cor: 'alerta', inverso: true, formatoTotal: n => String(n) }),
+  ];
+  await espera(700);
+  cartoes.forEach((c, i) => setTimeout(() => c.mostra(), reduzido ? 0 : i * 140));
 }
 
 // ---------- roteiro: três perguntas sozinho ----------
