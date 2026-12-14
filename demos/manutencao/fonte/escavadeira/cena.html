@@ -234,18 +234,19 @@ for (const dz of [-0.17, 0.17]) {
 rlim(1.72, 1.86, 2.22, 2.34, ZB - 0.36, ZB - 0.28, 0.015, M.black);
 rlim(1.86, 1.87, 2.235, 2.325, ZB - 0.355, ZB - 0.285, 0.003, M.light);
 
-// caçamba: boca para a frente, dentes apontando para a frente e para baixo
+// caçamba: como numa retroescavadeira de verdade, a boca e os dentes ficam virados para a máquina (cava puxando)
 {
-  const c = (x, y) => [C[0] + x, C[1] + y];
+  const c = (x, y) => [C[0] - x, C[1] + y]; // perfil espelhado: x positivo aponta para a cabine
+  const cf = (x, y) => [C[0] + x, C[1] + y];  // orelhas ficam do lado de fora, onde chega a articulação
   const outer = [c(0.05, 0.05), c(-0.28, -0.12), c(-0.48, -0.45), c(-0.46, -0.8), c(-0.25, -1.02), c(0.1, -1.08), c(0.55, -1.02)];
   // casca: curva de fora + curva de dentro (espessura 0,06)
-  const inner = outer.map(([x, y], i) => { const dx = C[0] - 0.05 - x, dy = C[1] - 0.45 - y, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.07, y + (dy / l) * 0.07]; });
+  const inner = outer.map(([x, y], i) => { const dx = C[0] + 0.05 - x, dy = C[1] - 0.45 - y, l = Math.hypot(dx, dy); return [x + (dx / l) * 0.07, y + (dy / l) * 0.07]; });
   extrudeSide([...outer, ...inner.reverse()], 0.92, ZB, M.paintDark, 0.015);
   // laterais
   const sidePts = [...outer, c(0.42, -0.55), c(0.28, -0.1)];
   for (const dz of [-0.47, 0.47]) extrudeSide(sidePts, 0.05, ZB + dz, M.paintDark, 0.012);
   // orelhas de articulação
-  for (const dz of [-0.2, 0.2]) extrudeSide([c(-0.1, 0.15), c(0.35, 0.15), c(0.35, -0.2), c(-0.1, -0.15)], 0.06, ZB + dz, M.paintDark, 0.01);
+  for (const dz of [-0.2, 0.2]) extrudeSide([cf(-0.1, 0.15), cf(0.35, 0.15), cf(0.35, -0.2), cf(-0.1, -0.15)], 0.06, ZB + dz, M.paintDark, 0.01);
   // lâmina e dentes
   extrudeSide([c(0.5, -0.98), c(0.62, -1.0), c(0.6, -1.06), c(0.5, -1.06)], 0.96, ZB, M.worn, 0.01);
   for (let k = 0; k < 5; k++) {
@@ -297,7 +298,7 @@ const theta = monotone(KEYS.map((k) => k[0]), KEYS.map((k) => k[1]));
 
 // pontos das peças para os marcadores (coordenadas da máquina)
 const ANCHORS = {
-  dentes: V(C[0] + 0.72, C[1] - 1.02, ZB),
+  dentes: V(C[0] - 0.72, C[1] - 1.02, ZB),
   cilindro: V(2.2, 1.98, ZB - 0.4),
   motor: V(-0.78, 1.72, -1.47),
 };
