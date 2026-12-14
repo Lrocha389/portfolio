@@ -1,0 +1,146 @@
+<!-- o painel da locadora em HTML de verdade (dados de exemplo, segunda 14 dez 2026).
+     O HTML traz o estado final; motion/painel.js volta ao estado de antes e anima a reserva que chega pelo site
+     e a retroescavadeira que volta ao pátio. O gráfico também é montado lá. -->
+<div class="app" data-app>
+  <aside class="app__lado">
+    <div class="app__marca">
+      <svg class="marca" aria-hidden="true"><use href="#marca" /></svg>
+      <span>Valdemir Cândido</span>
+    </div>
+    <nav class="app__menu" aria-label="Menu do painel">
+      <a class="is-ativo" href="#topo" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-inicio" /></svg>Início</a>
+      <a href="#frota"><svg class="ico" aria-hidden="true"><use href="#i-frota" /></svg>Frota</a>
+      <a href="#reservar"><svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg>Reservas</a>
+      <a href="#vistoria"><svg class="ico" aria-hidden="true"><use href="#i-contrato" /></svg>Contratos</a>
+      <a href="#revisao"><svg class="ico" aria-hidden="true"><use href="#i-chave" /></svg>Manutenção</a>
+    </nav>
+    <div class="app__banco">
+      <span class="app__banco-ico"><svg class="ico" aria-hidden="true"><use href="#i-pino" /></svg><i class="pulso"></i></span>
+      <span class="app__banco-txt"><b>Frota rastreada</b><span>26 máquinas · há 2 min</span></span>
+    </div>
+  </aside>
+
+  <div class="app__main">
+    <header class="app__topo">
+      <button class="app__empresa" type="button">
+        <span class="app__empresa-ini" aria-hidden="true">PC</span>Pátio Central
+        <svg class="ico" aria-hidden="true"><use href="#i-abre" /></svg>
+      </button>
+      <span class="app__busca"><svg class="ico" aria-hidden="true"><use href="#i-busca" /></svg>Buscar máquina, cliente ou contrato<kbd>⌘K</kbd></span>
+      <span class="app__periodo">
+        <button type="button" aria-label="Mês anterior"><svg class="ico" aria-hidden="true"><use href="#i-esq" /></svg></button>
+        <span>Dezembro</span>
+        <button type="button" aria-label="Próximo mês"><svg class="ico" aria-hidden="true"><use href="#i-dir" /></svg></button>
+      </span>
+      <button class="app__sino" type="button" aria-label="Avisos"><svg class="ico" aria-hidden="true"><use href="#i-sino" /></svg><i data-sino></i></button>
+      <span class="app__avatar" aria-hidden="true">VC</span>
+    </header>
+
+    <div class="app__corpo">
+      <div class="app__titulo">
+        <h2>Visão da frota</h2>
+        <div class="seg" role="tablist" aria-label="Período do gráfico" data-seg>
+          <i class="seg__fundo" aria-hidden="true"></i>
+          <button type="button" role="tab" aria-selected="true" data-periodo="30">30 dias</button>
+          <button type="button" role="tab" aria-selected="false" data-periodo="90">Trimestre</button>
+          <button type="button" role="tab" aria-selected="false" data-periodo="12">12 meses</button>
+        </div>
+      </div>
+
+      <div class="app__metricas">
+        <div class="metrica metrica--saldo">
+          <span class="metrica__ico" aria-hidden="true"><svg class="ico"><use href="#i-diag" /></svg></span>
+          <span class="metrica__txt">
+            <span class="metrica__rot">Faturado em dezembro</span>
+            <b class="metrica__val num" data-valor="faturado">R$ 76.290</b>
+          </span>
+          <span class="metrica__nota num" data-nota="faturado"><em>+ R$ 4.650</em> hoje</span>
+        </div>
+        <div class="metrica metrica--receber">
+          <span class="metrica__ico" aria-hidden="true"><svg class="ico"><use href="#i-frota" /></svg></span>
+          <span class="metrica__txt">
+            <span class="metrica__rot">Na rua agora</span>
+            <b class="metrica__val num" data-valor="rua">17 de 26</b>
+          </span>
+          <span class="metrica__nota num" data-nota="rua">65% da frota</span>
+        </div>
+        <div class="metrica metrica--pagar">
+          <span class="metrica__ico" aria-hidden="true"><svg class="ico"><use href="#i-caminhao" /></svg></span>
+          <span class="metrica__txt">
+            <span class="metrica__rot">Voltam hoje</span>
+            <b class="metrica__val num" data-valor="voltam">1 máquina</b>
+          </span>
+          <span class="metrica__nota num" data-nota="voltam">até 18:00</span>
+        </div>
+      </div>
+
+      <div class="grafico" data-grafico>
+        <div class="grafico__topo">
+          <span class="grafico__nome">Locação e manutenção</span>
+          <span class="grafico__leg"><i class="e"></i>Locação <i class="s"></i>Manutenção <i class="p"></i>Reservado</span>
+        </div>
+        <div class="grafico__area" data-barras role="img" aria-label="Faturamento de locação e custo de manutenção por dia em dezembro"></div>
+        <div class="grafico__eixo num" data-eixo></div>
+        <div class="grafico__dica num" data-dica aria-hidden="true"></div>
+      </div>
+
+      <div class="app__listas">
+        <section class="lista">
+          <header><h3>Hoje no pátio</h3><a href="#vistoria" class="lista__mais">Ver agenda</a></header>
+          <ul>
+            <li class="conta" data-conta-hoje>
+              <span class="conta__ico"><svg class="ico" aria-hidden="true"><use href="#i-frota" /></svg></span>
+              <span class="conta__nome">Retroescavadeira 4x4<small>Obra Jardim Alvorada · 5 diárias</small></span>
+              <span class="conta__data">Volta 17:00</span>
+              <span class="conta__val num">R$ 5.750,00</span>
+              <span class="estado estado--pago" data-estado><i class="estado__check"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.2" pathLength="1" /></svg></i><span data-estado-txt>Devolvida</span></span>
+            </li>
+            <li class="conta">
+              <span class="conta__ico"><svg class="ico" aria-hidden="true"><use href="#i-frota" /></svg></span>
+              <span class="conta__nome">Rolo compactador 3 t<small>Pav. Vila Nova · 3 diárias</small></span>
+              <span class="conta__data">Sai 15:00</span>
+              <span class="conta__val num">R$ 2.550,00</span>
+              <span class="estado estado--agendado" data-estado-saida>Liberada</span>
+            </li>
+            <li class="conta">
+              <span class="conta__ico"><svg class="ico" aria-hidden="true"><use href="#i-frota" /></svg></span>
+              <span class="conta__nome">Plataforma tesoura 8 m<small>Galpão Rio Claro · 5 diárias</small></span>
+              <span class="conta__data">Volta 18:00</span>
+              <span class="conta__val num">R$ 2.100,00</span>
+              <span class="estado">A caminho</span>
+            </li>
+          </ul>
+        </section>
+        <section class="lista">
+          <header><h3>Reservas de hoje</h3><span class="lista__total num" data-recebido>R$ 4.650,00</span></header>
+          <ul data-recebidos>
+            <li class="conta conta--nova" data-pix-linha>
+              <span class="conta__ico conta__ico--verde"><svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg></span>
+              <span class="conta__nome">Construtora Leme<small>Miniescavadeira · 3 diárias · site</small></span>
+              <span class="conta__data num">09:42</span>
+              <span class="conta__val conta__val--mais num">+ R$ 2.070,00</span>
+            </li>
+            <li class="conta">
+              <span class="conta__ico"><svg class="ico" aria-hidden="true"><use href="#i-whats" /></svg></span>
+              <span class="conta__nome">Sítio Boa Vista<small>Trator 75 cv · 2 diárias</small></span>
+              <span class="conta__data num">08:10</span>
+              <span class="conta__val conta__val--mais num">+ R$ 1.780,00</span>
+            </li>
+            <li class="conta">
+              <span class="conta__ico"><svg class="ico" aria-hidden="true"><use href="#i-whats" /></svg></span>
+              <span class="conta__nome">Marmoraria Pedra Fina<small>Gerador 8 kVA · 5 diárias</small></span>
+              <span class="conta__data num">07:35</span>
+              <span class="conta__val conta__val--mais num">+ R$ 800,00</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" data-aviso role="status" aria-live="polite">
+    <span class="aviso__ico"><svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg></span>
+    <span class="aviso__txt"><b data-aviso-tit>Nova reserva pelo site</b><span data-aviso-sub>Construtora Leme · agora</span></span>
+    <span class="aviso__val num" data-aviso-val>+ R$ 2.070,00</span>
+  </div>
+</div>

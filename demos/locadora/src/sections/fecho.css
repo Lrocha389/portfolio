@@ -1,0 +1,78 @@
+/* 07 — fecho e rodapé de vidro sobre o vale ao pôr do sol */
+.fecho { padding: clamp(80px, 12vh, 140px) var(--margem) var(--margem); }
+.fecho__card { position: relative; isolation: isolate; min-height: 100vh; border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.fecho__foto { position: absolute; z-index: -1; inset: 0; }
+.fecho__foto img { width: 100%; height: 100%; object-fit: cover; }
+@supports (animation-timeline: view()) {
+  .fecho__card { animation: janela linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .fecho__foto img { animation: assenta linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+}
+
+.fecho__chamada { display: grid; justify-items: center; text-align: center; padding: clamp(72px, 12vh, 130px) var(--respiro) 60px; color: var(--tinta); }
+.fecho__chamada p { margin-top: 18px; font-size: var(--t-lead); color: rgba(17, 21, 17, 0.82); }
+.fecho__chamada b { font-weight: 600; color: var(--tinta); }
+
+.pilula-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(520px, 100%);
+  margin-top: 30px;
+  padding: 6px 6px 6px 22px;
+  border-radius: var(--r-pilula);
+  background: rgba(255, 252, 240, 0.72);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 18px 40px -24px rgba(60, 40, 0, 0.5);
+  transition: box-shadow 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+.pilula-form:focus-within { background: rgba(255, 253, 246, 0.9); box-shadow: inset 0 0 0 1.5px var(--verde-700), 0 0 0 4px rgba(44, 106, 44, 0.16); }
+.pilula-form input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; outline: none; font-size: 16px; }
+.pilula-form input::placeholder { color: rgba(17, 21, 17, 0.5); }
+.pilula-form__check { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--verde-700); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.pilula-form__check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s var(--ease); }
+.pilula-form.is-valido .pilula-form__check { opacity: 1; }
+.pilula-form.is-valido .pilula-form__check path { stroke-dashoffset: 0; }
+.pilula-form.is-erro { box-shadow: inset 0 0 0 1.5px var(--verm-600); animation: treme 0.42s var(--ease); }
+.pilula-form.is-enviado { background: var(--verde-100); }
+.pilula-form__msg { min-height: 24px; margin-top: 12px; font-size: 14px; }
+.pilula-form__msg.is-erro { color: var(--verm-600); }
+
+/* rodapé: painel de vidro fosco verde-oliva por cima da foto */
+.rodape {
+  position: relative;
+  margin: 0 var(--margem) 0;
+  padding: 34px clamp(24px, 3.4vw, 52px) 0;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, rgba(36, 54, 24, 0.24), rgba(36, 54, 24, 0.42));
+  backdrop-filter: blur(26px) saturate(1.2);
+  -webkit-backdrop-filter: blur(26px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #fff;
+  overflow: hidden;
+}
+.rodape__linha { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: rgba(255, 255, 255, 0.9); }
+.rodape__linha i { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.36); }
+.rodape__colunas { display: grid; grid-template-columns: auto auto auto 1fr; gap: 24px clamp(40px, 6vw, 96px); margin-top: 40px; }
+.rodape__colunas div { display: grid; align-content: start; justify-items: start; gap: 8px; font-size: 15px; }
+.rodape__colunas h3 { margin-bottom: 4px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.rodape__colunas span { color: rgba(255, 255, 255, 0.8); }
+.rodape__legal { align-self: end; justify-self: end; text-align: right; font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
+.rodape__legal span { display: inline-block; max-width: 260px; margin-top: 6px; color: rgba(255, 255, 255, 0.66); }
+.rodape__marca { margin-top: 24px; margin-bottom: -0.2em; font-size: var(--marca-tam, 160px); line-height: 0.86; letter-spacing: -0.045em; color: #f6f6f2; white-space: nowrap; }
+.rodape__marca span { display: inline-block; }
+
+@media (max-width: 760px) {
+  .fecho__card { min-height: auto; }
+  .fecho__chamada { padding: 64px 18px 48px; }
+  .fecho__chamada .titulo { font-size: clamp(30px, 8.8vw, 40px); }
+  .pilula-form { flex-wrap: wrap; padding: 6px; border-radius: 26px; }
+  .pilula-form input { padding: 0 14px; }
+  .pilula-form .botao { width: 100%; }
+  .pilula-form__check { position: absolute; right: 18px; top: 20px; }
+  .rodape { margin: 0 6px; padding: 26px 18px 0; }
+  .rodape__linha span:last-child, .rodape__linha i { display: none; }
+  .rodape__colunas { grid-template-columns: 1fr 1fr; gap: 26px 20px; margin-top: 28px; }
+  .rodape__legal { grid-column: 1 / -1; justify-self: start; text-align: left; }
+}

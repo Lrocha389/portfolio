@@ -1,0 +1,37 @@
+<!-- nav fixa: transparente sobre o céu, vidro claro depois de 80 px; some ao descer e volta ao subir -->
+<header class="nav" data-nav>
+  <a class="nav__marca" href="#topo" aria-label="Valdemir Cândido Locações, início">
+    <svg class="marca" aria-hidden="true"><use href="#marca" /></svg>
+    <span class="serifa">Valdemir Cândido</span>
+  </a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#frota">Frota</a>
+    <a href="#como">Como funciona</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="nav__acoes">
+    <a class="botao botao--claro botao--pequeno nav__entrar" href="#topo"><span>Painel</span></a>
+    <a class="botao botao--escuro botao--pequeno" href="#contato"><span>Orçamento</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-seta" /></svg><svg viewBox="0 0 16 16"><use href="#i-seta" /></svg></span></a>
+    <button class="nav__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="folha" data-menu-abre>
+      <svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg>
+    </button>
+  </div>
+</header>
+
+<div class="folha" id="folha" data-folha hidden>
+  <div class="folha__topo">
+    <span class="nav__marca"><svg class="marca" aria-hidden="true"><use href="#marca" /></svg></span>
+    <button class="nav__menu" type="button" aria-label="Fechar menu" data-menu-fecha><svg class="ico" aria-hidden="true"><use href="#i-fecha" /></svg></button>
+  </div>
+  <nav class="folha__links serifa" aria-label="Seções">
+    <a href="#frota">Frota</a>
+    <a href="#como">Como funciona</a>
+    <a href="#reservar">Reservar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="folha__pe">
+    <a class="botao botao--claro" href="#topo"><span>Painel</span></a>
+    <a class="botao botao--escuro" href="#contato"><span>Pedir orçamento</span></a>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<!-- 03 — o sistema em três cards: reservar, vistoriar e revisar. A mesma frota do painel do topo. -->
+<section class="produto" aria-label="Como o sistema funciona">
+  <!-- Reservar: a reserva da Construtora Leme que caiu no painel -->
+  <article class="cartao cartao--escuro" id="reservar-card" data-cartao>
+    <img class="cartao__foto" src="/img/reservar.webp" alt="Escavadeira amarela parada num canteiro" loading="lazy" decoding="async" />
+    <div class="vidro vidro--escuro widget" data-widget="reserva">
+      <div class="widget__topo">
+        <span class="widget__doc"><svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg>Reserva #0318</span>
+        <span class="selo selo--claro"><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg>Confirmada às 09:42</span>
+      </div>
+      <p class="widget__rot">Construtora Leme · Miniescavadeira 1,8 t</p>
+      <b class="widget__valor num" data-reserva-valor>R$ 2.070,00</b>
+      <div class="abas" role="tablist" aria-label="Forma de cobrança" data-abas>
+        <i class="abas__fundo" aria-hidden="true"></i>
+        <button type="button" role="tab" aria-selected="true" data-aba="diaria"><svg class="ico" aria-hidden="true"><use href="#i-relogio" /></svg>Diária</button>
+        <button type="button" role="tab" aria-selected="false" data-aba="semanal"><svg class="ico" aria-hidden="true"><use href="#i-calendario" /></svg>Semanal</button>
+      </div>
+      <div class="widget__linha" data-aba-detalhe>
+        <span class="widget__detalhe" data-detalhe="diaria">3 diárias × R$ 690 · 15 a 17 dez</span>
+        <span class="widget__detalhe" data-detalhe="semanal" hidden>7 dias pelo preço de 5 · R$ 3.450,00</span>
+        <button class="pilula-btn" type="button" data-enviar><span data-enviar-txt>Enviar</span></button>
+      </div>
+      <div class="widget__pe" data-contrato>
+        <span class="widget__pe-ico" aria-hidden="true"><svg class="ico"><use href="#i-check" /></svg></span>
+        <span data-contrato-txt>Contrato nº 1.284 anexado</span>
+      </div>
+    </div>
+    <div class="cartao__texto">
+      <h3 class="titulo-card serifa entra-linhas"><span class="linha"><span>Orçamento e reserva</span></span><span class="linha" style="--i: 1"><span>na mesma tela.</span></span></h3>
+      <p>O cliente escolhe a máquina e as datas, vê o valor na hora, e o contrato sai junto com a reserva.</p>
+    </div>
+  </article>
+
+  <!-- Vistoria: a saída do rolo compactador que está no painel -->
+  <article class="cartao cartao--escuro" id="vistoria" data-cartao style="--atraso: 0.12s">
+    <img class="cartao__foto" src="/img/vistoria.webp" alt="Retroescavadeira amarela entre as árvores" loading="lazy" decoding="async" />
+    <div class="vidro vidro--claro widget" data-widget="vistoria">
+      <div class="widget__topo widget__topo--linha">
+        <span>Vistoria de saída</span>
+        <b>Rolo compactador 3 t</b>
+      </div>
+      <ul class="checklist">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-relogio" /></svg><span>Horímetro<small>Conferido na saída</small></span><b class="num">2.318 h</b><i class="estado estado--pago">OK</i></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-combustivel" /></svg><span>Combustível<small>Tanque cheio</small></span><b class="num">100%</b><i class="estado estado--pago">OK</i></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-camera" /></svg><span>Fotos<small>Quatro lados e painel</small></span><b class="num">8 de 8</b><i class="estado estado--pago">OK</i></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-assina" /></svg><span>Saída<small>Pav. Vila Nova · 15:00</small></span><b></b>
+          <button class="estado estado--botao" type="button" data-liberar><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span data-liberar-txt>Liberar</span></button>
+        </li>
+      </ul>
+      <label class="interruptor">
+        <span><svg class="ico" aria-hidden="true"><use href="#i-whats" /></svg>Mandar cópia ao cliente</span>
+        <input type="checkbox" checked data-interruptor />
+        <i aria-hidden="true"></i>
+      </label>
+    </div>
+    <div class="cartao__texto">
+      <h3 class="titulo-card serifa entra-linhas"><span class="linha"><span>Vistoria com foto,</span></span><span class="linha" style="--i: 1"><span>sem prancheta.</span></span></h3>
+      <p>Horímetro, combustível e fotos na saída e na volta. Avaria vira registro, não discussão.</p>
+    </div>
+  </article>
+
+  <!-- Revisão: a retroescavadeira que voltou no painel -->
+  <article class="cartao cartao--escuro" id="revisao" data-cartao style="--atraso: 0.24s">
+    <img class="cartao__foto" src="/img/revisao.webp" alt="Trator vermelho visto de trás no campo" loading="lazy" decoding="async" />
+    <div class="vidro vidro--escuro widget" data-widget="revisao">
+      <span class="widget__rot">Retroescavadeira 4x4 · voltou hoje</span>
+      <b class="widget__valor num" data-horas>496 h</b>
+      <span class="widget__sub"><svg class="ico" aria-hidden="true"><use href="#i-chave" /></svg><span data-revisao-txt>Revisão de 500 h marcada para 15 dez</span></span>
+      <div class="medidor" aria-hidden="true">
+        <svg viewBox="0 0 300 96" preserveAspectRatio="none">
+          <path class="medidor__base" d="M0 84 C 40 82, 60 70, 100 66 S 160 52, 196 40 S 250 26, 300 14" />
+          <path class="medidor__linha" data-curva pathLength="1" d="M0 84 C 40 82, 60 70, 100 66 S 160 52, 196 40" />
+          <line class="medidor__limite" x1="0" y1="14" x2="300" y2="14" />
+          <circle class="medidor__ponto" cx="196" cy="40" r="6" data-ponto />
+        </svg>
+        <div class="medidor__eixo"><span>1 dez</span><span>hoje</span><span>500 h</span></div>
+      </div>
+    </div>
+    <div class="cartao__texto">
+      <h3 class="titulo-card serifa entra-linhas"><span class="linha"><span>A revisão avisa</span></span><span class="linha" style="--i: 1"><span>antes de parar.</span></span></h3>
+      <p>Cada máquina conta as horas de uso. A revisão entra na agenda antes de a máquina quebrar na obra.</p>
+    </div>
+  </article>
+</section>

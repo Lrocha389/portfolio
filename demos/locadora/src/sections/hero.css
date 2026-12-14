@@ -1,0 +1,113 @@
+/* 01 — Hero: bloco de ponta a ponta, sem margem nem canto, mais alto que a tela (--card-h vem do hero.js) */
+.hero { position: relative; }
+.hero__card {
+  position: relative;
+  height: var(--card-h, 150vh);
+  overflow: hidden;
+  background: var(--ceu-cor, #a4cbe7);
+  text-align: center;
+}
+
+/* paisagem: céu (com a extensão acima) e colinas recortadas, posicionadas pelo hero.js */
+.hero__ceu, .hero__colinas { position: absolute; left: var(--land-left, 0); width: var(--land-w, 100%); will-change: transform; pointer-events: none; }
+.hero__ceu { z-index: 0; top: calc(var(--land-top, 0px) - var(--land-h, 100vh) * var(--ceu-ext, 0.25)); height: calc(var(--land-h, 100vh) * (1 + var(--ceu-ext, 0.25))); }
+.hero__colinas { z-index: 3; top: calc(var(--land-top, 0px) + var(--land-h, 100vh) * var(--col-top, 0.59)); height: calc(var(--land-h, 100vh) * var(--col-h, 0.41)); }
+.hero__ceu, .hero__colinas, .hero__ceu img, .hero__colinas img { max-width: none; }
+.hero__ceu img, .hero__colinas img { width: 100%; height: 100%; object-fit: fill; }
+
+/* texto */
+.hero__texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  padding: calc(var(--nav-h) + clamp(16px, 4vh, 56px)) var(--respiro) 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px 0 4px;
+  border-radius: var(--r-pilula);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--tinta);
+  transition: background-color 0.4s var(--ease);
+}
+.chip__novo { height: 24px; padding: 0 9px; display: grid; place-items: center; border-radius: var(--r-pilula); background: var(--tinta); color: #fff; font-family: var(--sans); font-size: 11.5px; font-weight: 500; }
+.chip__seta { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--ease); }
+@media (hover: hover) {
+  :where(html:not(.is-scrolling)) .chip:hover { background: #fff; }
+  :where(html:not(.is-scrolling)) .chip:hover .chip__seta { transform: translateX(3px); }
+}
+.hero__titulo { margin-top: 22px; font-size: var(--t-hero); line-height: 0.98; letter-spacing: -0.038em; }
+.hero__sub { margin-top: 20px; font-size: clamp(16px, 1.25vw, 18px); color: var(--tinta-2); line-height: 1.45; }
+.hero__botoes { display: flex; gap: 10px; margin-top: 30px; }
+
+/* o painel */
+.hero__app {
+  position: relative;
+  z-index: 2;
+  width: min(1080px, 64vw);
+  margin: clamp(28px, 4.5vh, 56px) auto 0;
+  container: app / inline-size;
+}
+
+/* prova social sobre a grama */
+.hero__prova {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: max(calc(var(--crista, 600px) + 30px), calc(100svh - 92px));
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 1px 18px rgba(20, 40, 20, 0.55);
+  transition: opacity 0.6s var(--ease);
+  pointer-events: none;
+}
+.hero__prova p { font-size: 13.5px; opacity: 0.9; }
+.hero__prova ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; font-size: 27px; letter-spacing: -0.02em; }
+.hero__prova.is-longe { opacity: 0; }
+
+/* entrada: as colinas assentam, o painel sobe de trás delas, o título sobe por linha */
+.hero .hero__colinas img { transform: translateY(46px); transition: transform 1.6s var(--ease); }
+.hero .hero__app > .app { opacity: 0; transform: translateY(90px); transition: opacity 0.9s var(--ease) 0.25s, transform 1.5s var(--ease) 0.25s; }
+.hero .chip, .hero .hero__sub, .hero .hero__botoes, .hero .hero__prova { opacity: 0; transform: translateY(16px); transition: opacity 0.9s var(--ease), transform 1.1s var(--ease); }
+.hero .hero__sub { transition-delay: 0.25s; }
+.hero .hero__botoes { transition-delay: 0.35s; }
+.hero .hero__prova { transition-delay: 0.6s; }
+.hero.is-pronto .hero__colinas img, .hero.is-pronto .hero__app > .app { transform: none; opacity: 1; }
+.hero.is-pronto .chip, .hero.is-pronto .hero__sub, .hero.is-pronto .hero__botoes { opacity: 1; transform: none; }
+.hero.is-pronto .hero__prova:not(.is-longe) { opacity: 1; transform: none; }
+.hero.is-pronto .hero__titulo { }
+
+.so-largo { display: inline; }
+
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .hero__app { width: calc(100% - 24px); }
+}
+@media (max-width: 760px) {
+  .hero__texto { padding-top: calc(var(--nav-h) + 28px); }
+  .hero__titulo { font-size: clamp(36px, 11vw, 46px); margin-top: 18px; }
+  .hero__sub { font-size: 15.5px; margin-top: 14px; }
+  .so-largo { display: none; }
+  .hero__botoes { margin-top: 22px; }
+  .hero__botoes .botao { height: 44px; padding: 0 16px; font-size: 14px; }
+  .hero__app { margin-top: 32px; }
+  .chip { font-size: 11px; gap: 8px; }
+  .hero__prova { top: max(calc(var(--crista, 600px) + 24px), calc(100svh - 70px)); gap: 2px; }
+  .hero__prova p { font-size: 12.5px; }
+  .hero__prova ul { font-size: 19px; gap: 0 14px; padding: 0 16px; }
+  .hero__prova li:nth-child(n + 3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero__colinas img, .hero .hero__app > .app, .hero .chip, .hero .hero__sub, .hero .hero__botoes, .hero .hero__prova { transform: none !important; transition: opacity 0.4s linear !important; }
+}
