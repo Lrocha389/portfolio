@@ -17,7 +17,7 @@ export function frota() {
     li.dataset.linha = m.linha;
     li.innerHTML = `
       <div class="maq__foto">
-        <img src="/img/${m.foto}.webp" alt="" loading="lazy" decoding="async" width="760" height="1013" />
+        <img src="img/${m.foto}.webp" alt="" loading="lazy" decoding="async" width="760" height="1013" />
         <span class="maq__linha-tag"></span>
         <p class="maq__uso"></p>
       </div>

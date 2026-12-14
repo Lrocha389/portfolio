@@ -7,7 +7,7 @@ export function sombra() {
   const el = document.createElement('div');
   el.className = 'sombra';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<img src="/img/sombra-folhas.webp" alt="" decoding="async" />';
+  el.innerHTML = '<img src="img/sombra-folhas.webp" alt="" decoding="async" />';
   document.body.prepend(el);
   let on = false;
   rolagem(() => {
