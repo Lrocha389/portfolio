@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<title>Ponta: monte sua unha e agende (demonstração)</title>
+<meta name="description" content="Agenda para nail designer: a cliente monta formato, cor e arte na tela, vê o preço e o tempo na hora e marca o horário.">
+<meta name="theme-color" content="#1c1d52">
+<link rel="icon" href="../../favicon.svg">
+<link rel="preload" href="../fontes/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="ponta.css">
+<script type="module" src="ponta.js"></script>
+</head>
+<body>
+<header class="topo">
+  <p class="marca">ponta</p>
+  <nav aria-label="Telas da demonstração">
+    <button type="button" data-vai="cliente">Montar unha</button>
+    <button type="button" data-vai="painel">Painel do estúdio</button>
+  </nav>
+</header>
+
+<main>
+  <div data-tela="cliente">
+    <div class="atelie">
+      <section class="palco" aria-label="Sua unha">
+        <h1>Monte sua unha antes de sentar na cadeira.</h1>
+        <div id="mao" class="mao"></div>
+        <div class="palco__pe">
+          <p id="dica" class="dica"></p>
+          <div id="pele" class="peles" role="group" aria-label="Tom de pele"></div>
+        </div>
+      </section>
+      <section class="mesa" aria-label="Opções">
+        <div id="opcoes"></div>
+      </section>
+    </div>
+    <div class="conta" id="conta" aria-live="polite"></div>
+    <section class="marcar" id="marcar" aria-labelledby="t-marcar"><h2 id="t-marcar">Quando você vem?</h2><div id="quando"></div></section>
+  </div>
+
+  <div data-tela="painel" class="painel" hidden>
+    <h1 id="p-dia"></h1>
+    <div id="p-dias" class="dias" role="group" aria-label="Dia da agenda"></div>
+    <div class="painel__corpo">
+      <ol id="lista" class="lista"></ol>
+      <aside id="lado"></aside>
+    </div>
+  </div>
+</main>
+
+<footer class="pe"><p>Demonstração. O estúdio, as pessoas e os valores são fictícios.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
+<div id="aviso" role="status"></div>
+</body>
+</html>

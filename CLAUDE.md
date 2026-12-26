@@ -37,6 +37,8 @@ Receitas de imagem (prompts) e prints de referência da demo estão em `referenc
 
 Demos que precisam de servidor ficam em `demos/<nome>/` (fora do build do Vite, cada uma com o próprio `package.json` e deploy no Railway). Hoje: `demos/lupa/` (Painel que responde).
 
+Demos sem servidor ficam em `public/demos/<nome>/` (HTML, CSS e JS puros, publicadas junto com o site): `mecha` (salão), `ponta` (nail designer) e `viela` (streetwear). `base.js`, `base.css` e `fontes/` são comuns às três. Os dados ficam no navegador de quem visita e recomeçam a cada dia.
+
 ## Como checar
 1. `npm run dev` (porta 5300). Olhar a 1456 × 840 e a 390 × 844.
 2. Com `?pronto`: página já montada. Sem: abertura com a logo e os cursores, hero em ~7 s.
