@@ -79,7 +79,7 @@ function abre(id) {
 /** Tamanho com a largura mais próxima da peça que a pessoa já usa. */
 function ideal(p) {
   const v = Number(String(ver.minha).replace(',', '.')), k = p.tipo === 'calca' ? 'cintura' : 'largura';
-  if (!v || p.unico) return null;
+  if (!v || v < 10 || p.unico) return null; // com um dígito, a pessoa ainda está digitando
   if (v < 30 || v > 90) return { erro: 'Confira a medida: é a peça esticada na mesa, de um lado ao outro, em centímetros.' };
   const t = TAM.reduce((a, b) => (Math.abs(p.medidas[b][k] - v) < Math.abs(p.medidas[a][k] - v) ? b : a));
   return { t, dif: +(p.medidas[t][k] - v).toFixed(1) };
