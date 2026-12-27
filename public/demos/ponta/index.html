@@ -1,57 +1,451 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-<title>Ponta: monte sua unha e agende (demonstração)</title>
-<meta name="description" content="Agenda para nail designer: a cliente monta formato, cor e arte na tela, vê o preço e o tempo na hora e marca o horário.">
-<meta name="theme-color" content="#1c1d52">
-<link rel="icon" href="../../favicon.svg">
-<link rel="preload" href="../fontes/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../base.css">
-<link rel="stylesheet" href="ponta.css">
-<script type="module" src="ponta.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ponta · Monte sua unha (demonstração)</title>
+  <meta name="description" content="Monte sua unha dedo por dedo, veja o preço e o tempo na hora e marque o horário. Demonstração.">
+  <meta name="theme-color" content="#1c1d52">
+  <link rel="icon" href="./gota.svg" type="image/svg+xml">
+  <!-- Primeira pintura: a página nasce na cor certa.
+       A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. O que entra com animação só se
+       esconde com o JS no ar (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__pontaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>html{color:#f6f1ff;background:#1c1d52}body{margin:0}.js .hero [data-titulo]:not(.is-pronto),.js .hero [data-entra]:not(.is-dentro),.js .carta{opacity:0}</style>
+  <link rel="preload" as="image" href="./img/carta-gel-cereja-480.webp" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-BKSnkYVn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dfd7kRGG.css">
 </head>
 <body>
-<header class="topo">
-  <p class="marca">ponta</p>
-  <nav aria-label="Telas da demonstração">
-    <button type="button" data-vai="cliente">Montar unha</button>
-    <button type="button" data-vai="painel">Painel do estúdio</button>
-  </nav>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- Ícones de traço da Drip (desenhados para a marca) e a gota do logo. Uso: <svg><use href="#i-frasco"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-gota" viewBox="0 0 24 32"><path d="M12 1.5c4.6 7 9.5 12.6 9.5 18.8a9.5 9.5 0 0 1-19 0C2.5 14.1 7.4 8.5 12 1.5z" fill="currentColor"/><path d="M7.4 21.4a4.6 4.6 0 0 0 3.4 4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="i-frasco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 2.8h4.8v5.4H9.6z"/><path d="M6.4 11.2a3 3 0 0 1 3-3h5.2a3 3 0 0 1 3 3v6.9a3 3 0 0 1-3 3H9.4a3 3 0 0 1-3-3z"/><path d="M9.2 14.2c1.6-.9 4-.9 5.6 0"/></g></symbol>
+    <symbol id="i-lixa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 3.6l3.6 3.6L7.2 20.4l-3.6-3.6z"/><path d="M14.2 8.2l1.6 1.6M11.6 10.8l1.6 1.6M9 13.4l1.6 1.6"/></g></symbol>
+    <symbol id="i-pincel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 3.4l-8.2 9.1"/><path d="M12.4 12.5c-1.9-.6-4.1.2-4.9 2.3-.6 1.6-1 3.4-3.5 4.7 3.6 1.3 7.4.3 8.9-2.2.9-1.5.7-3.6-.5-4.8z"/></g></symbol>
+    <symbol id="i-flor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.3"/><path d="M12 9.7C10.4 7.4 10.6 4 12 3c1.4 1 1.6 4.4 0 6.7zM14.3 12c2.3-1.6 5.7-1.4 6.7 0-1 1.4-4.4 1.6-6.7 0zM12 14.3c1.6 2.3 1.4 5.7 0 6.7-1.4-1-1.6-4.4 0-6.7zM9.7 12C7.4 13.6 4 13.4 3 12c1-1.4 4.4-1.6 6.7 0z"/></g></symbol>
+    <symbol id="i-cereja" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.6" cy="17" r="3.6"/><circle cx="16.6" cy="16.2" r="3.6"/><path d="M8.6 13.6c.6-4.2 3.2-7.5 7.6-9.4M16 12.6c-.6-3.4-.4-6.1.2-8.4"/><path d="M16.2 4.2c1.6-.8 3.4-.6 4.6.4-1.4 1.1-3.2 1.2-4.6-.4z"/></g></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.6c.7 4.7 2.2 7.5 6.9 9.4-4.7 1.9-6.2 4.7-6.9 9.4-.7-4.7-2.2-7.5-6.9-9.4 4.7-1.9 6.2-4.7 6.9-9.4z"/><path d="M19.2 3.4v3.2M17.6 5h3.2" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.2s-7.8-4.6-7.8-10.1A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.8 2.3c0 5.5-7.8 10.1-7.8 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-led" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 19.4h16.8"/><path d="M5.8 19.4v-6.2a6.2 6.2 0 0 1 12.4 0v6.2"/><path d="M12 3v1.6M5.4 5.6l1.1 1.1M18.6 5.6l-1.1 1.1"/></g></symbol>
+    <symbol id="i-xicara" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 9.6h11.2v5.2a5 5 0 0 1-5 5h-1.2a5 5 0 0 1-5-5z"/><path d="M15.6 11h1.6a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8.2 3.4c-.8 1 .8 1.6 0 2.8M11.6 3.4c-.8 1 .8 1.6 0 2.8"/></g></symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3"/><path d="M3.6 9.8h16.8M8.2 3v3.6M15.8 3v3.6"/><path d="M9 15l2 2 4-4"/></g></symbol>
+    <symbol id="i-sorriso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 13.8c1.9 2.3 5.3 2.3 7.2 0"/><path d="M9.2 9.6v.4M14.8 9.6v.4" stroke-width="2.2"/></g></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13.4M13.4 6.6L18.8 12l-5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 19.8l1.2-3.9A8.4 8.4 0 1 1 8.4 19z"/><path d="M9.1 8.6c.3-.5.9-.5 1.1 0l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.5.2.5.8 0 1.1-.9.7-2.2.9-3.4.2a8 8 0 0 1-3.4-3.4c-.6-1.2-.5-2.5.3-3.3z" stroke-width="1.3"/></g></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14.2 3.6v10.9a3.7 3.7 0 1 1-3.7-3.7M14.2 3.6c.4 2.6 2.2 4.4 4.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.6-6-6.6-11a6.6 6.6 0 0 1 13.2 0c0 5-6.6 11-6.6 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-anterior" viewBox="0 0 24 24"><path d="M14.6 6.4L9 12l5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-proximo" viewBox="0 0 24 24"><path d="M9.4 6.4L15 12l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8.6h16M4 15.4h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+
+  <header class="topo" data-topo>
+  <div class="topo__linha">
+    <a class="marca" href="#topo" aria-label="Ponta, voltar ao início">
+      <span class="marca__nome" aria-hidden="true">ponta<svg class="marca__gota"><use href="#i-gota"/></svg></span>
+      <span class="marca__sub" aria-hidden="true">nail<br>design</span>
+    </a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#cartela">Cartela</a>
+      <a href="#galeria">Artes</a>
+      <a href="#cuidado">Como funciona</a>
+      <a href="montar/index.html#painel">Painel</a>
+    </nav>
+    <a class="botao botao--escuro botao--topo" href="montar/index.html"><span>Montar a minha</span></a>
+    <button class="topo__menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
 </header>
 
-<main>
-  <div data-tela="cliente">
-    <div class="atelie">
-      <section class="palco" aria-label="Sua unha">
-        <h1>Monte sua unha antes de sentar na cadeira.</h1>
-        <div id="mao" class="mao"></div>
-        <div class="palco__pe">
-          <p id="dica" class="dica"></p>
-          <div id="pele" class="peles" role="group" aria-label="Tom de pele"></div>
+<div class="gaveta" id="gaveta" hidden>
+  <nav class="gaveta__nav" aria-label="Menu">
+    <a href="#servicos">Serviços</a>
+    <a href="#cartela">Cartela</a>
+    <a href="#galeria">Artes</a>
+    <a href="#cuidado">Como funciona</a>
+    <a href="montar/index.html#painel">Painel</a>
+  </nav>
+  <a class="botao botao--escuro botao--largo" href="montar/index.html"><span>Montar a minha</span></a>
+  <p class="gaveta__pe">Ter a sáb, 9h às 19h</p>
+</div>
+
+
+  <main id="principal">
+    <!-- O baralho: os oito cartões que atravessam a página (hero → sobre → serviços). Ficam numa camada própria, em
+     coordenadas da página, e cada seção marca com data-vaga onde eles devem pousar (motion/baralho.js). -->
+<div class="baralho" aria-hidden="true">
+  <figure class="carta" style="--cor: var(--c-chiclete)" data-nome="Cereja"><img src="./img/carta-gel-cereja-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-lilas)" data-nome="Leite"><img src="./img/carta-francesinha-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-tangerina)" data-nome="Chiclete"><img src="./img/carta-alongamento-chiclete-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-oliva)" data-nome="Nude Rosado"><img src="./img/carta-blindagem-nude-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-limao)" data-nome="Coração"><img src="./img/carta-nail-art-lilas-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-lilas)" data-nome="Flores"><img src="./img/carta-flores-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-vinho)" data-nome="Baby boomer"><img src="./img/carta-baby-boomer-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+  <figure class="carta" style="--cor: var(--c-garrafa)" data-nome="Cromado"><img src="./img/carta-cromado-480.webp" width="480" height="558" alt="" decoding="async"></figure>
+</div>
+
+
+    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+  <h1 class="hero__titulo" id="hero-titulo" data-titulo>Monte sua unha, <br>marque a hora.</h1>
+  <div class="hero__leque" data-vaga="leque">
+    <span class="balao balao--cereja hero__balao hero__balao--a" data-balao>Cereja</span>
+    <span class="balao balao--oliva hero__balao hero__balao--b" data-balao>Olho de gato</span>
+  </div>
+  <p class="hero__texto" data-entra>Escolha formato, cor e arte de cada dedo. O preço e o tempo aparecem enquanto você desenha.</p>
+  <div class="hero__botoes" data-entra>
+    <a class="botao botao--escuro" href="montar/index.html"><span>Montar a minha</span></a>
+    <a class="botao botao--claro" href="#servicos"><span>Ver preços</span></a>
+  </div>
+</section>
+
+
+    <section class="sobre" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="sobre__texto">
+    <p class="rotulo" data-entra>Nail design</p>
+    <h2 class="titulo sobre__titulo" id="sobre-titulo" data-titulo>Cada dedo <br><span class="cor">do seu jeito.</span></h2>
+    <p class="sobre__corpo" data-entra>Uma francesinha no indicador, chamas no anelar, o resto liso. Você desenha a mão na tela e a nail designer recebe o desenho junto com o horário, sem troca de foto nem áudio.</p>
+    <div class="sobre__botoes" data-entra>
+      <a class="botao botao--escuro" href="montar/index.html"><span>Montar a minha</span></a>
+      <a class="botao botao--claro" href="#cuidado"><span>Como funciona</span></a>
+    </div>
+  </div>
+  <div class="sobre__escada" data-vaga="escada">
+    <span class="balao balao--lilas sobre__balao sobre__balao--a" data-balao>Francesinha</span>
+    <span class="balao balao--vinho sobre__balao sobre__balao--b" data-balao>Baby boomer</span>
+  </div>
+</section>
+
+
+    <section class="colecao" id="colecao" aria-labelledby="colecao-titulo">
+  <div class="colecao__cabeca">
+    <div>
+      <h2 class="titulo" id="colecao-titulo" data-titulo>Gema, tangerina <br>e cereja.</h2>
+    </div>
+    <span class="balao balao--limao colecao__balao" data-balao>Da cartela</span>
+  </div>
+  <div class="colecao__palco" data-entra data-colecao>
+    <div class="colecao__fotos">
+      <figure class="colecao__foto is-ativa" data-foto="0">
+        <picture><source media="(max-width: 760px)" srcset="./img/colecao-limao-cel.webp" width="720" height="880"><img src="./img/colecao-limao-1600.webp" srcset="./img/colecao-limao-900.webp 900w, ./img/colecao-limao-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="700" alt="Mulher com a mão aberta sobre o rosto mostrando unhas amarelo-limão com florzinhas brancas, fundo lilás" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="colecao__pastilha" style="--cor: #ffd34f"></span>Gema</figcaption>
+      </figure>
+      <figure class="colecao__foto" data-foto="1">
+        <picture><source media="(max-width: 760px)" srcset="./img/colecao-tangerina-cel.webp" width="720" height="880"><img src="./img/colecao-tangerina-1600.webp" srcset="./img/colecao-tangerina-900.webp 900w, ./img/colecao-tangerina-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="700" alt="Mulher com as mãos perto do queixo, unhas tangerina com ponta cromada, fundo laranja" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="colecao__pastilha" style="--cor: #ff8a3c"></span>Tangerina</figcaption>
+      </figure>
+      <figure class="colecao__foto" data-foto="2">
+        <picture><source media="(max-width: 760px)" srcset="./img/colecao-cereja-cel.webp" width="720" height="880"><img src="./img/colecao-cereja-1600.webp" srcset="./img/colecao-cereja-900.webp 900w, ./img/colecao-cereja-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="700" alt="Mulher rindo com a mão no rosto, unhas vermelho-cereja, fundo rosa" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="colecao__pastilha" style="--cor: #c4162f"></span>Cereja</figcaption>
+      </figure>
+    </div>
+    <svg class="colecao__gota" aria-hidden="true"><use href="#i-gota"/></svg>
+    <a class="botao botao--branco colecao__ver" href="#cartela"><span>Ver as cores</span></a>
+    <div class="colecao__setas">
+      <button class="seta" type="button" data-anterior aria-label="Foto anterior"><svg><use href="#i-anterior"/></svg></button>
+      <button class="seta" type="button" data-proximo aria-label="Próxima foto"><svg><use href="#i-proximo"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+    <section class="manifesto" id="servicos" aria-labelledby="manifesto-texto">
+  <p class="rotulo manifesto__rotulo" data-entra>Preço</p>
+  <div class="manifesto__pilha" data-vaga="pilha">
+    <span class="balao balao--tinta manifesto__balao manifesto__balao--a" data-balao>Francesinha</span>
+    <span class="balao balao--lilas manifesto__balao manifesto__balao--b" data-balao>Flores</span>
+  </div>
+  <p class="manifesto__texto" id="manifesto-texto" data-titulo data-acende>Escolha o formato, <span class="miudo" style="--cor: var(--c-chiclete)"><svg><use href="#i-coracao"/></svg></span> pinte cada dedo <span class="miudo miudo--foto"><img src="./img/miudo-cereja-96.webp" width="96" height="96" alt="" loading="lazy"></span> da cor que quiser e veja a conta <span class="cor">mudar na hora,</span> <span class="miudo" style="--cor: var(--c-limao)"><svg><use href="#i-pincel"/></svg></span> arte por arte.</p>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+  <div class="cardapio__texto">
+    <h2 class="titulo" id="cardapio-titulo" data-titulo>A conta <br><span class="cor">sem susto.</span></h2>
+    <p class="cardapio__corpo" data-entra>O tamanho define a base. Acabamento e arte somam por unha, só nos dedos em que você usar.</p>
+    <ul class="cardapio__icones" aria-hidden="true" data-entra>
+      <li style="--x: 6%; --y: 18%; --r: -8deg"><svg><use href="#i-frasco"/></svg></li>
+      <li style="--x: 28%; --y: 2%; --r: 6deg"><svg><use href="#i-pincel"/></svg></li>
+      <li style="--x: 50%; --y: 26%; --r: -4deg"><svg><use href="#i-gota"/></svg></li>
+      <li style="--x: 72%; --y: 6%; --r: 10deg"><svg><use href="#i-lixa"/></svg></li>
+      <li style="--x: 16%; --y: 62%; --r: 4deg"><svg><use href="#i-flor"/></svg></li>
+      <li style="--x: 40%; --y: 70%; --r: -10deg"><svg><use href="#i-cereja"/></svg></li>
+      <li style="--x: 64%; --y: 58%; --r: 8deg"><svg><use href="#i-brilho"/></svg></li>
+      <li style="--x: 86%; --y: 44%; --r: -6deg"><svg><use href="#i-coracao"/></svg></li>
+    </ul>
+    <div class="cardapio__botoes" data-entra>
+      <button class="botao botao--escuro" type="button" data-ir-precos><span>Ver tabela completa</span></button>
+      <a class="botao botao--claro" href="montar/index.html"><span>Montar a minha</span></a>
+    </div>
+  </div>
+
+  <div class="pasta" data-pasta data-entra>
+    <div class="pasta__abas" role="tablist" aria-label="Cardápio">
+      <button class="pasta__aba" role="tab" id="aba-servicos" aria-controls="painel-servicos" aria-selected="true" type="button">Escolhas <span class="pasta__conta">8</span></button>
+      <button class="pasta__aba" role="tab" id="aba-precos" aria-controls="painel-precos" aria-selected="false" tabindex="-1" type="button">Preços <span class="pasta__conta">17</span></button>
+    </div>
+    <div class="pasta__corpo">
+      <div class="pasta__painel" role="tabpanel" id="painel-servicos" aria-labelledby="aba-servicos">
+        <ol class="grade" data-vaga="grade">
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-chiclete)"></div><p class="servico__nome">Curta</p><p class="servico__preco">R$ 90 · 1h15</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-lilas)"></div><p class="servico__nome">Francesinha</p><p class="servico__preco">+ R$ 3 por unha</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-tangerina)"></div><p class="servico__nome">Longa</p><p class="servico__preco">R$ 170 · 2h15</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-oliva)"></div><p class="servico__nome">Brilho ou fosco</p><p class="servico__preco">sem custo</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-limao)"></div><p class="servico__nome">Coração</p><p class="servico__preco">+ R$ 4 por unha</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-lilas)"></div><p class="servico__nome">Flores</p><p class="servico__preco">+ R$ 7 por unha</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-vinho)"></div><p class="servico__nome">Média</p><p class="servico__preco">R$ 130 · 1h45</p></li>
+          <li class="servico"><div class="servico__foto" data-slot style="--cor: var(--c-garrafa)"></div><p class="servico__nome">Cromado</p><p class="servico__preco">+ R$ 5 por unha</p></li>
+        </ol>
+      </div>
+      <div class="pasta__painel" role="tabpanel" id="painel-precos" aria-labelledby="aba-precos" hidden>
+        <div class="precos">
+          <div class="precos__grupo">
+            <h3>Tamanho</h3>
+            <ul>
+              <li><span>Curta</span><i></i><span>R$ 90</span><small>1h15</small></li>
+              <li><span>Média</span><i></i><span>R$ 130</span><small>1h45</small></li>
+              <li><span>Longa</span><i></i><span>R$ 170</span><small>2h15</small></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Ideias prontas</h3>
+            <ul>
+              <li><span><a href="montar/index.html?ideia=2">Francesinha de cereja</a></span><i></i><span>R$ 120</span><small>1h45</small></li>
+              <li><span><a href="montar/index.html?ideia=0">Feira de domingo</a></span><i></i><span>R$ 158</span><small>2h</small></li>
+              <li><span><a href="montar/index.html?ideia=1">Metal líquido</a></span><i></i><span>R$ 220</span><small>2h15</small></li>
+              <li><span><a href="montar/index.html?ideia=3">Pista de dança</a></span><i></i><span>R$ 228</span><small>2h30</small></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Acabamento</h3>
+            <ul>
+              <li><span>Brilho</span><i></i><span>incluso</span></li>
+              <li><span>Fosco</span><i></i><span>incluso</span></li>
+              <li><span>Glitter</span><i></i><span>R$ 3</span><small>por unha</small></li>
+              <li><span>Cromado</span><i></i><span>R$ 5</span><small>por unha</small></li>
+              <li><span>Olho de gato</span><i></i><span>R$ 5</span><small>por unha</small></li>
+            </ul>
+          </div>
+          <div class="precos__grupo">
+            <h3>Arte</h3>
+            <ul>
+              <li><span>Francesinha</span><i></i><span>R$ 3</span><small>por unha</small></li>
+              <li><span>Coração</span><i></i><span>R$ 4</span><small>por unha</small></li>
+              <li><span>Ondas</span><i></i><span>R$ 5</span><small>por unha</small></li>
+              <li><span>Flores</span><i></i><span>R$ 7</span><small>por unha</small></li>
+              <li><span>Chamas</span><i></i><span>R$ 8</span><small>por unha</small></li>
+            </ul>
+          </div>
         </div>
-      </section>
-      <section class="mesa" aria-label="Opções">
-        <div id="opcoes"></div>
-      </section>
-    </div>
-    <div class="conta" id="conta" aria-live="polite"></div>
-    <section class="marcar" id="marcar" aria-labelledby="t-marcar"><h2 id="t-marcar">Quando você vem?</h2><div id="quando"></div></section>
-  </div>
-
-  <div data-tela="painel" class="painel" hidden>
-    <h1 id="p-dia"></h1>
-    <div id="p-dias" class="dias" role="group" aria-label="Dia da agenda"></div>
-    <div class="painel__corpo">
-      <ol id="lista" class="lista"></ol>
-      <aside id="lado"></aside>
+      </div>
     </div>
   </div>
-</main>
+</section>
 
-<footer class="pe"><p>Demonstração. O estúdio, as pessoas e os valores são fictícios.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
-<div id="aviso" role="status"></div>
+
+    <section class="cartela" id="cartela" aria-labelledby="cartela-titulo">
+  <div class="cartela__fileira cartela__fileira--cima" data-fileira="-1" aria-hidden="true"></div>
+  <div class="cartela__miolo">
+    <h2 class="titulo" id="cartela-titulo" data-titulo>Sua cor <span class="leve">está aqui.</span></h2>
+    <p class="cartela__corpo" data-entra>Do Leite ao Nanquim. A mesma cor muda no brilho, no fosco, no glitter, no cromado e no olho de gato.</p>
+  </div>
+  <div class="cartela__fileira cartela__fileira--baixo" data-fileira="1" aria-hidden="true"></div>
+</section>
+
+
+    <section class="cuidado" id="cuidado" aria-labelledby="cuidado-titulo">
+  <div class="cuidado__cabeca">
+    <h2 class="titulo" id="cuidado-titulo" data-titulo>Do desenho na tela <br>à unha pronta.</h2>
+  </div>
+  <div class="bento">
+    <div class="bento__coluna">
+      <article class="bloco bloco--claro" data-entra>
+        <div class="bloco__foto bloco__foto--pequena"><img src="./img/autoclave-kit-900.webp" width="900" height="563" alt="Alicates e espátula lacrados em embalagem de esterilização sobre bandeja rosa" loading="lazy" decoding="async"></div>
+        <span class="balao balao--tinta bloco__balao" data-balao>Kit lacrado</span>
+        <h3>Kit lacrado para cada cliente</h3>
+        <p>O alicate sai da embalagem na sua frente. Lixa e palito são só seus.</p>
+      </article>
+      <article class="bloco bloco--claro" data-entra>
+        <div class="bloco__foto bloco__foto--pequena"><img src="./img/salao-bancada-900.webp" width="900" height="563" alt="Mesa de manicure com luminária, xícaras de café e estante de esmaltes coloridos" loading="lazy" decoding="async"></div>
+        <h3>A mesa já espera por você</h3>
+        <p>O painel lista os esmaltes que os desenhos do dia pedem. Quando você chega, está tudo separado.</p>
+      </article>
+    </div>
+    <div class="bento__coluna bento__coluna--desce" data-paralaxe>
+      <article class="bloco bloco--foto" data-entra>
+        <img class="bloco__fundo" src="./img/fio-de-esmalte-900.webp" width="900" height="1100" alt="Frasco de esmalte vermelho virado, o fio de esmalte caindo sobre a unha de outra mão" loading="lazy" decoding="async">
+        <div class="bloco__sobre">
+          <h3>Um dedo de cada vez</h3>
+          <p>Toque em um dedo na tela e pinte só aquela unha. O resto da mão fica como estava.</p>
+        </div>
+      </article>
+    </div>
+    <div class="bento__coluna">
+      <article class="bloco bloco--agenda" data-entra>
+        <div class="celular" aria-hidden="true">
+          <div class="celular__tela">
+            <p class="celular__topo">Ponta</p>
+            <p class="celular__titulo">Metal líquido</p>
+            <p class="celular__sub">R$ 220 · 2h15</p>
+            <ul class="celular__dias"><li>Ter<b>12</b></li><li class="is-on">Qua<b>13</b></li><li>Qui<b>14</b></li></ul>
+            <ul class="celular__horas"><li>9:00</li><li>11:30</li><li class="is-on">14:00</li><li>16:30</li></ul>
+            <p class="celular__ok">Confirmar horário</p>
+          </div>
+        </div>
+        <h3>Só horário que cabe</h3>
+        <p>A agenda sabe quanto tempo o seu desenho leva e mostra só os espaços onde ele cabe.</p>
+        <a class="botao botao--escuro botao--mini" href="montar/index.html"><span>Marcar horário</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
+  <div class="galeria__cabeca">
+    <div>
+      <h2 class="titulo" id="galeria-titulo" data-titulo>Inspiração para <br>a próxima unha.</h2>
+      <p class="galeria__corpo" data-entra>Escolha uma referência e adapte no montador, dedo por dedo.</p>
+    </div>
+    <a class="botao botao--cor" href="montar/index.html" data-entra><span>Montar a minha</span></a>
+  </div>
+  <div class="carrossel" data-carrossel>
+    <ul class="carrossel__trilho" data-trilho tabindex="0" aria-label="Galeria de nail art">
+      <li class="arte"><img src="./img/galeria-cerejas-600.webp" width="600" height="600" alt="Unhas curtas com cerejinhas pintadas" loading="lazy" decoding="async"><p>Cerejinhas</p></li>
+      <li class="arte"><img src="./img/galeria-xadrez-600.webp" width="600" height="600" alt="Pontas em xadrez preto e branco" loading="lazy" decoding="async"><p>Xadrez</p></li>
+      <li class="arte"><img src="./img/carta-cromado-600.webp" width="600" height="600" alt="Unhas cromadas entre prata e lilás" loading="lazy" decoding="async"><p>Cromado</p></li>
+      <li class="arte"><img src="./img/galeria-tartaruga-600.webp" width="600" height="600" alt="Unhas amendoadas com estampa de tartaruga" loading="lazy" decoding="async"><p>Tartaruga</p></li>
+      <li class="arte"><img src="./img/carta-nail-art-lilas-600.webp" width="600" height="600" alt="Base lilás com um desenho diferente em cada unha" loading="lazy" decoding="async"><p>Mix lilás</p></li>
+      <li class="arte"><img src="./img/galeria-flores-600.webp" width="600" height="600" alt="Francesinha com florzinhas em gel e pérolas" loading="lazy" decoding="async"><p>Flores 3D</p></li>
+      <li class="arte"><img src="./img/carta-baby-boomer-600.webp" width="600" height="600" alt="Baby boomer do nude ao branco" loading="lazy" decoding="async"><p>Baby boomer</p></li>
+      <li class="arte"><img src="./img/carta-alongamento-chiclete-600.webp" width="600" height="600" alt="Alongamento amendoado rosa-chiclete" loading="lazy" decoding="async"><p>Chiclete longo</p></li>
+    </ul>
+    <div class="carrossel__pe">
+      <div class="carrossel__setas">
+        <button class="seta seta--clara" type="button" data-anterior aria-label="Anterior"><svg><use href="#i-anterior"/></svg></button>
+        <button class="seta seta--clara" type="button" data-proximo aria-label="Próxima"><svg><use href="#i-proximo"/></svg></button>
+      </div>
+      <div class="carrossel__barra" aria-hidden="true"><span data-barra></span></div>
+    </div>
+  </div>
+</section>
+
+
+    <section class="equipe" id="equipe" aria-labelledby="equipe-titulo">
+  <div class="equipe__cabeca">
+    <h2 class="titulo" id="equipe-titulo" data-titulo>Uma mão desenha, <br>outra pinta.</h2>
+  </div>
+  <div class="mural" data-mural>
+    <div class="mural__coluna" data-vel="0.06">
+      <figure class="ladrilho"><img src="./img/galeria-cerejas-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-cromado-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-francesinha-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+    </div>
+    <div class="mural__coluna" data-vel="-0.04">
+      <figure class="ladrilho"><img src="./img/carta-gel-cereja-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/galeria-tartaruga-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-nail-art-lilas-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+    </div>
+    <div class="mural__coluna mural__coluna--meio" data-vel="0.12">
+      <figure class="ladrilho"><img src="./img/mural-gema-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <div class="mural__vaga" data-destaque-vaga></div>
+      <article class="destaque" data-destaque>
+        <img src="./img/equipe-carol-1000.webp" width="1000" height="1500" alt="Nail designer segurando um frasco de esmalte perto do rosto" loading="lazy" decoding="async">
+        <span class="balao balao--cereja destaque__balao" data-balao>Desenho recebido</span>
+        <a class="destaque__agenda" href="montar/index.html#painel"><svg><use href="#i-agenda"/></svg>Ver painel</a>
+        <div class="destaque__pe">
+          <p class="destaque__nome">Nail designer</p>
+          <p class="destaque__cargo">Abre o painel e já sabe o que pintar</p>
+        </div>
+      </article>
+      <figure class="ladrilho"><img src="./img/galeria-xadrez-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+    </div>
+    <div class="mural__coluna" data-vel="-0.03">
+      <figure class="ladrilho"><img src="./img/mural-tangerina-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-blindagem-nude-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/galeria-flores-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+    </div>
+    <div class="mural__coluna" data-vel="0.05">
+      <figure class="ladrilho"><img src="./img/mural-cereja-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-baby-boomer-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+      <figure class="ladrilho"><img src="./img/carta-alongamento-chiclete-400.webp" width="400" height="500" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+
+    <section class="faixa" aria-label="Monte a sua">
+  <div class="faixa__bloco" data-faixa>
+    <div class="faixa__trilho" aria-hidden="true" data-trilho>
+      <span>Monte a sua</span><img src="./img/miudo-cereja-96.webp" width="96" height="96" alt="" loading="lazy"><span>Francesinha</span><svg><use href="#i-brilho"/></svg><span>Flores</span><img src="./img/miudo-lilas-96.webp" width="96" height="96" alt="" loading="lazy"><span>Olho de gato</span><svg><use href="#i-flor"/></svg><span>Chamas</span><img src="./img/miudo-cromado-96.webp" width="96" height="96" alt="" loading="lazy">
+    </div>
+    <p class="sr-only">Monte a sua: francesinha, flores, olho de gato e chamas.</p>
+    <div class="faixa__chao" data-chao aria-hidden="true"></div>
+  </div>
+</section>
+
+
+    <section class="contato" id="contato" aria-label="Montar a unha e painel">
+  <article class="fim fim--foto" data-entra>
+    <img class="fim__fundo" src="./img/agende-celular-1000.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
+    <h2>Monte no <br>celular</h2>
+    <p>Leva o tempo de escolher as cores. O desenho vai junto com o horário.</p>
+    <a class="botao botao--branco" href="montar/index.html"><span>Montar a minha</span></a>
+  </article>
+  <article class="fim fim--claro" data-entra>
+    <img class="fim__produto" src="./img/painel.webp" width="1000" height="358" alt="Painel da nail designer: a lista de clientes do dia com o desenho de cada unha" loading="lazy" decoding="async">
+    <h2>O outro lado <br>do balcão</h2>
+    <p>Agenda do dia com os desenhos, esmaltes para separar e quem já passou da hora da manutenção.</p>
+    <a class="botao botao--escuro" href="montar/index.html#painel"><span>Abrir o painel</span></a>
+  </article>
+</section>
+
+  </main>
+
+  <footer class="rodape">
+  <div class="rodape__painel">
+    <div class="rodape__marca">
+      <p class="rodape__frase">Unha pensada, <br>hora marcada.</p>
+      <p class="rodape__corpo">Demonstração. O estúdio, as pessoas e os valores são fictícios.</p>
+    </div>
+    <nav class="rodape__coluna" aria-label="Rodapé">
+      <p class="rodape__titulo">Site</p>
+      <a href="#servicos">Preços</a>
+      <a href="#cartela">Cartela</a>
+      <a href="#galeria">Artes</a>
+    </nav>
+    <div class="rodape__coluna">
+      <p class="rodape__titulo">Sistema</p>
+      <a href="montar/index.html">Montar a unha</a>
+      <a href="montar/index.html#painel">Painel da nail designer</a>
+    </div>
+    <div class="rodape__coluna">
+      <p class="rodape__titulo">Horário</p>
+      <p>Ter a sáb, 9h às 19h</p>
+      <p>Dom e seg, fechado</p>
+    </div>
+    <div class="rodape__base">
+      <p>Ponta, projeto de demonstração</p>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+    <div class="rodape__nome" aria-hidden="true">ponta<svg class="marca__gota"><use href="#i-gota"/></svg></div>
+  </div>
+</footer>
+
+
 </body>
 </html>

@@ -37,7 +37,11 @@ Receitas de imagem (prompts) e prints de referência da demo estão em `referenc
 
 Demos que precisam de servidor ficam em `demos/<nome>/` (fora do build do Vite, cada uma com o próprio `package.json` e deploy no Railway). Hoje: `demos/lupa/` (Painel que responde).
 
-Demos sem servidor ficam em `public/demos/<nome>/` (HTML, CSS e JS puros, publicadas junto com o site): `mecha` (salão), `ponta` (nail designer) e `viela` (streetwear). `base.js`, `base.css` e `fontes/` são comuns às três. Os dados ficam no navegador de quem visita e recomeçam a cada dia.
+Demos sem servidor ficam em `public/demos/<nome>/`, publicadas junto com o site: `mecha` (salão), `ponta` (nail designer) e `viela` (streetwear). Cada uma tem duas partes:
+- **Frente** (`index.html`, `assets/`, imagens): build pronto de uma template da ProfitizeBuild (Mecha = Shade Hair, Ponta = Drip, Viela = Prega). Não editar à mão. A fonte fica em `sites/<nome>/`, fora do git porque o repositório é público; `cd sites && npm install && npm run build` gera de novo.
+- **Sistema** (`mecha/agenda/`, `ponta/montar/`, `viela/drop/`): HTML, CSS e JS puros; `#painel` abre o painel do dono. A cópia que vale é a de `sites/<nome>/public/`, que o build leva junto. `base.js`, `base.css` e `fontes/` são comuns às três. Os dados ficam no navegador de quem visita e recomeçam a cada dia.
+- Preço e serviço aparecem nas duas partes: mudar em uma pede mudar na outra. A frente passa a escolha pelo endereço (`?servico=`, `?ideia=`, `?pecas=`).
+- As pessoas das fotos são geradas: nunca apresentar como equipe ou cliente real, e nada de nota ou depoimento.
 
 ## Como checar
 1. `npm run dev` (porta 5300). Olhar a 1456 × 840 e a 390 × 844.

@@ -1,57 +1,52 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-<title>Viela: loja de streetwear com drops (demonstração)</title>
-<meta name="description" content="Loja de streetwear com lançamento por contagem regressiva, medidas desenhadas na peça, estoque por tamanho e cor e painel do dono.">
-<meta name="theme-color" content="#0b2f33">
-<link rel="icon" href="../../favicon.svg">
-<link rel="preload" href="../fontes/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../base.css">
-<link rel="stylesheet" href="viela.css">
-<script type="module" src="viela.js"></script>
-</head>
-<body>
-<header class="topo">
-  <p class="marca">VIELA</p>
-  <nav aria-label="Telas da demonstração">
-    <button type="button" data-vai="cliente">Loja</button>
-    <button type="button" data-vai="painel">Painel do dono</button>
-  </nav>
-  <button type="button" id="abre-sacola" class="sacola-bt">Sacola <b id="qtd">0</b></button>
-</header>
+<html lang="pt-BR" class="is-carregando">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Viela · A rua é sua (demonstração)</title>
+    <meta name="description" content="Oito looks Viela, peça por peça. Veja cada peça no corpo e leve o look completo com 10% de desconto." />
+    <meta name="theme-color" content="#ffae35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Viela · A rua é sua" />
+    <meta property="og:description" content="Oito looks Viela, peça por peça." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-190 -190 380 380'%3E%3Crect x='-190' y='-190' width='380' height='380' fill='%23ffae35'/%3E%3Cpath d='M-170 -50L-62 -50L0 16L62 -50L170 -50L42 50L-42 50Z' fill='%23062024'/%3E%3C/svg%3E" />
+    <style>html{background:#ffae35}.intro{z-index:1000;background:#ffae35;position:fixed;inset:0}.intro canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.intro-plano{color:#062024;width:min(46vw,300px);transition:opacity .25s;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}.intro.is-3d .intro-plano{opacity:0}.intro.is-aberta{pointer-events:none;background:0 0}</style>
+    <!-- o CSS inteiro numa folha só, antes do script: a página nunca pinta crua (src/styles/site.css) -->
+    <script type="module" crossorigin src="./assets/index-bubA39m2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPrPImoF.css">
+  </head>
+  <body>
+    <div class="intro" data-intro aria-hidden="true">
+      <svg class="intro-plano" viewBox="-172 -51 344 102"><path fill="currentColor" d="M-170 -50L-62 -50L0 16L62 -50L170 -50L42 50L-42 50Z"/></svg>
+    </div>
+    <a class="pular" href="#vitrine">Ir para a loja</a>
+    <!-- nav: src/secoes/nav.js -->
+    <header class="nav" data-nav></header>
 
-<main>
-  <div data-tela="cliente">
-    <section class="drop" id="drop" aria-labelledby="t-drop">
-      <div class="drop__peca" id="drop-peca" aria-hidden="true"></div>
-      <div class="drop__escuro" aria-hidden="true"></div>
-      <div class="drop__texto">
-        <h1 id="t-drop">A luz acende sexta às 20h</h1>
-        <p id="relogio" class="relogio" role="timer"></p>
-        <p class="drop__info">Corta-vento Beco. São 40 peças, sem reposição. Passe a luz para espiar.</p>
-        <form id="lista-drop"><label for="email" class="so-leitor">Seu e-mail</label><input id="email" type="email" placeholder="voce@email.com" autocomplete="email" maxlength="80" required><button class="acao">Me avise quando acender</button></form>
-      </div>
-    </section>
-    <section class="vitrine" aria-labelledby="t-vitrine">
-      <h2 id="t-vitrine">Já na rua</h2>
-      <ul id="pecas" class="pecas"></ul>
-    </section>
-  </div>
+    <main>
+      <!-- a tela inteira é uma cena: palco (fila, foco, trilho) e painel -->
+      <section class="tela" data-cena aria-label="Provador">
+        <div class="palco" data-palco>
+          <div class="palco-textos" data-textos></div>
+          <div class="foco-cabeca" data-foco-cabeca></div>
+          <div class="fila" data-fila></div>
+          <p class="foco-legenda" data-foco-legenda></p>
+          <div class="trilho" data-trilho></div>
+        </div>
+        <aside class="painel" data-painel></aside>
+      </section>
 
-  <div data-tela="painel" class="painel" hidden>
-    <h1>Estoque</h1>
-    <p id="p-resumo" class="p-resumo"></p>
-    <div class="painel__corpo"><div id="matrizes"></div><aside id="lado"></aside></div>
-  </div>
-</main>
+      <!-- a loja, abaixo do provador: src/secoes/manifesto.js, arara.js, movimento.js, categorias.js, vitrine.js e rua.js -->
+      <section class="loja manifesto" data-manifesto data-cena data-tema="escuro" aria-label="Manifesto"></section>
+      <section class="loja secao arara" data-arara aria-labelledby="arara-titulo"></section>
+      <!-- duas fotos de tela cheia e a lente que leva de uma à outra: src/secoes/movimento.js -->
+      <section class="loja movimento" data-movimento data-cena data-tema="escuro" aria-label="Em movimento: dois looks na rua"></section>
+      <section class="loja secao categorias" data-categorias aria-label="Categorias"></section>
+      <section class="loja secao vitrine" id="vitrine" data-vitrine></section>
+      <section class="loja secao rua" data-rua></section>
+    </main>
 
-<dialog id="peca" aria-labelledby="t-peca"><div id="peca-dentro"></div></dialog>
-<dialog id="sacola" aria-labelledby="t-sacola"><div id="sacola-dentro"></div></dialog>
-
-<footer class="pe"><p>Demonstração. A marca, as peças e os valores são fictícios, e nenhum e-mail é enviado.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
-<div id="aviso" role="status" popover="manual"></div>
-</body>
+    <!-- rodapé: src/secoes/rodape.js -->
+    <footer class="loja rodape" data-rodape data-tema="escuro"></footer>
+  </body>
 </html>

@@ -1,0 +1,118 @@
+@font-face{font-family:Unb;src:url(../../fontes/unbounded-latin-wght-normal.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Nun;src:url(../../fontes/nunito-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{--fundo:#1c1d52;--fundo2:#282a6e;--mesa:#34378a;--linha:#5a5eb8;--texto:#f6f1ff;--suave:#b9b9ee;--rosa:#ff7ba0;--tinta:#1c1d52}
+body{background:var(--fundo);color:var(--texto);font:500 16px/1.5 Nun,system-ui,sans-serif}
+:focus-visible{outline:3px solid #ffd34f;outline-offset:3px}
+h1,h2,h3,.marca,.conta b{font-family:Unb,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,40px)}
+.marca{font-size:26px;line-height:1;font-weight:700}
+.marca a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.topo nav{display:flex}
+.topo nav button{min-height:44px;padding:0 14px;font-weight:700;color:var(--suave)}
+.topo nav button[aria-current]{color:var(--texto);box-shadow:inset 0 -4px var(--rosa)}
+
+.atelie{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);height:max(560px,calc(100dvh - 72px - 84px))}
+.palco{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--fundo2);min-height:0}
+.palco h1{position:absolute;z-index:1;left:clamp(16px,3vw,40px);top:clamp(16px,3vw,36px);font-size:clamp(20px,2.1vw,30px);line-height:1.2;max-width:10.5em;pointer-events:none}
+.mao{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;padding-left:12%}
+.mao svg{height:100%;width:100%;overflow:visible}
+.dedo{cursor:pointer;outline:none}
+.mira{fill:none;stroke:transparent;stroke-width:3}
+.dedo:hover .mira{stroke:rgb(255 255 255/.5)}
+.dedo.sel .mira,.dedo:focus-visible .mira{stroke:#ffd34f;stroke-width:4}
+.gato{translate:0 var(--ima,0)}
+.palco__pe{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,3vw,40px);background:var(--fundo2)}
+.peles{display:flex;gap:4px}
+.peles button{width:44px;height:44px;border-radius:50%;border:9px solid var(--fundo2);background-clip:padding-box!important}
+.peles button[aria-pressed=true]{border-width:5px;box-shadow:0 0 0 2px var(--texto)}
+.dica{color:var(--suave);font-size:15px}
+
+.mesa{overflow-y:auto;padding:20px clamp(16px,2.4vw,36px) 28px}
+.grupo{margin-bottom:20px}
+.grupo legend{font-weight:800;margin-bottom:8px}
+.opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.op{min-height:46px;padding:8px 14px;border-radius:12px;background:var(--fundo2);font-weight:700;text-align:center;line-height:1.2;font-size:15px}
+.op svg{height:46px;margin:0 auto 6px}
+.op small{display:block;font-weight:600;font-size:12.5px;color:var(--suave)}
+.op[aria-pressed=true]{background:var(--texto);color:var(--tinta)}
+.op[aria-pressed=true] small{color:#4a4d9a}
+.grupo .op{flex:1 1 84px}
+.ideias .opcoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ideia{font-size:14px;font-weight:700;line-height:1.2;text-align:center}
+.ideia svg{width:100%;background:var(--fundo2);border-radius:14px;padding:12px 8px;margin-bottom:6px}
+.ideia:hover svg{background:var(--mesa)}
+.onde{position:sticky;top:-20px;z-index:2;display:flex;gap:4px;margin:0 -8px 18px;padding:8px;background:var(--fundo);overflow-x:auto}
+.onde .op{flex:1 0 auto;padding:8px 11px;font-size:14px;min-height:44px}
+.cor{width:46px;height:46px;border-radius:50% 50% 46% 46%/62% 62% 34% 34%;background:linear-gradient(100deg,transparent 22%,rgb(255 255 255/.5) 24% 32%,transparent 35%),var(--c)}
+.cor[aria-pressed=true]{box-shadow:0 0 0 3px var(--fundo),0 0 0 6px var(--texto)}
+
+.conta{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding:12px clamp(16px,3vw,40px);background:var(--rosa);color:var(--tinta)}
+.conta b{font-size:clamp(24px,2.6vw,34px);font-weight:700;margin-right:8px}
+.conta span{font-weight:700}
+.acao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--rosa);color:var(--tinta);font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+.conta .acao{background:var(--tinta);color:var(--texto);flex:none}
+.acao:disabled{background:var(--fundo2);color:var(--suave)}
+.acao.leve{background:var(--fundo2);color:var(--texto)}
+.marcar{max-width:860px;margin:auto;padding:56px 16px 72px;scroll-margin-top:0}
+.marcar h2{font-size:clamp(26px,3.4vw,42px);line-height:1.15;margin-bottom:22px}
+.dias,.horas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dia{flex:1 1 48px;max-width:110px}
+.dia b{display:block;font-size:20px}
+.hora{min-width:82px;font-variant-numeric:tabular-nums}
+#fim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin-top:26px}
+#fim label{grid-column:1/-1;font-weight:800}
+#fim input{height:52px;border-radius:14px;border:2px solid var(--linha);background:var(--fundo2);padding:0 16px;font-size:16px;width:100%}
+.feito{display:grid;gap:12px;justify-items:start}
+.feito h3{font-size:26px}
+
+.painel{max-width:1360px;margin:auto;padding:28px clamp(16px,3vw,40px) 64px}
+.painel h1{font-size:clamp(24px,3vw,40px);line-height:1.2;margin-bottom:18px}
+.painel h1::first-letter{text-transform:uppercase}
+.painel__corpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;margin-top:12px;align-items:start}
+.hora-item{display:grid;grid-template-columns:76px 190px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-top:2px solid var(--fundo2)}
+.hora-item.novo{background:var(--fundo2);border-radius:16px;padding:18px;margin:0 -18px}
+.hora-item__h{font:600 20px/1.2 Unb;letter-spacing:-.03em}
+.hora-item__h small{display:block;font:600 14px Nun;letter-spacing:0;color:var(--suave)}
+.hora-item h2{font-size:19px}
+.hora-item p{color:var(--suave)}
+.hora-item b{color:var(--texto)}
+.tira{min-height:44px;color:var(--suave);text-decoration:underline;text-underline-offset:3px}
+#lado{display:grid;gap:32px}
+#lado h2{font-size:18px;line-height:1.3;margin-bottom:4px}
+.vidros{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.vidros li{display:flex;gap:10px;align-items:flex-end;font-weight:700;line-height:1.2}
+.vidros small,.volta small{display:block;font-weight:500;color:var(--suave)}
+.vidros i{width:30px;height:30px;border-radius:7px;background:var(--c);position:relative;margin-top:22px;flex:none}
+.vidros i::before{content:"";position:absolute;left:8px;right:8px;bottom:100%;height:21px;border-radius:4px 4px 0 0;background:var(--texto)}
+.volta li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:10px 0}
+.volta .acao{min-height:44px;padding:0 16px;font-size:15px}
+.fecho{font-size:18px}
+.pe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:16px clamp(16px,3vw,40px) 28px;color:var(--suave);font-size:14px}
+.pe button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:900px){
+  .atelie{grid-template-columns:minmax(0,1fr);height:auto}
+  .palco{position:sticky;top:0;z-index:4;height:44dvh;min-height:300px}
+  .mao{padding:0 0 0 8%}
+  .palco h1{font-size:16px;max-width:8.6em;top:12px}
+  .palco__pe{padding-block:4px}
+  .palco__pe .dica{font-size:13.5px;line-height:1.3}
+  .peles button{width:40px;height:44px;border-inline-width:7px}
+  .mesa{overflow:visible}
+  .opcoes{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:6px 16px;scrollbar-width:none}
+  .ideias .opcoes{display:flex}
+  .ideia{flex:0 0 132px}
+  .grupo .op{flex:0 0 auto;min-width:92px}
+  .cor{flex:none}
+  .onde{position:static;scrollbar-width:none}
+  .conta{min-height:72px}
+  .conta span{display:block;font-size:14px;line-height:1.2}
+  .conta .acao{padding:0 16px;font-size:16px}
+  .painel__corpo{grid-template-columns:minmax(0,1fr)}
+  .hora-item.novo{margin:0 -16px;padding-inline:16px}
+  .hora-item{grid-template-columns:72px minmax(0,1fr) auto;gap:8px 14px}
+  .hora-item>div:nth-of-type(2){grid-column:1/-1}
+  .hora-item__leque{max-width:170px}
+  #fim{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){.marca{font-size:22px}.topo nav button{padding:0 9px;font-size:15px}}

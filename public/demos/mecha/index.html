@@ -1,54 +1,306 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-<title>Mecha: agenda de salão de beleza (demonstração)</title>
-<meta name="description" content="Agenda online para salão com várias profissionais: aproveita o tempo de ação da tinta para encaixar outra cliente e calcula a comissão.">
-<meta name="theme-color" content="#2b0f1d">
-<link rel="icon" href="../../favicon.svg">
-<link rel="preload" href="../fontes/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../base.css">
-<link rel="stylesheet" href="mecha.css">
-<script type="module" src="mecha.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mecha · Salão de beleza (demonstração)</title>
+  <meta name="description" content="Salão de cor e corte com agenda online: escolha o serviço, veja o preço e o tempo de cadeira e marque o horário na hora. Demonstração.">
+  <meta name="theme-color" content="#3b291e">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/ranade-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/ranade-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./img/logo.svg" as="image" type="image/svg+xml">
+  <!-- primeira pintura: o fundo já no marrom médio da foto do hero e o nome escondido na máscara. A folha do site vem
+       em <link> (segura a pintura até chegar), nunca pelo JS. Os estados escondidos só valem com o JS no ar (.js);
+       se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__mechaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>html{color:#fbe9df;background:#3b291e}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-D9v5bvIc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGR5tCvQ.css">
 </head>
 <body>
-<header class="topo">
-  <p class="marca">Mecha</p>
-  <nav aria-label="Telas da demonstração">
-    <button type="button" data-vai="cliente">Agendar</button>
-    <button type="button" data-vai="painel">Painel do salão</button>
+  <a class="pular" href="#salao">Pular para o conteúdo</a>
+
+  <header class="topo" data-topo>
+  <a class="topo__marca" href="#inicio" aria-label="Mecha, voltar ao início"><span class="logo" aria-hidden="true"></span></a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a class="topo__link sublinha" href="#servicos">Serviços</a>
+    <a class="topo__link sublinha" href="#cor">Cor e loiros</a>
+    <a class="topo__link sublinha" href="#equipe">Equipe</a>
   </nav>
+  <div class="topo__dir">
+    <a class="topo__link topo__agendar" href="agenda/index.html">
+      <span>Agendar</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="1.5" /><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4" /></svg>
+    </a>
+    <a class="topo__link sublinha" href="#contato">Contato</a>
+  </div>
+  <button class="topo__menu" type="button" aria-expanded="false" aria-controls="gaveta" data-menu>
+    <span>Menu</span>
+    <i aria-hidden="true"></i>
+  </button>
 </header>
+<div class="gaveta" id="gaveta" hidden data-gaveta>
+  <nav class="gaveta__nav" aria-label="Menu">
+    <a href="#servicos">Serviços</a>
+    <a href="#cor">Cor e loiros</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="gaveta__pe">
+    <a class="botao botao--cheio" href="agenda/index.html"><span>Agendar horário</span></a>
+    <p>Seg a sáb · 9h às 19h</p>
+  </div>
+</div>
 
-<main>
-  <div data-tela="cliente" class="cliente">
-    <section class="escolha">
-      <h1>O que vamos fazer no seu cabelo?</h1>
-      <ul id="servicos" class="servicos"></ul>
-    </section>
-    <section class="marcar" aria-labelledby="t-marcar">
-      <h2 id="t-marcar" class="so-leitor">Marcar horário</h2>
-      <div id="resumo" aria-live="polite"></div>
-      <div id="quando"></div>
-    </section>
+
+  <main>
+    <section class="hero" id="inicio" data-hero aria-label="Mecha">
+  <div class="hero__foto" data-foto>
+    <picture>
+      <source media="(max-width: 760px), (max-aspect-ratio: 5/6)" srcset="img/hero-v-800.webp 800w, img/hero-v-1200.webp 1200w, img/hero-v-1600.webp 1600w" sizes="100vw">
+      <img class="hero__img" src="./img/hero-1672.webp" srcset="img/hero-1100.webp 1100w, img/hero-1672.webp 1672w, img/hero-2400.webp 2400w" sizes="100vw"
+        width="2400" height="1352" alt="Três clientes de rosto colado: uma loira platinada, uma de cabelo escuro longo e uma loira mel com ondas" fetchpriority="high">
+    </picture>
   </div>
 
-  <div data-tela="painel" class="painel" hidden>
-    <div class="painel__topo">
-      <h1 id="p-dia"></h1>
-      <div id="p-dias" class="dias" role="group" aria-label="Dia da agenda"></div>
+  <div class="hero__miolo" data-nome>
+    <h1 class="hero__logo">
+      <span class="so-leitor">Mecha</span>
+      <span class="hero__logo-tinta" aria-hidden="true"></span>
+    </h1>
+    <p class="hero__tipo">( Salão de beleza )</p>
+  </div>
+
+  <div class="hero__pe">
+    <p class="hero__frase">Escolha o serviço, veja o preço<br>e marque sem mandar mensagem.</p>
+    <a class="hero__descubra" href="agenda/index.html">Marcar horário</a>
+  </div>
+</section>
+
+
+    <section class="manifesto" id="salao" aria-labelledby="manifesto-titulo">
+  <div class="caixa">
+    <h2 class="so-leitor" id="manifesto-titulo">O salão</h2>
+    <p class="manifesto__frase marco">
+      <span class="ln" style="--i:0"><span>Um salão de cabelo <span class="chip"><img src="./img/chip-corte-400.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></span> onde a cor</span></span>
+      <span class="ln" style="--i:1"><span><span class="chip"><img src="./img/chip-cartela-400.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></span> sai do jeito que você pediu,</span></span>
+      <span class="ln" style="--i:2"><span>com diagnóstico antes da tinta <span class="chip"><img src="./img/chip-espelho-400.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></span></span></span>
+      <span class="ln" style="--i:3"><span><em>e hora marcada para cada etapa.</em></span></span>
+    </p>
+    <ul class="manifesto__fatos marco">
+      <li class="sobe" style="--i:0">Preço na tela antes de marcar</li>
+      <li class="sobe" style="--i:1">Horário confirmado na hora</li>
+      <li class="sobe" style="--i:2">Tempo de cadeira de cada serviço</li>
+    </ul>
+  </div>
+</section>
+
+
+    <section class="cor" id="cor" aria-labelledby="cor-titulo">
+  <div class="cor__cartao sobre-escuro">
+    <div class="cor__texto marco">
+      <p class="rotulo sobe">Cor e loiros</p>
+      <h2 class="titulo cor__titulo" id="cor-titulo">
+        <span class="ln" style="--i:0"><span>Loiro, ruivo ou moreno,</span></span>
+        <span class="ln" style="--i:1"><span><em>com teste de mecha</em></span></span>
+      </h2>
+      <div class="cor__colunas">
+        <p class="sobe" style="--i:1">A colorista olha a base, o histórico de química e testa uma mecha antes de abrir a tinta. O preço que aparece na agenda é o que você paga.</p>
+        <p class="sobe" style="--i:2">O tom é escolhido na cartela com você, do platinado ao preto azulado. As mechas já incluem tonalizar e lavar.</p>
+      </div>
+      <ul class="cor__precos sobe" style="--i:3">
+        <li><span>Mechas</span><strong>R$ 380 · 2h45</strong></li>
+        <li><span>Retoque de raiz</span><strong>R$ 160 · 1h30</strong></li>
+      </ul>
+      <a class="botao botao--contorno sobe cor__botao" style="--i:4; --contra: var(--cartao)" href="agenda/index.html?servico=mechas"><span>Marcar mechas</span></a>
     </div>
-    <p id="p-ganho" class="ganho"></p>
-    <div class="painel__corpo">
-      <div class="grade-rola" tabindex="0" role="region" aria-label="Agenda por profissional"><div id="grade" class="grade"></div></div>
-      <aside id="lado" class="lado"></aside>
+
+    <div class="cor__foto" data-antes-depois>
+      <div class="cor__abas" role="tablist" aria-label="Trabalhos de coloração">
+        <button class="cor__aba" role="tab" aria-selected="true" data-par="mel-platinado">Mel → Platinado</button>
+        <button class="cor__aba" role="tab" aria-selected="false" data-par="castanho-acobreado" tabindex="-1">Castanho → Acobreado</button>
+        <button class="cor__aba" role="tab" aria-selected="false" data-par="loiro-chocolate" tabindex="-1">Loiro → Chocolate</button>
+      </div>
+      <div class="ad" data-ad style="--pos: 50%">
+        <img class="ad__depois" src="./img/ad-mel-platinado-depois-800.webp" alt="Depois: cabelo platinado" width="800" height="1000" loading="lazy" decoding="async" data-depois>
+        <div class="ad__antes"><img src="./img/ad-mel-platinado-antes-800.webp" alt="Antes: cabelo loiro mel" width="800" height="1000" loading="lazy" decoding="async" data-antes></div>
+        <div class="ad__alca" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% antes" data-alca>
+          <span class="ad__fio" aria-hidden="true"></span>
+          <span class="ad__pilula" aria-hidden="true"><b>Antes</b><i></i><b>Depois</b></span>
+        </div>
+      </div>
     </div>
   </div>
-</main>
+</section>
 
-<footer class="pe"><p>Demonstração. O salão, as pessoas e os valores são fictícios.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
-<div id="aviso" role="status"></div>
+
+    <section class="servicos escuro" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="caixa">
+    <h2 class="titulo servicos__titulo marco" id="servicos-titulo">
+      <span class="ln" style="--i:0"><span>Do corte à progressiva,</span></span>
+      <span class="ln" style="--i:1"><span><em>com preço na mesa</em></span></span>
+    </h2>
+    <div class="servicos__colunas">
+      <article class="servico marco" style="--desce: 0">
+        <figure class="servico__foto"><img data-paralaxe="0.06" src="./img/servico-corte-700.webp" srcset="img/servico-corte-700.webp 700w, img/servico-corte-1000.webp 1000w" sizes="(max-width: 760px) 90vw, 340px" alt="Cabeleireiro cortando um cabelo na altura dos ombros" width="700" height="933" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome"><span class="ln"><span>Corte</span></span></h3>
+        <ul class="precos sobe">
+          <li><a href="agenda/index.html?servico=corte"><span>Corte <small>45 min</small></span><b>R$ 90</b></a></li>
+          <li><a href="agenda/index.html?servico=escova"><span>Escova <small>45 min</small></span><b>R$ 70</b></a></li>
+        </ul>
+      </article>
+      <article class="servico marco" style="--desce: 1">
+        <figure class="servico__foto"><img data-paralaxe="0.1" src="./img/servico-cor-700.webp" srcset="img/servico-cor-700.webp 700w, img/servico-cor-1000.webp 1000w" sizes="(max-width: 760px) 90vw, 340px" alt="Colorista aplicando descolorante em mechas no papel-alumínio" width="700" height="933" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome"><span class="ln"><span>Cor</span></span></h3>
+        <ul class="precos sobe">
+          <li><a href="agenda/index.html?servico=raiz"><span>Retoque de raiz <small>1h30</small></span><b>R$ 160</b></a></li>
+          <li><a href="agenda/index.html?servico=mechas"><span>Mechas <small>2h45</small></span><b>R$ 380</b></a></li>
+        </ul>
+      </article>
+      <article class="servico marco" style="--desce: 2">
+        <figure class="servico__foto"><img data-paralaxe="0.14" src="./img/servico-tratamento-700.webp" srcset="img/servico-tratamento-700.webp 700w, img/servico-tratamento-1000.webp 1000w" sizes="(max-width: 760px) 90vw, 340px" alt="Cliente no lavatório recebendo uma máscara de tratamento" width="700" height="933" loading="lazy" decoding="async"></figure>
+        <h3 class="servico__nome"><span class="ln"><span>Tratamento</span></span></h3>
+        <ul class="precos sobe">
+          <li><a href="agenda/index.html?servico=hidra"><span>Hidratação <small>1h</small></span><b>R$ 85</b></a></li>
+          <li><a href="agenda/index.html?servico=progressiva"><span>Progressiva <small>2h30</small></span><b>R$ 290</b></a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <section class="equipe" id="equipe" aria-labelledby="equipe-titulo">
+  <div class="caixa equipe__grade">
+    <div class="equipe__texto marco">
+      <p class="rotulo sobe">Equipe</p>
+      <h2 class="titulo" id="equipe-titulo">
+        <span class="ln" style="--i:0"><span>Três profissionais,</span></span>
+        <span class="ln" style="--i:1"><span><em>cada uma com a sua agenda</em></span></span>
+      </h2>
+      <p class="equipe__corpo sobe" style="--i:2">Escolha com quem quer marcar ou deixe que a agenda mostre quem está livre primeiro.</p>
+      <a class="botao botao--contorno sobe" style="--i:3" href="agenda/index.html"><span>Ver horários</span></a>
+    </div>
+    <ul class="equipe__cartoes" data-equipe>
+      <li class="pessoa" data-marco tabindex="0" style="--inc: -5deg; --i: 0">
+        <img src="./img/equipe-helena-600.webp" alt="Rita, de cabelo platinado e cardigã preto" width="600" height="800" loading="lazy" decoding="async">
+        <div class="pessoa__legenda"><h3>Rita</h3><p>Colorista</p><p class="pessoa__mais">Mechas, raiz e corte</p></div>
+      </li>
+      <li class="pessoa" data-marco tabindex="0" style="--inc: -3deg; --i: 1">
+        <img src="./img/equipe-livia-600.webp" alt="Dalva, de gola alta creme" width="600" height="800" loading="lazy" decoding="async">
+        <div class="pessoa__legenda"><h3>Dalva</h3><p>Alisamento e cor</p><p class="pessoa__mais">Progressiva, raiz e escova</p></div>
+      </li>
+      <li class="pessoa" data-marco tabindex="0" style="--inc: 4deg; --i: 2">
+        <img src="./img/equipe-duda-600.webp" alt="Joana, de cabelo ruivo preso e blusa cor de ferrugem" width="600" height="800" loading="lazy" decoding="async">
+        <div class="pessoa__legenda"><h3>Joana</h3><p>Corte e tratamento</p><p class="pessoa__mais">Hidratação, corte e mechas</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+    <section class="trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
+  <div class="caixa">
+    <div class="trabalhos__cabeca marco">
+      <p class="rotulo sobe">Referências</p>
+      <h2 class="titulo" id="trabalhos-titulo">
+        <span class="ln" style="--i:0"><span>Traga a foto,</span></span>
+        <span class="ln" style="--i:1"><span><em>a gente acerta o tom</em></span></span>
+      </h2>
+    </div>
+    <div class="trio">
+      <figure class="trio__a marco">
+        <div class="trio__moldura"><img data-paralaxe="0.05" src="./img/trabalho-mel-800.webp" alt="Cliente de costas com ondas longas em balayage mel" width="800" height="1000" loading="lazy" decoding="async"></div>
+        <figcaption class="sobe">Balayage mel</figcaption>
+      </figure>
+      <figure class="trio__b marco">
+        <div class="trio__moldura"><img data-paralaxe="0.08" src="./img/trabalho-acobreado-800.webp" srcset="img/trabalho-acobreado-800.webp 800w, img/trabalho-acobreado-1100.webp 1100w" sizes="(max-width: 760px) 90vw, 380px" alt="Cliente de cabelo acobreado na altura dos ombros, sentada perto da janela" width="800" height="1200" loading="lazy" decoding="async"></div>
+        <figcaption class="sobe">Acobreado</figcaption>
+      </figure>
+      <div class="trio__c marco">
+        <p class="trio__texto sobe">Salve a que mais parece com você e mostre na cadeira.</p>
+        <figure>
+          <div class="trio__moldura"><img data-paralaxe="0.05" src="./img/trabalho-chanel-800.webp" alt="Cliente com chanel castanho na altura do queixo e franja reta" width="800" height="1000" loading="lazy" decoding="async"></div>
+          <figcaption class="sobe">Chanel com franja</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="caixa">
+    <h2 class="titulo contato__titulo marco" id="contato-titulo">
+      <span class="ln" style="--i:0"><span>Enquanto a tinta age,</span></span>
+      <span class="ln" style="--i:1"><span><em>a agenda trabalha</em></span></span>
+    </h2>
+    <div class="contato__bloco">
+      <figure class="contato__foto marco"><img data-paralaxe="0.05" src="./img/salao-800.webp" alt="O salão: cadeiras de couro caramelo diante dos espelhos em arco, com luz de janela" width="768" height="1024" loading="lazy" decoding="async"></figure>
+      <div class="encaixe marco">
+        <p class="encaixe__texto sobe">Numa mecha de 2h45, a profissional fica uma hora com as mãos livres. O sistema enxerga essa pausa e oferece o horário para outra cliente.</p>
+        <div class="linha-tempo sobe" style="--i:1" role="img" aria-label="Linha do tempo da Rita: separar as mechas da cliente 1 por 1h15, uma hora de tempo de ação em que ela corta o cabelo da cliente 2 em 45 minutos, e meia hora para tonalizar e lavar a cliente 1">
+          <p>Cliente 1</p>
+          <div class="linha-tempo__faixa"><span style="--m:75">Separar as mechas</span><span class="acao" style="--m:60">Tinta agindo</span><span style="--m:30">Lavar</span></div>
+          <p>Cliente 2</p>
+          <div class="linha-tempo__faixa"><i style="--m:75"></i><span class="outra" style="--m:45">Corte</span><i style="--m:45"></i></div>
+        </div>
+        <div class="encaixe__acoes sobe" style="--i:2">
+          <a class="botao botao--cheio" href="agenda/index.html"><span>Marcar horário</span></a>
+          <a class="botao botao--contorno" href="agenda/index.html#painel"><span>Ver o painel do salão</span></a>
+        </div>
+        <p class="encaixe__info sobe" style="--i:3">Seg a sáb, 9h às 19h. Domingo, fechado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="rodape" aria-labelledby="rodape-marca">
+  <div class="rodape__cartao sobre-escuro">
+    <div class="rodape__colunas">
+      <div class="rodape__chamada">
+        <p class="rodape__frase"><span class="nw">O tom que você pediu,</span><br><em>com hora marcada.</em></p>
+        <a class="botao botao--contorno" style="--contra: var(--escuro)" href="agenda/index.html"><span>Marcar horário</span></a>
+      </div>
+      <nav class="rodape__col" aria-label="Rodapé">
+        <p class="rotulo">Site</p>
+        <a class="sublinha" href="#servicos">Serviços</a>
+        <a class="sublinha" href="#cor">Cor e loiros</a>
+        <a class="sublinha" href="#equipe">Equipe</a>
+        <a class="sublinha" href="#trabalhos">Trabalhos</a>
+        <a class="sublinha" href="#contato">Contato</a>
+      </nav>
+      <div class="rodape__col">
+        <p class="rotulo">Horário</p>
+        <p>Seg a sáb · <span class="nw">9h às 19h</span></p>
+        <p>Domingo · fechado</p>
+      </div>
+      <div class="rodape__col">
+        <p class="rotulo">Sistema</p>
+        <a class="sublinha" href="agenda/index.html">Agenda da cliente</a>
+        <a class="sublinha" href="agenda/index.html#painel">Painel do salão</a>
+      </div>
+    </div>
+    <p class="rodape__marca" id="rodape-marca"><span class="so-leitor">Mecha</span><span class="rodape__logo" aria-hidden="true"></span></p>
+    <div class="rodape__pe">
+      <p>Demonstração. O salão, as pessoas e os valores são fictícios.</p>
+      <a class="rodape__topo" href="#inicio"><span>Voltar ao topo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></svg></a>
+    </div>
+  </div>
+</footer>
+
+
 </body>
 </html>

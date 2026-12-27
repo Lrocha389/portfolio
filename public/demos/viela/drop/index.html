@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<title>Viela: loja de streetwear com drops (demonstração)</title>
+<meta name="description" content="Loja de streetwear com lançamento por contagem regressiva, medidas desenhadas na peça, estoque por tamanho e painel do dono.">
+<meta name="theme-color" content="#0b2f33">
+<link rel="icon" href="../../../favicon.svg">
+<link rel="preload" href="../../fontes/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../base.css">
+<link rel="stylesheet" href="viela.css">
+<script type="module" src="viela.js"></script>
+</head>
+<body>
+<header class="topo">
+  <p class="marca"><a href="../index.html" aria-label="Viela, voltar ao provador">VIELA</a></p>
+  <nav aria-label="Telas da demonstração">
+    <button type="button" data-vai="cliente">Loja</button>
+    <button type="button" data-vai="painel">Painel do dono</button>
+  </nav>
+  <button type="button" id="abre-sacola" class="sacola-bt">Sacola <b id="qtd">0</b></button>
+</header>
+
+<main>
+  <div data-tela="cliente">
+    <section class="drop" id="drop" aria-labelledby="t-drop">
+      <div class="drop__peca" id="drop-peca" aria-hidden="true"></div>
+      <div class="drop__escuro" aria-hidden="true"></div>
+      <div class="drop__texto">
+        <h1 id="t-drop">A luz acende sexta às 20h</h1>
+        <p id="relogio" class="relogio" role="timer"></p>
+        <p class="drop__info">Corta-vento Beco. São 40 peças, sem reposição. Passe a luz para espiar.</p>
+        <form id="lista-drop"><label for="email" class="so-leitor">Seu e-mail</label><input id="email" type="email" placeholder="voce@email.com" autocomplete="email" maxlength="80" required><button class="acao">Me avise quando acender</button></form>
+      </div>
+    </section>
+    <section class="vitrine" aria-labelledby="t-vitrine">
+      <h2 id="t-vitrine">Já na rua</h2>
+      <ul id="pecas" class="pecas"></ul>
+    </section>
+  </div>
+
+  <div data-tela="painel" class="painel" hidden>
+    <h1>Estoque</h1>
+    <p id="p-resumo" class="p-resumo"></p>
+    <div class="painel__corpo"><div id="matrizes"></div><aside id="lado"></aside></div>
+  </div>
+</main>
+
+<dialog id="peca" aria-labelledby="t-peca"><div id="peca-dentro"></div></dialog>
+<dialog id="sacola" aria-labelledby="t-sacola"><div id="sacola-dentro"></div></dialog>
+
+<footer class="pe"><p>Demonstração. A marca, as peças e os valores são fictícios, e nenhum e-mail é enviado.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
+<div id="aviso" role="status" popover="manual"></div>
+</body>
+</html>

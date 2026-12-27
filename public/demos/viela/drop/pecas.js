@@ -1,0 +1,28 @@
+// As 24 peças dos looks (as mesmas de src/data/looks.js: nome e preço mudam nos dois). tipo escolhe a grade de tamanhos
+// e o desenho das medidas; cor pinta esse desenho.
+export const LISTA = [
+  {"id": "01-1", "nome": "Moletom Zip Creme", "preco": 499, "tipo": "moletom", "cor": "#e6dcc6", "alt": "Moletom creme de capuz com zíper, curto e quadrado, no cabide"},
+  {"id": "01-2", "nome": "Calça Cargo Camuflada", "preco": 449, "tipo": "calca", "cor": "#6d6a4c", "alt": "Calça cargo larga em camuflado verde e bege, no cabide"},
+  {"id": "01-3", "nome": "Bota Viela Trigo", "preco": 899, "tipo": "pe", "cor": "", "alt": "Par de botas de nobuck trigo com solado tratorado, de lado e de frente"},
+  {"id": "02-1", "nome": "Moletom Zip Mescla", "preco": 449, "tipo": "moletom", "cor": "#a9abad", "alt": "Moletom cinza mescla de capuz com zíper, no cabide"},
+  {"id": "02-2", "nome": "Jeans Índigo Cru", "preco": 399, "tipo": "calca", "cor": "#2c3550", "alt": "Calça jeans índigo cru, larga, com pesponto caramelo, no cabide"},
+  {"id": "02-3", "nome": "Bota Viela Trigo Cano Alto", "preco": 949, "tipo": "pe", "cor": "", "alt": "Par de botas de nobuck trigo, cano alto, de lado e de frente"},
+  {"id": "03-1", "nome": "Camisa Viela Retrô Amarela", "preco": 349, "tipo": "camiseta", "cor": "#f5cf1b", "alt": "Camisa de futebol amarela com gola e frisos verdes e o número 9, no cabide"},
+  {"id": "03-2", "nome": "Bermuda Jeans Preta", "preco": 299, "tipo": "bermuda", "cor": "", "alt": "Bermuda jeans preta lavada, longa e larga, com corrente, no cabide"},
+  {"id": "03-3", "nome": "Tênis Várzea", "preco": 599, "tipo": "pe", "cor": "", "alt": "Par de tênis Várzea branco com biqueira de camurça e sola de borracha, de lado e de frente"},
+  {"id": "04-1", "nome": "Moletom Canguru Preto", "preco": 449, "tipo": "moletom", "cor": "#23262a", "alt": "Moletom preto de capuz com bolso canguru, no cabide"},
+  {"id": "04-2", "nome": "Calça Viela Sarja Preta", "preco": 399, "tipo": "calca", "cor": "#23262a", "alt": "Calça de sarja preta bem larga, no cabide"},
+  {"id": "04-3", "nome": "Tênis Quadra High Trigo", "preco": 999, "tipo": "pe", "cor": "", "alt": "Par de tênis Quadra High de nobuck trigo com tira no tornozelo, de lado e de frente"},
+  {"id": "05-1", "nome": "Camiseta Viela Branca Larga", "preco": 229, "tipo": "camiseta", "cor": "#eeeeea", "alt": "Camiseta branca larga, de ombro caído, no cabide"},
+  {"id": "05-2", "nome": "Bermuda Jeans Clara", "preco": 299, "tipo": "bermuda", "cor": "", "alt": "Bermuda jeans azul-claro lavada, longa e larga, com correntes, no cabide"},
+  {"id": "05-3", "nome": "Tênis Mola", "preco": 1199, "tipo": "pe", "cor": "", "alt": "Par de tênis Mola branco e prata de tela e cabedal metalizado, de lado e de frente"},
+  {"id": "06-1", "nome": "Camiseta Viela Recortes Cinza", "preco": 249, "tipo": "camiseta", "cor": "#85888b", "alt": "Camiseta cinza com recortes brancos nos ombros e nas laterais, no cabide"},
+  {"id": "06-2", "nome": "Bermuda Jeans Cinza", "preco": 319, "tipo": "bermuda", "cor": "", "alt": "Bermuda jeans cinza manchada, com barra desfiada, no cabide"},
+  {"id": "06-3", "nome": "Tênis Fôlego", "preco": 1099, "tipo": "pe", "cor": "", "alt": "Par de tênis Fôlego todo branco, de lado e de frente"},
+  {"id": "07-1", "nome": "Jaqueta Puffer Preta", "preco": 1199, "tipo": "cortavento", "cor": "#23262a", "alt": "Jaqueta puffer preta com capuz, no cabide"},
+  {"id": "07-2", "nome": "Calça de Neve Preta", "preco": 699, "tipo": "calca", "cor": "#23262a", "alt": "Calça de neve preta com bolso cargo, no cabide"},
+  {"id": "07-3", "nome": "Bota Viela Trilha Preta", "preco": 999, "tipo": "pe", "cor": "", "alt": "Par de botas Trilha pretas impermeáveis com solado tratorado, de lado e de frente"},
+  {"id": "08-1", "nome": "Jaqueta Bomber Creme", "preco": 899, "tipo": "cortavento", "cor": "#dccfb0", "alt": "Jaqueta bomber de lona creme com chamas nas mangas, no cabide"},
+  {"id": "08-2", "nome": "Calça Cargo Camuflada Lavada", "preco": 499, "tipo": "calca", "cor": "#67694c", "alt": "Calça cargo camuflada lavada, bem larga, franzida no tornozelo, no cabide"},
+  {"id": "08-3", "nome": "Tênis Quadra Low Branco", "preco": 799, "tipo": "pe", "cor": "", "alt": "Par de tênis Quadra Low todo branco, de lado e de frente"},
+];

@@ -10,3 +10,6 @@ fonte/*
 !fonte/recorta.py
 !fonte/og.py
 !fonte/logo-lr.png
+
+# fonte das três frentes (templates pagas da ProfitizeBuild): o repositório é público, então só o build entra em public/demos
+sites/

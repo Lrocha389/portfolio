@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<title>Mecha: agenda de salão de beleza (demonstração)</title>
+<meta name="description" content="Agenda online para salão com várias profissionais: aproveita o tempo de ação da tinta para encaixar outra cliente e calcula a comissão.">
+<meta name="theme-color" content="#2b0f1d">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/sentient-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../base.css">
+<link rel="stylesheet" href="mecha.css">
+<script type="module" src="mecha.js"></script>
+</head>
+<body>
+<header class="topo">
+  <p class="marca"><a href="../index.html" aria-label="Mecha, voltar ao site">Mecha</a></p>
+  <nav aria-label="Telas da demonstração">
+    <button type="button" data-vai="cliente">Agendar</button>
+    <button type="button" data-vai="painel">Painel do salão</button>
+  </nav>
+</header>
+
+<main>
+  <div data-tela="cliente" class="cliente">
+    <section class="escolha">
+      <h1>O que vamos fazer no seu cabelo?</h1>
+      <ul id="servicos" class="servicos"></ul>
+    </section>
+    <section class="marcar" aria-labelledby="t-marcar">
+      <h2 id="t-marcar" class="so-leitor">Marcar horário</h2>
+      <div id="resumo" aria-live="polite"></div>
+      <div id="quando"></div>
+    </section>
+  </div>
+
+  <div data-tela="painel" class="painel" hidden>
+    <div class="painel__topo">
+      <h1 id="p-dia"></h1>
+      <div id="p-dias" class="dias" role="group" aria-label="Dia da agenda"></div>
+    </div>
+    <p id="p-ganho" class="ganho"></p>
+    <div class="painel__corpo">
+      <div class="grade-rola" tabindex="0" role="region" aria-label="Agenda por profissional"><div id="grade" class="grade"></div></div>
+      <aside id="lado" class="lado"></aside>
+    </div>
+  </div>
+</main>
+
+<footer class="pe"><p>Demonstração. O salão, as pessoas e os valores são fictícios.</p><button type="button" id="zera">Recomeçar a demonstração</button></footer>
+<div id="aviso" role="status"></div>
+</body>
+</html>
